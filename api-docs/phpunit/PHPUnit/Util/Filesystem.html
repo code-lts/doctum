@@ -124,6 +124,27 @@
                     static&nbsp;bool
                 </div>
                 <div class="col-md-8">
+                    <a href="#method_isWritableDirectory">isWritableDirectory</a>(string $directory)
+        
+                                            <p><p>Whether the directory exists and a file can be created in it.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    static&nbsp;string
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_pathRelativeToDirectory">pathRelativeToDirectory</a>(string $path, string $directory)
+        
+                                            <p><p>Returns the path relative to the directory when the path is inside the
+directory, and the path as it is otherwise.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    static&nbsp;bool
+                </div>
+                <div class="col-md-8">
                     <a href="#method_createPrivateDirectory">createPrivateDirectory</a>(string $directory, int $userId)
         
                                             <p><p>Creates a directory that only the user with the given ID can access.</p></p>                </div>
@@ -159,7 +180,7 @@ creates in the operating system's path used for temporary files.</p></p>        
             <div id="method-details">
                     <div class="method-item">
                     <h3 id="method_createDirectory">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Util/Filesystem.php#L33">at line 33</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Util/Filesystem.php#L39">at line 39</a></div>
         <code>        static            bool
     <strong>createDirectory</strong>(string $directory)
         </code>
@@ -202,8 +223,103 @@ creates in the operating system's path used for temporary files.</p></p>        
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_isWritableDirectory">
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Util/Filesystem.php#L51">at line 51</a></div>
+        <code>        static            bool
+    <strong>isWritableDirectory</strong>(string $directory)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Whether the directory exists and a file can be created in it.</p></p>                <p><p>This is found out by creating a file and deleting it again: what the
+permissions of a directory say is not the last word on whether it can
+be written to, for instance when its filesystem is mounted read-only.</p></p>        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$directory</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>bool</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_pathRelativeToDirectory">
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Util/Filesystem.php#L78">at line 78</a></div>
+        <code>        static            string
+    <strong>pathRelativeToDirectory</strong>(string $path, string $directory)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Returns the path relative to the directory when the path is inside the
+directory, and the path as it is otherwise.</p></p>                <p><p>The paths are compared as strings and are not resolved using the
+filesystem: the file does not have to exist.</p></p>        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$path</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>string</td>
+                <td>$directory</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_createPrivateDirectory">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Util/Filesystem.php#L46">at line 46</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Util/Filesystem.php#L110">at line 110</a></div>
         <code>        static            bool
     <strong>createPrivateDirectory</strong>(string $directory, int $userId)
         </code>
@@ -254,7 +370,7 @@ it to control what is read from it.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_currentUserId">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Util/Filesystem.php#L70">at line 70</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Util/Filesystem.php#L134">at line 134</a></div>
         <code>        static            false|int
     <strong>currentUserId</strong>()
         </code>
@@ -289,7 +405,7 @@ posix_geteuid() so that it does not require the POSIX extension.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_resolveStreamOrFile">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Util/Filesystem.php#L98">at line 98</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Util/Filesystem.php#L162">at line 162</a></div>
         <code>        static            false|string
     <strong>resolveStreamOrFile</strong>(string $path)
         </code>

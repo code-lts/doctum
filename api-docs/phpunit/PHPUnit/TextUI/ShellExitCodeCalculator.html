@@ -115,6 +115,15 @@
             </tr>
                     <tr>
                 <td>
+                                                                                                                        INTERRUPTED_EXIT
+                                    </td>
+                <td class="last">
+                    <p><em><p>The value that a shell reports for a command that was ended by SIGINT (128 + 2).</p></em></p>
+                    <p></p>
+                </td>
+            </tr>
+                    <tr>
+                <td>
                                                             private
                                                                                 SUCCESS_EXIT
                                     </td>
@@ -155,10 +164,13 @@
                     int
                 </div>
                 <div class="col-md-8">
-                    <a href="#method_calculate">calculate</a>(<a href="../../PHPUnit/TextUI/Configuration/Configuration.html"><abbr title="PHPUnit\TextUI\Configuration\Configuration">Configuration</abbr></a> $configuration, <a href="../../PHPUnit/TestRunner/TestResult/TestResult.html"><abbr title="PHPUnit\TestRunner\TestResult\TestResult">TestResult</abbr></a> $result, bool $noTestCanBeAffectedByWhatChanged = false)
+                    <a href="#method_calculate">calculate</a>(<a href="../../PHPUnit/TextUI/Configuration/Configuration.html"><abbr title="PHPUnit\TextUI\Configuration\Configuration">Configuration</abbr></a> $configuration, <a href="../../PHPUnit/TestRunner/TestResult/TestResult.html"><abbr title="PHPUnit\TestRunner\TestResult\TestResult">TestResult</abbr></a> $result, bool $interrupted, bool $noTestCanBeAffectedByWhatChanged = false)
         
-                                            <p class="no-description">No description</p>
-                                    </div>
+                                            <p><p>A test run that was cut short did not run every test that was selected:
+the tests that were run until then, and that may all have passed, do
+not make it a successful test run. An exceeded time limit and an
+interruption by a signal therefore have a shell exit code of their own,
+no matter what else happened.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
             </div>
@@ -169,9 +181,9 @@
             <div id="method-details">
                     <div class="method-item">
                     <h3 id="method_calculate">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/TextUI/ShellExitCodeCalculator.php#L30">at line 30</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/TextUI/ShellExitCodeCalculator.php#L43">at line 43</a></div>
         <code>                    int
-    <strong>calculate</strong>(<a href="../../PHPUnit/TextUI/Configuration/Configuration.html"><abbr title="PHPUnit\TextUI\Configuration\Configuration">Configuration</abbr></a> $configuration, <a href="../../PHPUnit/TestRunner/TestResult/TestResult.html"><abbr title="PHPUnit\TestRunner\TestResult\TestResult">TestResult</abbr></a> $result, bool $noTestCanBeAffectedByWhatChanged = false)
+    <strong>calculate</strong>(<a href="../../PHPUnit/TextUI/Configuration/Configuration.html"><abbr title="PHPUnit\TextUI\Configuration\Configuration">Configuration</abbr></a> $configuration, <a href="../../PHPUnit/TestRunner/TestResult/TestResult.html"><abbr title="PHPUnit\TestRunner\TestResult\TestResult">TestResult</abbr></a> $result, bool $interrupted, bool $noTestCanBeAffectedByWhatChanged = false)
         </code>
     </h3>
     <div class="details">    
@@ -180,8 +192,11 @@
             
 
         <div class="method-description">
-                            <p class="no-description">No description</p>
-                    
+                            <p><p>A test run that was cut short did not run every test that was selected:
+the tests that were run until then, and that may all have passed, do
+not make it a successful test run. An exceeded time limit and an
+interruption by a signal therefore have a shell exit code of their own,
+no matter what else happened.</p></p>                        
         </div>
         <div class="tags">
                             <h4>Parameters</h4>
@@ -196,6 +211,11 @@
                 <td><a href="../../PHPUnit/TestRunner/TestResult/TestResult.html"><abbr title="PHPUnit\TestRunner\TestResult\TestResult">TestResult</abbr></a></td>
                 <td>$result</td>
                 <td></td>
+            </tr>
+                    <tr>
+                <td>bool</td>
+                <td>$interrupted</td>
+                <td><p>whether a signal ended the test run</p></td>
             </tr>
                     <tr>
                 <td>bool</td>

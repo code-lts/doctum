@@ -103,6 +103,26 @@
 
             
         
+            <h2>Constants</h2>    <table class="table table-condensed">
+                    <tr>
+                <td>
+                                                            private
+                                                                                INDENTATION
+                                    </td>
+                <td class="last">
+                    <p><em><p>What each line of the body of a record begins with.</p></em></p>
+                    <p><p>The body of a record is, for the most part, text that the tests and the
+code under test produce: a message, a diff, the output of a test. Such
+text can look like something that PHPUnit prints: the header of a
+record, the summary line, or the receipt of the test run. Because such
+text is indented, a line that begins in the first column is never text
+that a test produced, and the diff of a failed comparison, which has
+lines that begin with &quot;---&quot;, cannot be mistaken for the header of a
+record.</p></p>
+                </td>
+            </tr>
+            </table>
+
     
     
             <h2>Methods</h2>
@@ -113,10 +133,21 @@
                     
                 </div>
                 <div class="col-md-8">
-                    <a href="#method___construct">__construct</a>(<a href="../../../../PHPUnit/TextUI/Output/Printer.html"><abbr title="PHPUnit\TextUI\Output\Printer">Printer</abbr></a> $printer)
+                    <a href="#method___construct">__construct</a>(<a href="../../../../PHPUnit/TextUI/Output/Printer.html"><abbr title="PHPUnit\TextUI\Output\Printer">Printer</abbr></a> $printer, <a href="../../../../PHPUnit/TextUI/Output/DetailsLimit.html"><abbr title="PHPUnit\TextUI\Output\DetailsLimit">DetailsLimit</abbr></a>|null $detailsLimit = null, string $workingDirectory = &#039;&#039;)
         
                                             <p class="no-description">No description</p>
                                     </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    string
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_location">location</a>(string $file, int $line)
+        
+                                            <p><p>Returns where something is declared, or where something happened, as
+the path of a file and a line in that file.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -190,9 +221,9 @@
             <div id="method-details">
                     <div class="method-item">
                     <h3 id="method___construct">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/TextUI/Output/Compact/Renderer.php#L31">at line 31</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/TextUI/Output/Compact/Renderer.php#L53">at line 53</a></div>
         <code>                    
-    <strong>__construct</strong>(<a href="../../../../PHPUnit/TextUI/Output/Printer.html"><abbr title="PHPUnit\TextUI\Output\Printer">Printer</abbr></a> $printer)
+    <strong>__construct</strong>(<a href="../../../../PHPUnit/TextUI/Output/Printer.html"><abbr title="PHPUnit\TextUI\Output\Printer">Printer</abbr></a> $printer, <a href="../../../../PHPUnit/TextUI/Output/DetailsLimit.html"><abbr title="PHPUnit\TextUI\Output\DetailsLimit">DetailsLimit</abbr></a>|null $detailsLimit = null, string $workingDirectory = &#039;&#039;)
         </code>
     </h3>
     <div class="details">    
@@ -213,6 +244,16 @@
                 <td>$printer</td>
                 <td></td>
             </tr>
+                    <tr>
+                <td><a href="../../../../PHPUnit/TextUI/Output/DetailsLimit.html"><abbr title="PHPUnit\TextUI\Output\DetailsLimit">DetailsLimit</abbr></a>|null</td>
+                <td>$detailsLimit</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>string</td>
+                <td>$workingDirectory</td>
+                <td></td>
+            </tr>
             </table>
 
             
@@ -224,8 +265,62 @@
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_location">
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/TextUI/Output/Compact/Renderer.php#L71">at line 71</a></div>
+        <code>                    string
+    <strong>location</strong>(string $file, int $line)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Returns where something is declared, or where something happened, as
+the path of a file and a line in that file.</p></p>                <p><p>The path of a file inside the working directory is relative to the
+working directory, which the receipt of the test run names. The path
+to a project is otherwise repeated in the header of each record for an
+issue and in each frame of each stack trace. The path of any other file
+is returned as it is, which makes a file outside the working directory
+stand out.</p></p>        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$file</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>int</td>
+                <td>$line</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>string</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_nameOfTest">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/TextUI/Output/Compact/Renderer.php#L36">at line 36</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/TextUI/Output/Compact/Renderer.php#L76">at line 76</a></div>
         <code>                    string
     <strong>nameOfTest</strong>(<a href="../../../../PHPUnit/Event/Code/Test.html"><abbr title="PHPUnit\Event\Code\Test">Test</abbr></a> $test)
         </code>
@@ -269,7 +364,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_printHeader">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/TextUI/Output/Compact/Renderer.php#L59">at line 59</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/TextUI/Output/Compact/Renderer.php#L99">at line 99</a></div>
         <code>                    void
     <strong>printHeader</strong>(string $type, string $title)
         </code>
@@ -320,7 +415,7 @@ Sanitizer::sanitizeControlCharacters() makes visible.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_printLabelledLine">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/TextUI/Output/Compact/Renderer.php#L70">at line 70</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/TextUI/Output/Compact/Renderer.php#L110">at line 110</a></div>
         <code>                    void
     <strong>printLabelledLine</strong>(string $label, string $value)
         </code>
@@ -369,7 +464,7 @@ another line of the record, or for the header of another record.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_printBody">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/TextUI/Output/Compact/Renderer.php#L78">at line 78</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/TextUI/Output/Compact/Renderer.php#L123">at line 123</a></div>
         <code>                    void
     <strong>printBody</strong>(string $body)
         </code>
@@ -380,7 +475,9 @@ another line of the record, or for the header of another record.</p></p>
             
 
         <div class="method-description">
-                            <p><p>Prints one or more lines of user-supplied text that belong to the current record.</p></p>                        
+                            <p><p>Prints one or more lines of user-supplied text that belong to the current record.</p></p>                <p><p>Each line that is not empty is indented.</p>
+<p>When the details are limited, only the beginning of a text that is longer than
+the limit is printed, followed by a line that says how much was left out.</p></p>        
         </div>
         <div class="tags">
                             <h4>Parameters</h4>
@@ -412,7 +509,7 @@ another line of the record, or for the header of another record.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_printThrowable">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/TextUI/Output/Compact/Renderer.php#L83">at line 83</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/TextUI/Output/Compact/Renderer.php#L143">at line 143</a></div>
         <code>                    void
     <strong>printThrowable</strong>(<a href="../../../../PHPUnit/Event/Code/Throwable.html"><abbr title="PHPUnit\Event\Code\Throwable">Throwable</abbr></a> $throwable)
         </code>
@@ -456,7 +553,7 @@ another line of the record, or for the header of another record.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_printStackTrace">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/TextUI/Output/Compact/Renderer.php#L94">at line 94</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/TextUI/Output/Compact/Renderer.php#L154">at line 154</a></div>
         <code>                    void
     <strong>printStackTrace</strong>(string $stackTrace)
         </code>

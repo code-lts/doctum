@@ -101,8 +101,25 @@
                 &nbsp;
     
 
+            <div class="description">
+            <p><p>Takes care of a PHP process that ends although the test runner did not end
+it: because a test calls exit(), for instance, or because PHP raises an
+error that ends the process.</p></p>                    </div>
             
         
+            <h2>Constants</h2>    <table class="table table-condensed">
+                    <tr>
+                <td>
+                                                            private
+                                                                                RESERVED_MEMORY_IN_BYTES
+                                    </td>
+                <td class="last">
+                    <p><em></em></p>
+                    <p></p>
+                </td>
+            </tr>
+            </table>
+
     
     
             <h2>Methods</h2>
@@ -113,7 +130,7 @@
                     static&nbsp;void
                 </div>
                 <div class="col-md-8">
-                    <a href="#method_setMessage">setMessage</a>(string $message, <a target="_blank" rel="noopener" href="https://www.php.net/Closure">Closure</a>|null $details = null)
+                    <a href="#method_setMessage">setMessage</a>(string $message, <a target="_blank" rel="noopener" href="https://www.php.net/Closure">Closure</a>|null $details = null, <a href="../../PHPUnit/Event/Code/Test.html"><abbr title="PHPUnit\Event\Code\Test">Test</abbr></a>|null $test = null)
         
                                             <p class="no-description">No description</p>
                                     </div>
@@ -130,6 +147,42 @@
                                     </div>
                 <div class="col-md-2"></div>
             </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    static&nbsp;void
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_reportPrematureEndUsing">reportPrematureEndUsing</a>(<a target="_blank" rel="noopener" href="https://www.php.net/Closure">Closure</a> $report)
+        
+                                            <p><p>From now on, and until doNotReportPrematureEnd() is called, tests are
+executed, and the end of the PHP process is a premature end also when
+no test is running: when a method that is called before the first or
+after the last test of a test class is running, for instance.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    static&nbsp;void
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_doNotReportPrematureEnd">doNotReportPrematureEnd</a>()
+        
+                                            <p><p>Must be called before the test runner ends the PHP process while tests
+are executed, and when the tests have been executed.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    static&nbsp;bool
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_report">report</a>(<abbr title="PHPUnit\Runner\Receipt\Status">Status</abbr> $status, string $message, <a target="_blank" rel="noopener" href="https://www.php.net/Throwable">Throwable</a>|null $throwable)
+        
+                                            <p><p>Reports a test run that does not reach its end for a reason that the
+test runner knows, because it is about to end the PHP process itself:
+it crashed, or a second signal ended the test run at once.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
             </div>
 
 
@@ -138,9 +191,9 @@
             <div id="method-details">
                     <div class="method-item">
                     <h3 id="method_setMessage">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/ShutdownHandler.php#L37">at line 37</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/ShutdownHandler.php#L52">at line 52</a></div>
         <code>        static            void
-    <strong>setMessage</strong>(string $message, <a target="_blank" rel="noopener" href="https://www.php.net/Closure">Closure</a>|null $details = null)
+    <strong>setMessage</strong>(string $message, <a target="_blank" rel="noopener" href="https://www.php.net/Closure">Closure</a>|null $details = null, <a href="../../PHPUnit/Event/Code/Test.html"><abbr title="PHPUnit\Event\Code\Test">Test</abbr></a>|null $test = null)
         </code>
     </h3>
     <div class="details">    
@@ -164,7 +217,12 @@
                     <tr>
                 <td><a target="_blank" rel="noopener" href="https://www.php.net/Closure">Closure</a>|null</td>
                 <td>$details</td>
-                <td><p>returns what is printed after the message, which is only worked out when the PHP process ends prematurely, in parts: each part is printed, after an empty line, before the next one is worked out, so that it is printed even when working out the next one ends the process</p></td>
+                <td><p>returns what describes the end of the PHP process in detail, which is only worked out when the PHP process ends prematurely, in parts, and is passed whether code of the project may be called to work it out: when it is printed after the message, each part is printed, after an empty line, before the next one is worked out, so that it is printed even when working out the next one ends the process</p></td>
+            </tr>
+                    <tr>
+                <td><a href="../../PHPUnit/Event/Code/Test.html"><abbr title="PHPUnit\Event\Code\Test">Test</abbr></a>|null</td>
+                <td>$test</td>
+                <td><p>the test that is running, when the message is about one: the events of a property are only emitted once it has been checked, so this is the only thing that names it when the PHP process ends while it is checked</p></td>
             </tr>
             </table>
 
@@ -187,7 +245,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_resetMessage">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/ShutdownHandler.php#L45">at line 45</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/ShutdownHandler.php#L61">at line 61</a></div>
         <code>        static            void
     <strong>resetMessage</strong>()
         </code>
@@ -209,6 +267,151 @@
         <tr>
             <td>void</td>
             <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_reportPrematureEndUsing">
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/ShutdownHandler.php#L89">at line 89</a></div>
+        <code>        static            void
+    <strong>reportPrematureEndUsing</strong>(<a target="_blank" rel="noopener" href="https://www.php.net/Closure">Closure</a> $report)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>From now on, and until doNotReportPrematureEnd() is called, tests are
+executed, and the end of the PHP process is a premature end also when
+no test is running: when a method that is called before the first or
+after the last test of a test class is running, for instance.</p></p>                <p><p>The callable is passed how the test run ended, the message that
+describes this, the throwable that made the test runner crash, if
+that is how the test run ended, the test that was running, if the
+message is about one, and what describes the end of the PHP process in
+detail, if there is such a description. It prints the message and
+writes what records how the test run ended.</p>
+<p>It returns whether the details are part of what it printed, or must
+not be printed at all. When they are not, they are printed after the
+callable has returned: something that is printed after the message may
+be worked out by code of the project, which can end the PHP process as
+well, while what the callable prints and writes must be complete.</p></p>        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><a target="_blank" rel="noopener" href="https://www.php.net/Closure">Closure</a></td>
+                <td>$report</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_doNotReportPrematureEnd">
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/ShutdownHandler.php#L100">at line 100</a></div>
+        <code>        static            void
+    <strong>doNotReportPrematureEnd</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Must be called before the test runner ends the PHP process while tests
+are executed, and when the tests have been executed.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_report">
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/ShutdownHandler.php#L117">at line 117</a></div>
+        <code>        static            bool
+    <strong>report</strong>(<abbr title="PHPUnit\Runner\Receipt\Status">Status</abbr> $status, string $message, <a target="_blank" rel="noopener" href="https://www.php.net/Throwable">Throwable</a>|null $throwable)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Reports a test run that does not reach its end for a reason that the
+test runner knows, because it is about to end the PHP process itself:
+it crashed, or a second signal ended the test run at once.</p></p>                <p><p>Nothing is reported by this class when the PHP process ends after that.</p></p>        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><abbr title="PHPUnit\Runner\Receipt\Status">Status</abbr></td>
+                <td>$status</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>string</td>
+                <td>$message</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td><a target="_blank" rel="noopener" href="https://www.php.net/Throwable">Throwable</a>|null</td>
+                <td>$throwable</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>bool</td>
+            <td><p>false when there is nothing to report with: the test run has not begun, or it has reached its end</p></td>
         </tr>
     </table>
 

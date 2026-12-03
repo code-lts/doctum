@@ -104,8 +104,9 @@
             <div class="description">
             <p><p>Enforces the wall-clock time limit for the entire test run.</p></p>            <p><p>The time limit is checked before a test is started and whenever a test has
 finished: no test is started after the time limit was exceeded.</p>
-<p>When the pcntl extension is available, an alarm is additionally set for the
-point in time at which the time limit is exceeded. Code that is run on
+<p>An alarm is additionally set for the point in time at which the time limit
+is exceeded. This requires the pcntl extension: a time limit for the test
+run can only be configured when canBeEnforced() returns true. Code that is run on
 behalf of a test and that is running in the test runner's process at that
 point in time, a test, a before-first-test method, an after-last-test
 method, or a data provider, is aborted with an exception, so that code that
@@ -120,8 +121,7 @@ catches the exception, must not keep the test run from ending either: when
 the execution of the tests has not ended when the grace period that follows
 the exceeded time limit is over, the test run is stopped right where it is.</p>
 <p>All of this requires that the test runner's process executes PHP code. A
-watchdog process takes care of the cases in which it does not, as well as
-of the case in which the pcntl extension is not available.</p></p>        </div>
+watchdog process takes care of the cases in which it does not.</p></p>        </div>
             
         
             <h2>Constants</h2>    <table class="table table-condensed">
@@ -155,13 +155,25 @@ instance to clean up, may take.</p></em></p>
             <div class="container-fluid underlined">
                     <div class="row">
                 <div class="col-md-2 type">
+                    static&nbsp;bool
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_canBeEnforced">canBeEnforced</a>()
+        
+                                            <p><p>Whether code that is running when the time limit is exceeded can be
+aborted, which requires functions of the pcntl extension. Without
+them, a test that hangs would keep the test run from ending when its
+time limit is exceeded: such a time limit is not a limit.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
                     static&nbsp;void
                 </div>
                 <div class="col-md-8">
                     <a href="#method_init">init</a>(<a href="../../../PHPUnit/Event/Facade.html"><abbr title="PHPUnit\Event\Facade">Facade</abbr></a> $facade, int $timeLimit)
         
-                                            <p class="no-description">No description</p>
-                                    </div>
+                                            <p><p>Must only be called when canBeEnforced() returns true.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -362,8 +374,44 @@ test run is exceeded while the test runs.</p></p>                </div>
 
             <div id="method-details">
                     <div class="method-item">
+                    <h3 id="method_canBeEnforced">
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L123">at line 123</a></div>
+        <code>        static            bool
+    <strong>canBeEnforced</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Whether code that is running when the time limit is exceeded can be
+aborted, which requires functions of the pcntl extension. Without
+them, a test that hangs would keep the test run from ending when its
+time limit is exceeded: such a time limit is not a limit.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>bool</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_init">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L121">at line 121</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L135">at line 135</a></div>
         <code>        static            void
     <strong>init</strong>(<a href="../../../PHPUnit/Event/Facade.html"><abbr title="PHPUnit\Event\Facade">Facade</abbr></a> $facade, int $timeLimit)
         </code>
@@ -374,8 +422,7 @@ test run is exceeded while the test runs.</p></p>                </div>
             
 
         <div class="method-description">
-                            <p class="no-description">No description</p>
-                    
+                            <p><p>Must only be called when canBeEnforced() returns true.</p></p>                        
         </div>
         <div class="tags">
                             <h4>Parameters</h4>
@@ -412,7 +459,7 @@ test run is exceeded while the test runs.</p></p>                </div>
             </div>
                     <div class="method-item">
                     <h3 id="method_isActive">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L133">at line 133</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L147">at line 147</a></div>
         <code>        static            bool
     <strong>isActive</strong>()
         </code>
@@ -445,7 +492,7 @@ test run is exceeded while the test runs.</p></p>                </div>
             </div>
                     <div class="method-item">
                     <h3 id="method_enterTest">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L149">at line 149</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L163">at line 163</a></div>
         <code>        static            void
     <strong>enterTest</strong>(<a target="_blank" rel="noopener" href="https://www.php.net/Closure">Closure</a>|null $reportWhenTestRunIsStopped = null)
         </code>
@@ -492,7 +539,7 @@ was exceeded. It is passed the exception to report the test with.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_enterExampleOfProperty">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L168">at line 168</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L182">at line 182</a></div>
         <code>        static            void
     <strong>enterExampleOfProperty</strong>()
         </code>
@@ -530,7 +577,7 @@ replayed after that so that the property can be reported with it.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_enterHookMethod">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L182">at line 182</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L196">at line 196</a></div>
         <code>        static            void
     <strong>enterHookMethod</strong>()
         </code>
@@ -565,7 +612,7 @@ running.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_enterDataProvider">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L195">at line 195</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L209">at line 209</a></div>
         <code>        static            void
     <strong>enterDataProvider</strong>()
         </code>
@@ -599,7 +646,7 @@ limit is exceeded while it is running.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_leave">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L207">at line 207</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L221">at line 221</a></div>
         <code>        static            void
     <strong>leave</strong>()
         </code>
@@ -632,7 +679,7 @@ limit is exceeded while it is running.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_stopTestRunUsing">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L223">at line 223</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L237">at line 237</a></div>
         <code>        static            void
     <strong>stopTestRunUsing</strong>(<a target="_blank" rel="noopener" href="https://www.php.net/Closure">Closure</a> $stop)
         </code>
@@ -677,7 +724,7 @@ why the test run is stopped and has to end the process.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_executionOfTestsHasEnded">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L237">at line 237</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L251">at line 251</a></div>
         <code>        static            void
     <strong>executionOfTestsHasEnded</strong>()
         </code>
@@ -712,7 +759,7 @@ instance generating a code coverage report, is not stopped.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_check">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L251">at line 251</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L265">at line 265</a></div>
         <code>        static            void
     <strong>check</strong>()
         </code>
@@ -747,7 +794,7 @@ execution of the tests has ended.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_isExceededWithin">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L264">at line 264</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L278">at line 278</a></div>
         <code>        static            bool
     <strong>isExceededWithin</strong>(int $seconds)
         </code>
@@ -791,7 +838,7 @@ has passed.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_deadlineForChildProcess">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L282">at line 282</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L296">at line 296</a></div>
         <code>        static            int|null
     <strong>deadlineForChildProcess</strong>()
         </code>
@@ -828,7 +875,7 @@ test, is given the grace period instead.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_exceptionForAbortedTest">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L295">at line 295</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L309">at line 309</a></div>
         <code>        static            <a href="../../../PHPUnit/Runner/TimeLimit/TimeLimitExceededException.html"><abbr title="PHPUnit\Runner\TimeLimit\TimeLimitExceededException">TimeLimitExceededException</abbr></a>
     <strong>exceptionForAbortedTest</strong>()
         </code>
@@ -862,7 +909,7 @@ time limit for the test run was exceeded.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_deadlineReached">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L309">at line 309</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L323">at line 323</a></div>
         <code>        static            bool
     <strong>deadlineReached</strong>()
         </code>
@@ -897,7 +944,7 @@ deadline is otherwise only checked when a test has finished.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_deadlineHasPassed">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L327">at line 327</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L341">at line 341</a></div>
         <code>        static            bool
     <strong>deadlineHasPassed</strong>()
         </code>
@@ -934,7 +981,7 @@ their results arrive in suite order, if at all.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_timeLimitExceeded">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L340">at line 340</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L354">at line 354</a></div>
         <code>        static            void
     <strong>timeLimitExceeded</strong>()
         </code>
@@ -968,7 +1015,7 @@ test run was exceeded, unless it has already been emitted.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_messageForAbortedTest">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L351">at line 351</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L365">at line 365</a></div>
         <code>        static            string
     <strong>messageForAbortedTest</strong>()
         </code>
@@ -1002,7 +1049,7 @@ test run is exceeded while the test runs.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_checkTimeLimit">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L374">at line 374</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/TimeLimit/TimeLimitHandler.php#L387">at line 387</a></div>
         <code>                    void
     <strong>checkTimeLimit</strong>()
         </code>

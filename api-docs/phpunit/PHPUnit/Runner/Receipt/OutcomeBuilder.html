@@ -120,6 +120,41 @@ from, so that the receipt and the shell exit code cannot disagree about
 what happened.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    <abbr title="PHPUnit\Runner\Receipt\Status">Status</abbr>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_status">status</a>(<a href="../../../PHPUnit/TestRunner/TestResult/TestResult.html"><abbr title="PHPUnit\TestRunner\TestResult\TestResult">TestResult</abbr></a> $result, bool $started, bool $interrupted)
+        
+                                            <p><p>The order mirrors the precedence of the shell exit code: an exceeded
+time limit ends the test run no matter what else happened.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    <a href="../../../PHPUnit/Runner/Receipt/Outcome.html"><abbr title="PHPUnit\Runner\Receipt\Outcome">Outcome</abbr></a>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_buildForTestRunThatDidNotReachItsEnd">buildForTestRunThatDidNotReachItsEnd</a>(<abbr title="PHPUnit\Runner\Receipt\Status">Status</abbr> $status, <a href="../../../PHPUnit/TestRunner/TestResult/TestResult.html"><abbr title="PHPUnit\TestRunner\TestResult\TestResult">TestResult</abbr></a>|null $result, int $shellExitCode, float $duration)
+        
+                                            <p><p>A test run that did not reach its end: the PHP process ended although
+the test runner did not end it, the test runner crashed, or a second
+signal ended the test run at once.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    <a href="../../../PHPUnit/Runner/Receipt/Outcome.html"><abbr title="PHPUnit\Runner\Receipt\Outcome">Outcome</abbr></a>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_buildForTestRunThatWasNotStarted">buildForTestRunThatWasNotStarted</a>(int $shellExitCode)
+        
+                                            <p><p>A test run that the test runner did not start, and that it ended
+itself: the cache directory cannot be written to, or the bootstrap
+script cannot be loaded, for instance.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
             </div>
 
 
@@ -176,6 +211,168 @@ what happened.</p></p>
                 <td>float</td>
                 <td>$duration</td>
                 <td><p>the time it took to run the tests, in seconds</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a href="../../../PHPUnit/Runner/Receipt/Outcome.html"><abbr title="PHPUnit\Runner\Receipt\Outcome">Outcome</abbr></a></td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_status">
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Receipt/OutcomeBuilder.php#L53">at line 53</a></div>
+        <code>                    <abbr title="PHPUnit\Runner\Receipt\Status">Status</abbr>
+    <strong>status</strong>(<a href="../../../PHPUnit/TestRunner/TestResult/TestResult.html"><abbr title="PHPUnit\TestRunner\TestResult\TestResult">TestResult</abbr></a> $result, bool $started, bool $interrupted)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>The order mirrors the precedence of the shell exit code: an exceeded
+time limit ends the test run no matter what else happened.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><a href="../../../PHPUnit/TestRunner/TestResult/TestResult.html"><abbr title="PHPUnit\TestRunner\TestResult\TestResult">TestResult</abbr></a></td>
+                <td>$result</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>bool</td>
+                <td>$started</td>
+                <td><p>whether the test runner got to the point at which it runs tests</p></td>
+            </tr>
+                    <tr>
+                <td>bool</td>
+                <td>$interrupted</td>
+                <td><p>whether a signal ended the test run</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><abbr title="PHPUnit\Runner\Receipt\Status">Status</abbr></td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_buildForTestRunThatDidNotReachItsEnd">
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Receipt/OutcomeBuilder.php#L87">at line 87</a></div>
+        <code>                    <a href="../../../PHPUnit/Runner/Receipt/Outcome.html"><abbr title="PHPUnit\Runner\Receipt\Outcome">Outcome</abbr></a>
+    <strong>buildForTestRunThatDidNotReachItsEnd</strong>(<abbr title="PHPUnit\Runner\Receipt\Status">Status</abbr> $status, <a href="../../../PHPUnit/TestRunner/TestResult/TestResult.html"><abbr title="PHPUnit\TestRunner\TestResult\TestResult">TestResult</abbr></a>|null $result, int $shellExitCode, float $duration)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>A test run that did not reach its end: the PHP process ended although
+the test runner did not end it, the test runner crashed, or a second
+signal ended the test run at once.</p></p>                <p><p>The numbers are those of the tests that had ended by then: a test that
+was running is not one of them. There is no result to take numbers
+from when the test runner was not yet prepared to run tests, for
+instance while the bootstrap script was loaded.</p></p>        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><abbr title="PHPUnit\Runner\Receipt\Status">Status</abbr></td>
+                <td>$status</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td><a href="../../../PHPUnit/TestRunner/TestResult/TestResult.html"><abbr title="PHPUnit\TestRunner\TestResult\TestResult">TestResult</abbr></a>|null</td>
+                <td>$result</td>
+                <td><p>null when the test runner was not yet prepared to run tests</p></td>
+            </tr>
+                    <tr>
+                <td>int</td>
+                <td>$shellExitCode</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>float</td>
+                <td>$duration</td>
+                <td><p>the time it took to run the tests, in seconds</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a href="../../../PHPUnit/Runner/Receipt/Outcome.html"><abbr title="PHPUnit\Runner\Receipt\Outcome">Outcome</abbr></a></td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_buildForTestRunThatWasNotStarted">
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Receipt/OutcomeBuilder.php#L103">at line 103</a></div>
+        <code>                    <a href="../../../PHPUnit/Runner/Receipt/Outcome.html"><abbr title="PHPUnit\Runner\Receipt\Outcome">Outcome</abbr></a>
+    <strong>buildForTestRunThatWasNotStarted</strong>(int $shellExitCode)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>A test run that the test runner did not start, and that it ended
+itself: the cache directory cannot be written to, or the bootstrap
+script cannot be loaded, for instance.</p></p>                <p><p>There is no result to take numbers from: no test was run.</p></p>        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>int</td>
+                <td>$shellExitCode</td>
+                <td></td>
             </tr>
             </table>
 
