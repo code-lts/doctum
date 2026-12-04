@@ -4003,8 +4003,8 @@ If invoice is transferred in bookkeeping -&gt; no (-1)
 If invoice has a definitive ref, is not last in ref -&gt; no (-2)
 If invoice has a definitive ref, is not last in a situation cycle -&gt; no (-3)
 If there is one payment -&gt; no (-4)
-If already sent by email -&gt; no (-5)
-If already printed -&gt; no (-6)
+If already sent by email and no INVOICE_CAN_BE_REMOVED_EVEN_IF_SENT_BY_EMAIL -&gt; no (-5)
+If already printed and INVOICE_CANT_BE_REMOVED_IF_PRINTED_OR_DOWNLOADED -&gt; no (-6)
 If running a LNE version and customer invoice was validated -&gt; no (-7)
 Other value (may be returned by a hook -10, -11, ...)
 Otherwise -&gt; yes (2)</p></p>                </div>
@@ -12552,8 +12552,8 @@ If invoice is transferred in bookkeeping -&gt; no (-1)
 If invoice has a definitive ref, is not last in ref -&gt; no (-2)
 If invoice has a definitive ref, is not last in a situation cycle -&gt; no (-3)
 If there is one payment -&gt; no (-4)
-If already sent by email -&gt; no (-5)
-If already printed -&gt; no (-6)
+If already sent by email and no INVOICE_CAN_BE_REMOVED_EVEN_IF_SENT_BY_EMAIL -&gt; no (-5)
+If already printed and INVOICE_CANT_BE_REMOVED_IF_PRINTED_OR_DOWNLOADED -&gt; no (-6)
 If running a LNE version and customer invoice was validated -&gt; no (-7)
 Other value (may be returned by a hook -10, -11, ...)
 Otherwise -&gt; yes (2)</p></p>                <p><p>@return    int         Return integer &lt;=0 if no, &gt;0 if yes</p></p>        
@@ -12569,7 +12569,7 @@ Otherwise -&gt; yes (2)</p></p>                <p><p>@return    int         Retu
             </div>
                     <div class="method-item">
                     <h3 id="method_getVentilExportCompta">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/commoninvoice.class.php#L1025">at line 1025</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/commoninvoice.class.php#L1026">at line 1026</a></div>
         <code>                    int
     <strong>getVentilExportCompta</strong>(int $mode = 0)
         </code>
@@ -12612,7 +12612,7 @@ Otherwise -&gt; yes (2)</p></p>                <p><p>@return    int         Retu
             </div>
                     <div class="method-item">
                     <h3 id="method_getNextNumRef">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/commoninvoice.class.php#L1066">at line 1066</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/commoninvoice.class.php#L1067">at line 1067</a></div>
         <code>                    string
     <strong>getNextNumRef</strong>(<a href="Societe.html">Societe</a> $soc, string $mode = &#039;next&#039;)
         </code>
@@ -12660,7 +12660,7 @@ Otherwise -&gt; yes (2)</p></p>                <p><p>@return    int         Retu
             </div>
                     <div class="method-item">
                     <h3 id="method_getLibType">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/commoninvoice.class.php#L1078">at line 1078</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/commoninvoice.class.php#L1079">at line 1079</a></div>
         <code>                    string
     <strong>getLibType</strong>(int $withbadge = 0)
         </code>
@@ -12703,7 +12703,7 @@ Otherwise -&gt; yes (2)</p></p>                <p><p>@return    int         Retu
             </div>
                     <div class="method-item">
                     <h3 id="method_getSubtypeLabel">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/commoninvoice.class.php#L1121">at line 1121</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/commoninvoice.class.php#L1122">at line 1122</a></div>
         <code>                    string|int
     <strong>getSubtypeLabel</strong>($table = &#039;&#039;)
         </code>
@@ -12746,7 +12746,7 @@ Otherwise -&gt; yes (2)</p></p>                <p><p>@return    int         Retu
             </div>
                     <div class="method-item">
                     <h3 id="method_getArrayOfInvoiceSubtypes">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/commoninvoice.class.php#L1155">at line 1155</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/commoninvoice.class.php#L1156">at line 1156</a></div>
         <code>                    array&lt;int, string&gt;|array&lt;string, int&gt;
     <strong>getArrayOfInvoiceSubtypes</strong>($mode = 0)
         </code>
@@ -12789,7 +12789,7 @@ Otherwise -&gt; yes (2)</p></p>                <p><p>@return    int         Retu
             </div>
                     <div class="method-item">
                     <h3 id="method_getLibStatut">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/commoninvoice.class.php#L1197">at line 1197</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/commoninvoice.class.php#L1198">at line 1198</a></div>
         <code>                    
     <strong>getLibStatut</strong>($mode = 0, int|float $alreadypaid = -1)
         </code>
@@ -12829,7 +12829,7 @@ Otherwise -&gt; yes (2)</p></p>                <p><p>@return    int         Retu
             </div>
                     <div class="method-item">
                     <h3 id="method_LibStatut">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/commoninvoice.class.php#L1221">at line 1221</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/commoninvoice.class.php#L1222">at line 1222</a></div>
         <code>                    string
     <strong>LibStatut</strong>(int $paye, int $status, int&lt;0, 6&gt; $mode = 0, int|float $alreadypaid = -1, int $type = -1, $moreparams = array())
         </code>
@@ -12898,7 +12898,7 @@ Otherwise -&gt; yes (2)</p></p>                <p><p>@return    int         Retu
             </div>
                     <div class="method-item">
                     <h3 id="method_calculate_date_lim_reglement">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/commoninvoice.class.php#L1350">at line 1350</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/commoninvoice.class.php#L1351">at line 1351</a></div>
         <code>                    
     <strong>calculate_date_lim_reglement</strong>(int $cond_reglement = 0)
         </code>
@@ -12934,7 +12934,7 @@ conditions and billing date.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_demande_prelevement">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/commoninvoice.class.php#L1456">at line 1456</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/commoninvoice.class.php#L1457">at line 1457</a></div>
         <code>                    
     <strong>demande_prelevement</strong>(<a href="User.html">User</a> $fuser, float $amount = 0, string $type = &#039;direct-debit&#039;, string $sourcetype = &#039;facture&#039;, int $checkduplicateamongall = 0, int $ribId = 0)
         </code>
@@ -12999,7 +12999,7 @@ conditions and billing date.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_makeStripeCardRequest">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/commoninvoice.class.php#L1654">at line 1654</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/commoninvoice.class.php#L1655">at line 1655</a></div>
         <code>                    int
     <strong>makeStripeCardRequest</strong>(<a href="User.html">User</a> $fuser, $id, $sourcetype = &#039;facture&#039;)
         </code>
@@ -13057,7 +13057,7 @@ Send email to customer ?</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_makeStripeSepaRequest">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/commoninvoice.class.php#L1672">at line 1672</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/commoninvoice.class.php#L1673">at line 1673</a></div>
         <code>                    int
     <strong>makeStripeSepaRequest</strong>(<a href="User.html">User</a> $fuser, $did, $type = &#039;direct-debit&#039;, $sourcetype = &#039;facture&#039;, $service = &#039;&#039;, $forcestripe = &#039;&#039;)
         </code>
@@ -13131,7 +13131,7 @@ Send the payment order to the service (for a direct debit order or a credit tran
             </div>
                     <div class="method-item">
                     <h3 id="method_demande_prelevement_delete">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/commoninvoice.class.php#L2216">at line 2216</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/commoninvoice.class.php#L2217">at line 2217</a></div>
         <code>                    
     <strong>demande_prelevement_delete</strong>($fuser, int $did)
         </code>
@@ -13171,7 +13171,7 @@ Send the payment order to the service (for a direct debit order or a credit tran
             </div>
                     <div class="method-item">
                     <h3 id="method_buildEPCQrCodeString">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/commoninvoice.class.php#L2236">at line 2236</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/commoninvoice.class.php#L2237">at line 2237</a></div>
         <code>                    string
     <strong>buildEPCQrCodeString</strong>()
         </code>
@@ -13204,7 +13204,7 @@ Send the payment order to the service (for a direct debit order or a credit tran
             </div>
                     <div class="method-item">
                     <h3 id="method_buildZATCAQRString">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/commoninvoice.class.php#L2301">at line 2301</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/commoninvoice.class.php#L2302">at line 2302</a></div>
         <code>                    string
     <strong>buildZATCAQRString</strong>()
         </code>
@@ -13237,7 +13237,7 @@ Send the payment order to the service (for a direct debit order or a credit tran
             </div>
                     <div class="method-item">
                     <h3 id="method_buildSwitzerlandQRString">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/commoninvoice.class.php#L2362">at line 2362</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/commoninvoice.class.php#L2363">at line 2363</a></div>
         <code>                    string
     <strong>buildSwitzerlandQRString</strong>()
         </code>
