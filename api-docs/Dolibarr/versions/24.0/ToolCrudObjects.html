@@ -200,8 +200,54 @@ to follow the same structure than APIs.</p></p>                    </div>
                                                                                 PERM_MAP
                                     </td>
                 <td class="last">
-                    <p><em><p>Permission map for CRUD operations.</p></em></p>
-                    <p><p>Maps object types to their required Dolibarr permission (module, permission).</p></p>
+                    <p><em><p>Permission map for write (create/update) operations.</p></em></p>
+                    <p><p>Each object type maps to a list of alternative permissions, given as
+(module, level1[, level2]); holding any of them is enough. Purchase orders and vendor
+invoices need two alternatives because their permissions exist in two namespaces since
+v24: the legacy 'fournisseur' one and the one of the modSupplierOrder / modSupplierInvoice
+modules they have been split into. The core does the same, see the computation of
+$permissiontoadd in fourn/commande/list.php.</p></p>
+                </td>
+            </tr>
+                    <tr>
+                <td>
+                                                            private
+                                                                                DELETE_PERM_MAP
+                                    </td>
+                <td class="last">
+                    <p><em><p>Permission map for delete operations.</p></em></p>
+                    <p><p>A write permission must never be enough to delete a record, so deletion is checked
+against its own dedicated permission. Same two namespaces remark as PERM_MAP.</p></p>
+                </td>
+            </tr>
+                    <tr>
+                <td>
+                                                            private
+                                                                                ACCESS_MAP
+                                    </td>
+                <td class="last">
+                    <p><em><p>Parameters used to call restrictedArea() on an already fetched object, so that the
+entity and the thirdparty restrictions of the user are enforced on that object.</p></em></p>
+                    <p><p>'feature' mirrors the restrictedArea() calls made by the matching card.php pages.
+'tableandshare' must always be provided here: restrictedArea() does not fall back to
+the feature name, and checkUserAccessToObject() needs the table to run its entity
+check when the multicompany module is enabled.</p></p>
+                </td>
+            </tr>
+                    <tr>
+                <td>
+                                                            private
+                                                                                ALLOWED_HEADER_FIELDS
+                                    </td>
+                <td class="last">
+                    <p><em><p>Whitelist of header properties that a caller is allowed to set on a document.</p></em></p>
+                    <p><p>The header comes from an LLM or from an external MCP client, so it must never be
+assigned to the object as-is: properties such as 'id', 'entity', 'ref' or
+'fk_user_author' would otherwise be attacker controlled. In particular, setting both
+'id' and 'entity' makes setEntity() (called by every create() method) honor the
+submitted entity, which allows creating a document inside another entity.</p>
+<p>Keys listed here are the ones advertised by getDefinitions(), plus every per-type
+date field declared in $this-&gt;map.</p></p>
                 </td>
             </tr>
             </table>
@@ -353,7 +399,7 @@ ToolProducts) already use this signature; this aligns ToolCrudObjects with them.
             </div>
                     <div class="method-item">
                     <h3 id="method_getDefinitions">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/ai/tools/crud_objects.class.php#L152">at line 152</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/ai/tools/crud_objects.class.php#L226">at line 226</a></div>
         <code>                    array
     <strong>getDefinitions</strong>()
         </code>
@@ -386,7 +432,7 @@ ToolProducts) already use this signature; this aligns ToolCrudObjects with them.
             </div>
                     <div class="method-item">
                     <h3 id="method_execute">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/ai/tools/crud_objects.class.php#L335">at line 335</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/ai/tools/crud_objects.class.php#L409">at line 409</a></div>
         <code>                    mixed
     <strong>execute</strong>(string $name, array $args)
         </code>
@@ -434,7 +480,7 @@ ToolProducts) already use this signature; this aligns ToolCrudObjects with them.
             </div>
                     <div class="method-item">
                     <h3 id="method_getCategories">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/ai/tools/crud_objects.class.php#L323">at line 323</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/ai/tools/crud_objects.class.php#L397">at line 397</a></div>
         <code>                    array
     <strong>getCategories</strong>()
         </code>
