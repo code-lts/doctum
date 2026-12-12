@@ -3878,7 +3878,7 @@ CommonSignedObject</a></small></div>
                     
                 </div>
                 <div class="col-md-8">
-                    <a href="#method_getListOfContracts">getListOfContracts</a>(&quot;all&quot;|&quot;others&quot; $option = &#039;all&#039;, int[] $status = [], string[] $product_categories = [], int[] $line_status = [])
+                    <a href="#method_getListOfContracts">getListOfContracts</a>(&quot;all&quot;|&quot;others&quot; $option = &#039;all&#039;, int[] $status = [], string[] $product_categories = [], int[] $line_status = [], int&lt;0, 1&gt; $nofetch = 0)
         
                                             <p><p>Return list of other contracts for the same company than current contract</p></p>                </div>
                 <div class="col-md-2"></div>
@@ -11868,7 +11868,7 @@ CommonSignedObject</a> <a href="https://github.com/dolibarr/dolibarr/blob/24.0/h
             </div>
                     <div class="method-item">
                     <h3 id="method_setSignedStatus">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L3044">at line 3044</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L3056">at line 3056</a></div>
         <code>                    int
     <strong>setSignedStatus</strong>(<a href="User.html">User</a> $user, int $status = 0, int $notrigger = 0, string $triggercode = &#039;&#039;)
         </code>
@@ -13283,9 +13283,9 @@ CommonSignedObject</a> <a href="https://github.com/dolibarr/dolibarr/blob/24.0/h
             </div>
                     <div class="method-item">
                     <h3 id="method_getListOfContracts">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L2269">at line 2269</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L2270">at line 2270</a></div>
         <code>                    
-    <strong>getListOfContracts</strong>(&quot;all&quot;|&quot;others&quot; $option = &#039;all&#039;, int[] $status = [], string[] $product_categories = [], int[] $line_status = [])
+    <strong>getListOfContracts</strong>(&quot;all&quot;|&quot;others&quot; $option = &#039;all&#039;, int[] $status = [], string[] $product_categories = [], int[] $line_status = [], int&lt;0, 1&gt; $nofetch = 0)
         </code>
     </h3>
     <div class="details">    
@@ -13318,7 +13318,12 @@ CommonSignedObject</a> <a href="https://github.com/dolibarr/dolibarr/blob/24.0/h
                     <tr>
                 <td>int[]</td>
                 <td>$line_status</td>
-                <td><p>sort contracts where lines have these status
+                <td><p>sort contracts where lines have these status</p></td>
+            </tr>
+                    <tr>
+                <td>int&lt;0, 1&gt;</td>
+                <td>$nofetch</td>
+                <td><p>1 = return objects with only id, ref, status and socid loaded, without fetch()
 @return array&lt;int,Contrat&gt;|int&lt;min,-1&gt;                  Array of contracts id or &lt;0 if error</p></td>
             </tr>
             </table>
@@ -13333,7 +13338,7 @@ CommonSignedObject</a> <a href="https://github.com/dolibarr/dolibarr/blob/24.0/h
             </div>
                     <div class="method-item">
                     <h3 id="method_load_board">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L2315">at line 2315</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L2327">at line 2327</a></div>
         <code>                    
     <strong>load_board</strong>($user, &quot;inactive&quot;|&quot;expired&quot;|&quot;active&quot; $mode)
         </code>
@@ -13373,7 +13378,7 @@ CommonSignedObject</a> <a href="https://github.com/dolibarr/dolibarr/blob/24.0/h
             </div>
                     <div class="method-item">
                     <h3 id="method_loadStateBoard">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L2414">at line 2414</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L2426">at line 2426</a></div>
         <code>                    
     <strong>loadStateBoard</strong>()
         </code>
@@ -13397,7 +13402,7 @@ CommonSignedObject</a> <a href="https://github.com/dolibarr/dolibarr/blob/24.0/h
             </div>
                     <div class="method-item">
                     <h3 id="method_getIdBillingContact">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L2453">at line 2453</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L2465">at line 2465</a></div>
         <code>                    
     <strong>getIdBillingContact</strong>()
         </code>
@@ -13421,7 +13426,7 @@ CommonSignedObject</a> <a href="https://github.com/dolibarr/dolibarr/blob/24.0/h
             </div>
                     <div class="method-item">
                     <h3 id="method_getIdServiceContact">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L2463">at line 2463</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L2475">at line 2475</a></div>
         <code>                    
     <strong>getIdServiceContact</strong>()
         </code>
@@ -13445,7 +13450,7 @@ CommonSignedObject</a> <a href="https://github.com/dolibarr/dolibarr/blob/24.0/h
             </div>
                     <div class="method-item">
                     <h3 id="method_initAsSpecimen">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L2476">at line 2476</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L2488">at line 2488</a></div>
         <code>                    int
     <strong>initAsSpecimen</strong>()
         </code>
@@ -13479,7 +13484,7 @@ id must be 0 if object instance is a specimen.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getLinesArray">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L2548">at line 2548</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L2560">at line 2560</a></div>
         <code>                    
     <strong>getLinesArray</strong>()
         </code>
@@ -13503,7 +13508,7 @@ id must be 0 if object instance is a specimen.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getTicketsArray">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L2558">at line 2558</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L2570">at line 2570</a></div>
         <code>                    
     <strong>getTicketsArray</strong>()
         </code>
@@ -13527,7 +13532,7 @@ id must be 0 if object instance is a specimen.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_generateDocument">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L2580">at line 2580</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L2592">at line 2592</a></div>
         <code>                    
     <strong>generateDocument</strong>($modele, <a href="Translate.html">Translate</a> $outputlangs, $hidedetails = 0, $hidedesc = 0, $hideref = 0, $moreparams = null)
         </code>
@@ -13591,7 +13596,7 @@ id must be 0 if object instance is a specimen.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_replaceThirdparty">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L2613">at line 2613</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L2625">at line 2625</a></div>
         <code>        static            bool
     <strong>replaceThirdparty</strong>(<a href="DoliDB.html">DoliDB</a> $dbs, int $origin_id, int $dest_id)
         </code>
@@ -13644,7 +13649,7 @@ id must be 0 if object instance is a specimen.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_replaceProduct">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L2630">at line 2630</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L2642">at line 2642</a></div>
         <code>        static            bool
     <strong>replaceProduct</strong>(<a href="DoliDB.html">DoliDB</a> $db, int $origin_id, int $dest_id)
         </code>
@@ -13697,7 +13702,7 @@ id must be 0 if object instance is a specimen.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_createFromClone">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L2647">at line 2647</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L2659">at line 2659</a></div>
         <code>                    int
     <strong>createFromClone</strong>(<a href="User.html">User</a> $user, int $socid = 0, int $notrigger = 0)
         </code>
@@ -13750,7 +13755,7 @@ id must be 0 if object instance is a specimen.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_doAutoRenewContracts">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L2763">at line 2763</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L2775">at line 2775</a></div>
         <code>                    int
     <strong>doAutoRenewContracts</strong>(int $thirdparty_id = 0, int $delayindaysshort = 0)
         </code>
@@ -13800,7 +13805,7 @@ Loop on each contract lines and update the end of date. Do not execute the updat
             </div>
                     <div class="method-item">
                     <h3 id="method_contractCmpDate">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L2949">at line 2949</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L2961">at line 2961</a></div>
         <code>        static            int
     <strong>contractCmpDate</strong>(object $a, object $b)
         </code>
@@ -13848,7 +13853,7 @@ Loop on each contract lines and update the end of date. Do not execute the updat
             </div>
                     <div class="method-item">
                     <h3 id="method_getKanbanView">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L2964">at line 2964</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L2976">at line 2976</a></div>
         <code>                    
     <strong>getKanbanView</strong>(string $option = &#039;&#039;, $arraydata = null)
         </code>
@@ -13889,7 +13894,7 @@ Loop on each contract lines and update the end of date. Do not execute the updat
             </div>
                     <div class="method-item">
                     <h3 id="method_getTotalizedLines">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L3001">at line 3001</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/contrat/class/contrat.class.php#L3013">at line 3013</a></div>
         <code>                    
     <strong>getTotalizedLines</strong>($statut, int $expired)
         </code>
