@@ -114,7 +114,7 @@
             <table class="table table-condensed">
                     <tr>
                 <td class="type" id="property_wheres">
-                                        protected                                        array
+                                        protected                                        <abbr title="DirectoryTree\ImapEngine\Connection\list&lt;\DirectoryTree\ImapEngine\Connection\Wheres\WhereClauseInterface&gt;">WhereClauseInterface&gt;</abbr>
                                                                                 
                                     </td>
                 <td>$wheres</td>
@@ -513,7 +513,37 @@
                 <div class="col-md-8">
                     <a href="#method_toImap">toImap</a>()
         
-                                            <p><p>Transform the instance into an IMAP-compatible query string.</p></p>                </div>
+                                            <p><p>Compile the criteria as a single query string.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    <a href="../../../DirectoryTree/ImapEngine/Connection/CompiledSearch.html"><abbr title="DirectoryTree\ImapEngine\Connection\CompiledSearch">CompiledSearch</abbr></a>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_compile">compile</a>()
+        
+                                            <p><p>Compile the criteria and charset for rendering, SEARCH, and SORT.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    array
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_getWheres">getWheres</a>()
+        
+                                            <p><p>Get the conditions recorded by the builder.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapSearchGrammar.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapSearchGrammar">ImapSearchGrammar</abbr></a>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_grammar">grammar</a>()
+        
+                                            <p><p>Get the grammar used to compile search conditions.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -538,12 +568,22 @@
             </div>
                     <div class="row">
                 <div class="col-md-2 type">
+                    <abbr title="DirectoryTree\ImapEngine\Enums\ImapSearchKey">ImapSearchKey</abbr>|<a href="../../../DirectoryTree/ImapEngine/Connection/RawQueryKey.html"><abbr title="DirectoryTree\ImapEngine\Connection\RawQueryKey">RawQueryKey</abbr></a>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_normalizeWhereKey">normalizeWhereKey</a>(mixed $column)
+        
+                                            <p><p>Resolve a structured search key or an explicitly trusted extension.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
                     <a href="../../../DirectoryTree/ImapEngine/Connection/RawQueryValue.html"><abbr title="DirectoryTree\ImapEngine\Connection\RawQueryValue">RawQueryValue</abbr></a>|string|null
                 </div>
                 <div class="col-md-8">
-                    <a href="#method_prepareWhereValue">prepareWhereValue</a>(mixed $value)
+                    <a href="#method_normalizeWhereValue">normalizeWhereValue</a>(mixed $value)
         
-                                            <p><p>Prepare the where value, escaping it as needed.</p></p>                </div>
+                                            <p><p>Normalize the where value for compilation.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -566,46 +606,6 @@
                                             <p><p>Attempt to parse a date string into a Carbon instance.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
-                    <div class="row">
-                <div class="col-md-2 type">
-                    array
-                </div>
-                <div class="col-md-8">
-                    <a href="#method_makeExpressionNode">makeExpressionNode</a>(array $where)
-        
-                                            <p><p>Build a single expression node from a basic or nested where.</p></p>                </div>
-                <div class="col-md-2"></div>
-            </div>
-                    <div class="row">
-                <div class="col-md-2 type">
-                    string
-                </div>
-                <div class="col-md-8">
-                    <a href="#method_mergeExpressions">mergeExpressions</a>(string $existing, string $next, string $boolean)
-        
-                                            <p><p>Merge the existing expression with the next expression, respecting the boolean operator.</p></p>                </div>
-                <div class="col-md-2"></div>
-            </div>
-                    <div class="row">
-                <div class="col-md-2 type">
-                    string
-                </div>
-                <div class="col-md-8">
-                    <a href="#method_compileWheres">compileWheres</a>(array $wheres)
-        
-                                            <p><p>Recursively compile the wheres array into an IMAP-compatible string.</p></p>                </div>
-                <div class="col-md-2"></div>
-            </div>
-                    <div class="row">
-                <div class="col-md-2 type">
-                    string
-                </div>
-                <div class="col-md-8">
-                    <a href="#method_compileBasic">compileBasic</a>(array $where)
-        
-                                            <p><p>Compile a basic where condition into an IMAP-compatible string.</p></p>                </div>
-                <div class="col-md-2"></div>
-            </div>
             </div>
 
 
@@ -614,7 +614,7 @@
             <div id="method-details">
                     <div class="method-item">
                     <h3 id="method_all">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L32">at line 32</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L39">at line 39</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>all</strong>()
         </code>
@@ -647,7 +647,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_new">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L40">at line 40</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L47">at line 47</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>new</strong>()
         </code>
@@ -680,7 +680,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_old">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L48">at line 48</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L55">at line 55</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>old</strong>()
         </code>
@@ -713,7 +713,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_seen">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L56">at line 56</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L63">at line 63</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>seen</strong>()
         </code>
@@ -746,7 +746,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_draft">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L64">at line 64</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L71">at line 71</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>draft</strong>()
         </code>
@@ -779,7 +779,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_recent">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L72">at line 72</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L79">at line 79</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>recent</strong>()
         </code>
@@ -812,7 +812,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_unseen">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L80">at line 80</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L87">at line 87</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>unseen</strong>()
         </code>
@@ -845,7 +845,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_flagged">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L88">at line 88</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L95">at line 95</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>flagged</strong>()
         </code>
@@ -878,7 +878,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_deleted">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L96">at line 96</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L103">at line 103</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>deleted</strong>()
         </code>
@@ -911,7 +911,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_answered">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L104">at line 104</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L111">at line 111</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>answered</strong>()
         </code>
@@ -944,7 +944,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_undeleted">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L112">at line 112</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L119">at line 119</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>undeleted</strong>()
         </code>
@@ -977,7 +977,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_unflagged">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L120">at line 120</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L127">at line 127</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>unflagged</strong>()
         </code>
@@ -1010,7 +1010,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_unanswered">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L128">at line 128</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L135">at line 135</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>unanswered</strong>()
         </code>
@@ -1043,7 +1043,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_from">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L136">at line 136</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L143">at line 143</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>from</strong>(string $email)
         </code>
@@ -1086,7 +1086,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_to">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L144">at line 144</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L151">at line 151</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>to</strong>(string $value)
         </code>
@@ -1129,7 +1129,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_cc">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L152">at line 152</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L159">at line 159</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>cc</strong>(string $value)
         </code>
@@ -1172,7 +1172,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_bcc">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L160">at line 160</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L167">at line 167</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>bcc</strong>(string $value)
         </code>
@@ -1215,7 +1215,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_body">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L168">at line 168</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L175">at line 175</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>body</strong>(string $value)
         </code>
@@ -1258,7 +1258,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_keyword">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L176">at line 176</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L183">at line 183</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>keyword</strong>(string $value)
         </code>
@@ -1301,7 +1301,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_unkeyword">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L184">at line 184</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L191">at line 191</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>unkeyword</strong>(string $value)
         </code>
@@ -1344,7 +1344,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_on">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L192">at line 192</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L199">at line 199</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>on</strong>(mixed $date)
         </code>
@@ -1387,7 +1387,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_since">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L202">at line 202</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L209">at line 209</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>since</strong>(mixed $date)
         </code>
@@ -1430,7 +1430,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_before">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L212">at line 212</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L219">at line 219</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>before</strong>(mixed $value)
         </code>
@@ -1473,7 +1473,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_sentOn">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L222">at line 222</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L229">at line 229</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>sentOn</strong>(mixed $date)
         </code>
@@ -1516,7 +1516,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_sentSince">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L232">at line 232</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L239">at line 239</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>sentSince</strong>(mixed $date)
         </code>
@@ -1559,7 +1559,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_sentBefore">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L242">at line 242</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L249">at line 249</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>sentBefore</strong>(mixed $date)
         </code>
@@ -1602,7 +1602,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_subject">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L252">at line 252</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L259">at line 259</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>subject</strong>(string $value)
         </code>
@@ -1645,7 +1645,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_text">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L260">at line 260</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L267">at line 267</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>text</strong>(string $value)
         </code>
@@ -1688,7 +1688,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_header">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L268">at line 268</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L275">at line 275</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>header</strong>(string $header, string $value)
         </code>
@@ -1736,7 +1736,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_messageId">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L276">at line 276</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L292">at line 292</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>messageId</strong>(string $messageId)
         </code>
@@ -1779,7 +1779,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_uid">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L284">at line 284</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L300">at line 300</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>uid</strong>(int|string|array $from, int|float|null $to = null)
         </code>
@@ -1827,7 +1827,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_larger">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L296">at line 296</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L312">at line 312</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>larger</strong>(int $bytes)
         </code>
@@ -1870,7 +1870,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_smaller">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L304">at line 304</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L320">at line 320</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>smaller</strong>(int $bytes)
         </code>
@@ -1913,7 +1913,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_where">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L312">at line 312</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L328">at line 328</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>where</strong>(mixed $column, mixed $value = null)
         </code>
@@ -1961,7 +1961,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_orWhere">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L326">at line 326</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L342">at line 342</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>orWhere</strong>(mixed $column, mixed $value = null)
         </code>
@@ -2009,7 +2009,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_whereNot">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L340">at line 340</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L356">at line 356</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>whereNot</strong>(mixed $column, mixed $value = null)
         </code>
@@ -2057,7 +2057,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_isEmpty">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L350">at line 350</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L366">at line 366</a></div>
         <code>                    bool
     <strong>isEmpty</strong>()
         </code>
@@ -2090,7 +2090,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_toImap">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L358">at line 358</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L374">at line 374</a></div>
         <code>                    string
     <strong>toImap</strong>()
         </code>
@@ -2101,7 +2101,7 @@
             
 
         <div class="method-description">
-                            <p><p>Transform the instance into an IMAP-compatible query string.</p></p>                        
+                            <p><p>Compile the criteria as a single query string.</p></p>                        
         </div>
         <div class="tags">
             
@@ -2122,8 +2122,107 @@
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_compile">
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L386">at line 386</a></div>
+        <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/CompiledSearch.html"><abbr title="DirectoryTree\ImapEngine\Connection\CompiledSearch">CompiledSearch</abbr></a>
+    <strong>compile</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Compile the criteria and charset for rendering, SEARCH, and SORT.</p></p>                <p><p>Override this method to customize all three, including nested queries.</p></p>        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a href="../../../DirectoryTree/ImapEngine/Connection/CompiledSearch.html"><abbr title="DirectoryTree\ImapEngine\Connection\CompiledSearch">CompiledSearch</abbr></a></td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_getWheres">
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L396">at line 396</a></div>
+        <code>                    array
+    <strong>getWheres</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Get the conditions recorded by the builder.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>array</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_grammar">
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L404">at line 404</a></div>
+        <code>            protected        <a href="../../../DirectoryTree/ImapEngine/Connection/ImapSearchGrammar.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapSearchGrammar">ImapSearchGrammar</abbr></a>
+    <strong>grammar</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Get the grammar used to compile search conditions.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a href="../../../DirectoryTree/ImapEngine/Connection/ImapSearchGrammar.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapSearchGrammar">ImapSearchGrammar</abbr></a></td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_newQuery">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L366">at line 366</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L412">at line 412</a></div>
         <code>            protected        <a href="../../../DirectoryTree/ImapEngine/Connection/ImapQueryBuilder.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapQueryBuilder">ImapQueryBuilder</abbr></a>
     <strong>newQuery</strong>()
         </code>
@@ -2156,7 +2255,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_addBasicCondition">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L374">at line 374</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L420">at line 420</a></div>
         <code>            protected        void
     <strong>addBasicCondition</strong>(string $boolean, mixed $column, mixed $value, bool $not = false)
         </code>
@@ -2213,10 +2312,10 @@
 
             </div>
                     <div class="method-item">
-                    <h3 id="method_prepareWhereValue">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L392">at line 392</a></div>
-        <code>            protected        <a href="../../../DirectoryTree/ImapEngine/Connection/RawQueryValue.html"><abbr title="DirectoryTree\ImapEngine\Connection\RawQueryValue">RawQueryValue</abbr></a>|string|null
-    <strong>prepareWhereValue</strong>(mixed $value)
+                    <h3 id="method_normalizeWhereKey">
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L433">at line 433</a></div>
+        <code>            protected        <abbr title="DirectoryTree\ImapEngine\Enums\ImapSearchKey">ImapSearchKey</abbr>|<a href="../../../DirectoryTree/ImapEngine/Connection/RawQueryKey.html"><abbr title="DirectoryTree\ImapEngine\Connection\RawQueryKey">RawQueryKey</abbr></a>
+    <strong>normalizeWhereKey</strong>(mixed $column)
         </code>
     </h3>
     <div class="details">    
@@ -2225,7 +2324,50 @@
             
 
         <div class="method-description">
-                            <p><p>Prepare the where value, escaping it as needed.</p></p>                        
+                            <p><p>Resolve a structured search key or an explicitly trusted extension.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>mixed</td>
+                <td>$column</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><abbr title="DirectoryTree\ImapEngine\Enums\ImapSearchKey">ImapSearchKey</abbr>|<a href="../../../DirectoryTree/ImapEngine/Connection/RawQueryKey.html"><abbr title="DirectoryTree\ImapEngine\Connection\RawQueryKey">RawQueryKey</abbr></a></td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_normalizeWhereValue">
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L453">at line 453</a></div>
+        <code>            protected        <a href="../../../DirectoryTree/ImapEngine/Connection/RawQueryValue.html"><abbr title="DirectoryTree\ImapEngine\Connection\RawQueryValue">RawQueryValue</abbr></a>|string|null
+    <strong>normalizeWhereValue</strong>(mixed $value)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Normalize the where value for compilation.</p></p>                        
         </div>
         <div class="tags">
                             <h4>Parameters</h4>
@@ -2257,7 +2399,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_addNestedCondition">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L420">at line 420</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L481">at line 481</a></div>
         <code>            protected        void
     <strong>addNestedCondition</strong>(string $boolean, callable $callback)
         </code>
@@ -2305,7 +2447,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_parseDate">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L436">at line 436</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L493">at line 493</a></div>
         <code>            protected        <abbr title="Carbon\CarbonInterface">CarbonInterface</abbr>
     <strong>parseDate</strong>(mixed $date)
         </code>
@@ -2335,188 +2477,6 @@
                     <table class="table table-condensed">
         <tr>
             <td><abbr title="Carbon\CarbonInterface">CarbonInterface</abbr></td>
-            <td></td>
-        </tr>
-    </table>
-
-            
-            
-            
-                    </div>
-    </div>
-
-            </div>
-                    <div class="method-item">
-                    <h3 id="method_makeExpressionNode">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L450">at line 450</a></div>
-        <code>            protected        array
-    <strong>makeExpressionNode</strong>(array $where)
-        </code>
-    </h3>
-    <div class="details">    
-            
-    
-            
-
-        <div class="method-description">
-                            <p><p>Build a single expression node from a basic or nested where.</p></p>                        
-        </div>
-        <div class="tags">
-                            <h4>Parameters</h4>
-
-                    <table class="table table-condensed">
-                    <tr>
-                <td>array</td>
-                <td>$where</td>
-                <td></td>
-            </tr>
-            </table>
-
-            
-                            <h4>Return Value</h4>
-
-                    <table class="table table-condensed">
-        <tr>
-            <td>array</td>
-            <td></td>
-        </tr>
-    </table>
-
-            
-            
-            
-                    </div>
-    </div>
-
-            </div>
-                    <div class="method-item">
-                    <h3 id="method_mergeExpressions">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L470">at line 470</a></div>
-        <code>            protected        string
-    <strong>mergeExpressions</strong>(string $existing, string $next, string $boolean)
-        </code>
-    </h3>
-    <div class="details">    
-            
-    
-            
-
-        <div class="method-description">
-                            <p><p>Merge the existing expression with the next expression, respecting the boolean operator.</p></p>                        
-        </div>
-        <div class="tags">
-                            <h4>Parameters</h4>
-
-                    <table class="table table-condensed">
-                    <tr>
-                <td>string</td>
-                <td>$existing</td>
-                <td></td>
-            </tr>
-                    <tr>
-                <td>string</td>
-                <td>$next</td>
-                <td></td>
-            </tr>
-                    <tr>
-                <td>string</td>
-                <td>$boolean</td>
-                <td></td>
-            </tr>
-            </table>
-
-            
-                            <h4>Return Value</h4>
-
-                    <table class="table table-condensed">
-        <tr>
-            <td>string</td>
-            <td></td>
-        </tr>
-    </table>
-
-            
-            
-            
-                    </div>
-    </div>
-
-            </div>
-                    <div class="method-item">
-                    <h3 id="method_compileWheres">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L484">at line 484</a></div>
-        <code>            protected        string
-    <strong>compileWheres</strong>(array $wheres)
-        </code>
-    </h3>
-    <div class="details">    
-            
-    
-            
-
-        <div class="method-description">
-                            <p><p>Recursively compile the wheres array into an IMAP-compatible string.</p></p>                        
-        </div>
-        <div class="tags">
-                            <h4>Parameters</h4>
-
-                    <table class="table table-condensed">
-                    <tr>
-                <td>array</td>
-                <td>$wheres</td>
-                <td></td>
-            </tr>
-            </table>
-
-            
-                            <h4>Return Value</h4>
-
-                    <table class="table table-condensed">
-        <tr>
-            <td>string</td>
-            <td></td>
-        </tr>
-    </table>
-
-            
-            
-            
-                    </div>
-    </div>
-
-            </div>
-                    <div class="method-item">
-                    <h3 id="method_compileBasic">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapQueryBuilder.php#L511">at line 511</a></div>
-        <code>            protected        string
-    <strong>compileBasic</strong>(array $where)
-        </code>
-    </h3>
-    <div class="details">    
-            
-    
-            
-
-        <div class="method-description">
-                            <p><p>Compile a basic where condition into an IMAP-compatible string.</p></p>                        
-        </div>
-        <div class="tags">
-                            <h4>Parameters</h4>
-
-                    <table class="table table-condensed">
-                    <tr>
-                <td>array</td>
-                <td>$where</td>
-                <td></td>
-            </tr>
-            </table>
-
-            
-                            <h4>Return Value</h4>
-
-                    <table class="table table-condensed">
-        <tr>
-            <td>string</td>
             <td></td>
         </tr>
     </table>
