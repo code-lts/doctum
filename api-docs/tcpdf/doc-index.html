@@ -115,7 +115,9 @@ TCPDF::ambientPageContent</a>() &mdash; <em>Method in class <a href="TCPDF.html"
                     <dd><p>Raw PDF operators for the ambient text state that must open every page
 content stream: the engine re-emits the current font (carrying its
 spacing/stretching) when it adds a page, so the facade only needs to
-carry the legacy text color across page breaks.</p></dd><dt><a href="TCPDF.html#method_advanceToNextColumn">
+carry the legacy text color across page breaks.</p></dd><dt><a href="TCPDF.html#method_autoBreak">
+TCPDF::autoBreak</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
+                    <dd><p>Perform an automatic break: move to the next column or add a page.</p></dd><dt><a href="TCPDF.html#method_advanceToNextColumn">
 TCPDF::advanceToNextColumn</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
                     <dd><p>Move the cursor to the top of the next column, when column mode is
 active and the current column is not the last one.</p></dd><dt><a href="TCPDF.html#method_advanceToNextPage">
@@ -410,19 +412,31 @@ helper (tc-lib-file). These drive the upstream security sandbox that
 governs which local paths and remote hosts external resources (images,
 fonts, SVG, ...) may be loaded from.</p></dd><dt><a href="TCPDF.html#method_facadeEngine">
 TCPDF::facadeEngine</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
-                    <dd><p>Return the engine instance built by engineNew().</p></dd><dt><a href="TCPDF.html#method_forcedTextDir">
+                    <dd><p>Return the engine instance built by engineNew().</p></dd><dt><a href="TCPDF.html#method_fitBlockOnPage">
+TCPDF::fitBlockOnPage</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
+                    <dd><p>Move the cursor to the top of the next column or page when a block
+drawn from the given ordinate does not fit above the bottom margin.</p></dd><dt><a href="TCPDF.html#method_fitsAboveBreak">
+TCPDF::fitsAboveBreak</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
+                    <dd><p>Whether a block of the given height drawn from the given ordinate ends
+above the bottom margin.</p></dd><dt><a href="TCPDF.html#method_forcedTextDir">
 TCPDF::forcedTextDir</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
                     <dd><p>Forced text direction for the engine ('' = inherit document direction).</p></dd><dt><a href="TCPDF.html#method_Footer">
 TCPDF::Footer</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
-                    <dd></dd><dt><a href="TCPDF.html#method_formFieldValues">
+                    <dd></dd><dt><a href="TCPDF.html#method_finishImageBlock">
+TCPDF::finishImageBlock</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
+                    <dd><p>Draw the border and attach the link of a placed image block, record its
+bottom-right corner (getImageRBX(), getImageRBY()) and move the cursor
+for the legacy $align value (T, M, B or N).</p></dd><dt><a href="TCPDF.html#method_formFieldValues">
 TCPDF::formFieldValues</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
                     <dd><p>Normalize legacy list/combo values: either a list of strings or a
 list of [export, display] pairs (the engine requires a homogeneous list).</p></dd><dt><a href="TCPDF.html#method_formFieldOptions">
 TCPDF::formFieldOptions</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
                     <dd><p>Normalize legacy form-field (prop, opt) pairs for the engine.</p></dd><dt><a href="TCPDF.html#method_fitBarcodeBlock">
 TCPDF::fitBarcodeBlock</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
-                    <dd><p>Move to the next page when a barcode of the given height would not fit
-below the current Y, preserving the abscissa. Returns the Y to draw at.</p></dd><dt><a href="TCPDF.html#method_fixHTMLCode">
+                    <dd><p>Move to the next column or page when a barcode of the given height
+would not fit below the given Y (see fitBlockOnPage()). Outside column
+mode the cursor abscissa becomes the barcode abscissa. Returns the Y
+to draw at.</p></dd><dt><a href="TCPDF.html#method_fixHTMLCode">
 TCPDF::fixHTMLCode</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
                     <dd></dd>        </dl><h2 id="letterG">G</h2>
         <dl id="indexG"><dt><a href="TCPDF.html#method_getRTL">
@@ -577,7 +591,15 @@ TCPDF::getFontSpacing</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCP
 TCPDF::getPageRegions</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
                     <dd></dd><dt><a href="TCPDF_ENGINE.html#method_getHTMLTcpdfTagObject">
 TCPDF_ENGINE::getHTMLTcpdfTagObject</a>() &mdash; <em>Method in class <a href="TCPDF_ENGINE.html">TCPDF_ENGINE</a></em></dt>
-                    <dd></dd>        </dl><h2 id="letterH">H</h2>
+                    <dd></dd><dt><a href="TCPDF_ENGINE.html#method_getLastBBoxId">
+TCPDF_ENGINE::getLastBBoxId</a>() &mdash; <em>Method in class <a href="TCPDF_ENGINE.html">TCPDF_ENGINE</a></em></dt>
+                    <dd><p>Id of the last text fragment bounding box (see getLastBBox()). The id
+grows by one for every text fragment drawn.</p></dd><dt><a href="TCPDF_ENGINE.html#method_getSVGBoxSize">
+TCPDF_ENGINE::getSVGBoxSize</a>() &mdash; <em>Method in class <a href="TCPDF_ENGINE.html">TCPDF_ENGINE</a></em></dt>
+                    <dd><p>Width and height in user units of an SVG image drawn with the given
+size: a missing dimension follows the SVG aspect ratio, and both come
+from the SVG size when neither is given. Returns zeros when the SVG
+cannot be read or has no size.</p></dd>        </dl><h2 id="letterH">H</h2>
         <dl id="indexH"><dt>$<a href="TCPDF.html#property_headerdata">
 TCPDF#headerdata</a> &mdash; <em>Property in class <a href="TCPDF.html">TCPDF</a></em></dt>
                     <dd></dd><dt>$<a href="TCPDF.html#property_headermargin">
@@ -590,11 +612,26 @@ TCPDF#htmllinkcolor</a> &mdash; <em>Property in class <a href="TCPDF.html">TCPDF
 TCPDF#htmllinkstyle</a> &mdash; <em>Property in class <a href="TCPDF.html">TCPDF</a></em></dt>
                     <dd><p>HTML link font style letters.</p></dd><dt>$<a href="TCPDF.html#property_htmlnopadding">
 TCPDF#htmlnopadding</a> &mdash; <em>Property in class <a href="TCPDF.html">TCPDF</a></em></dt>
-                    <dd><p>True while rendering HTML that must ignore the current cell padding (legacy writeHTML without $cell).</p></dd><dt><a href="TCPDF.html#method_halignToEngine">
+                    <dd><p>True while rendering HTML that must ignore the current cell padding (legacy writeHTML without $cell).</p></dd><dt>$<a href="TCPDF.html#property_htmlwriteln">
+TCPDF#htmlwriteln</a> &mdash; <em>Property in class <a href="TCPDF.html">TCPDF</a></em></dt>
+                    <dd><p>The $ln value of the writeHTML() call being rendered (null outside writeHTML()).</p></dd><dt>$<a href="TCPDF.html#property_htmlinlineend">
+TCPDF#htmlinlineend</a> &mdash; <em>Property in class <a href="TCPDF.html">TCPDF</a></em></dt>
+                    <dd></dd><dt><a href="TCPDF.html#method_halignToEngine">
 TCPDF::halignToEngine</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
                     <dd><p>Map a legacy horizontal alignment letter to the engine convention.</p></dd><dt><a href="TCPDF.html#method_Header">
 TCPDF::Header</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
-                    <dd></dd><dt><a href="TCPDF.html#method_htmlTagAllowed">
+                    <dd></dd><dt><a href="TCPDF.html#method_htmlLineStartX">
+TCPDF::htmlLineStartX</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
+                    <dd><p>Abscissa where an HTML line starts: the current column edge in column
+mode, otherwise the page margin (right margin in RTL mode).</p></dd><dt><a href="TCPDF.html#method_htmlInlineTagPattern">
+TCPDF::htmlInlineTagPattern</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
+                    <dd><p>Inline element names that neither start nor end a line.</p></dd><dt><a href="TCPDF.html#method_htmlStartsWithBlock">
+TCPDF::htmlStartsWithBlock</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
+                    <dd><p>Whether the HTML markup starts with a block element, after any leading
+whitespace and opening inline tags.</p></dd><dt><a href="TCPDF.html#method_htmlEndsWithText">
+TCPDF::htmlEndsWithText</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
+                    <dd><p>Whether the HTML markup ends with text, after any trailing whitespace
+and closing inline tags.</p></dd><dt><a href="TCPDF.html#method_htmlTagAllowed">
 TCPDF::htmlTagAllowed</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
                     <dd><p>Return true when HTML <tcpdf> tags may call the facade method: tag calls
 are enabled (K_TCPDF_CALLS_IN_HTML) and the method is listed in
@@ -796,16 +833,26 @@ TCPDF#pagecolumnwidth</a> &mdash; <em>Property in class <a href="TCPDF.html">TCP
 TCPDF#pageregions</a> &mdash; <em>Property in class <a href="TCPDF.html">TCPDF</a></em></dt>
                     <dd></dd><dt>$<a href="TCPDF.html#property_pagedecor">
 TCPDF#pagedecor</a> &mdash; <em>Property in class <a href="TCPDF.html">TCPDF</a></em></dt>
-                    <dd></dd><dt><a href="TCPDF.html#method_pageContentImageBottom">
-TCPDF::pageContentImageBottom</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
-                    <dd><p>Lowest bottom edge (user units from the page top) of the images
-placed in the content chunks appended after the given index.</p></dd><dt><a href="TCPDF.html#method_pageContentCount">
+                    <dd></dd><dt><a href="TCPDF.html#method_pageContentCount">
 TCPDF::pageContentCount</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
                     <dd><p>Number of raw content chunks of the given engine page.</p></dd><dt><a href="TCPDF.html#method_PageNo">
 TCPDF::PageNo</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
                     <dd></dd><dt><a href="TCPDF.html#method_preserveBlankLines">
 TCPDF::preserveBlankLines</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
-                    <dd><p>Fill the empty lines of a multi-line text with a single space.</p></dd><dt><a href="TCPDF.html#method_pixelsToUnits">
+                    <dd><p>Fill the empty lines of a multi-line text with a single space.</p></dd><dt><a href="TCPDF.html#method_placeImageBlock">
+TCPDF::placeImageBlock</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
+                    <dd><p>Final box of an image block of the given size requested at the given
+position, with the image top $shift below the block top:</p>
+<ul>
+<li>with $fitonpage, the image is scaled down to fit the page content
+area;</li>
+<li>the block moves to the top of the next column or page when it does
+not fit above the bottom margin (see fitBlockOnPage()), and an
+explicit abscissa follows the abscissa shift of the cursor;</li>
+<li>with $fitonpage, the image is scaled down to fit the space left
+below and right of its position;</li>
+<li>$palign (L, C or R) sets the abscissa relative to the page.</li>
+</ul></dd><dt><a href="TCPDF.html#method_pixelsToUnits">
 TCPDF::pixelsToUnits</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
                     <dd></dd><dt><a href="TCPDF.html#method_Polycurve">
 TCPDF::Polycurve</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
@@ -1012,7 +1059,10 @@ TCPDF::setFontSize</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF<
 TCPDF::setDefaultMonospacedFont</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
                     <dd></dd><dt><a href="TCPDF.html#method_setLink">
 TCPDF::setLink</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
-                    <dd></dd><dt><a href="TCPDF.html#method_setX">
+                    <dd></dd><dt><a href="TCPDF.html#method_scaleDownToBox">
+TCPDF::scaleDownToBox</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
+                    <dd><p>Scale a box down, keeping its proportions, to fit the given maximum
+size. Non-positive limits are ignored.</p></dd><dt><a href="TCPDF.html#method_setX">
 TCPDF::setX</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
                     <dd></dd><dt><a href="TCPDF.html#method_setY">
 TCPDF::setY</a>() &mdash; <em>Method in class <a href="TCPDF.html">TCPDF</a></em></dt>
