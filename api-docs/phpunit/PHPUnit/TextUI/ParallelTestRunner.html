@@ -109,6 +109,9 @@ fixtures (#[BeforeClass] / #[AfterClass]) and its intra-class ordering.</p>
 <p>The top-level <testsuite> elements of an XML configuration are run one after
 another, just as they are in sequential mode: only tests that belong to the
 same top-level test suite run concurrently with each other.</p>
+<p>The test classes of a top-level test suite that are attributed with</p>
+<h1>[DoNotRunInParallel] are run by a worker as well, but before everything else</h1>
+<p>that belongs to that test suite, and one at a time.</p>
 <p>Apart from the parallel execution itself, this runner is a drop-in
 replacement for the sequential TestRunner: it performs the same test suite
 sorting and filtering and emits the same test runner lifecycle events, so the
@@ -154,7 +157,7 @@ waiting does not spin the CPU.</p></em></p>
             <div id="method-details">
                     <div class="method-item">
                     <h3 id="method_run">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/TextUI/ParallelTestRunner.php#L117">at line 117</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/TextUI/ParallelTestRunner.php#L120">at line 120</a></div>
         <code>                    void
     <strong>run</strong>(<a href="../../PHPUnit/TextUI/Configuration/Configuration.html"><abbr title="PHPUnit\TextUI\Configuration\Configuration">Configuration</abbr></a> $configuration, <a href="../../PHPUnit/Runner/TestRunHistory/TestRunHistory.html"><abbr title="PHPUnit\Runner\TestRunHistory\TestRunHistory">TestRunHistory</abbr></a> $testRunHistory, <a href="../../PHPUnit/Framework/TestSuite.html"><abbr title="PHPUnit\Framework\TestSuite">TestSuite</abbr></a> $suite, array|null $selectedTests = null)
         </code>

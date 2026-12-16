@@ -110,6 +110,11 @@ next unit from the queue, which self-balances the load against stragglers.</p>
 dispatched: longest first, except on the slot that is reserved for the suite
 order, which dispatches the unit the ordered output is waiting for, so that
 the results keep flowing (see SUITE_ORDER_SLOTS and DispatchQueue).</p>
+<p>Units that must run alone — their test class is attributed with</p>
+<h1>[DoNotRunInParallel] — are not put into that queue. They run before all</h1>
+<p>other units, one at a time, because no worker has to be waited for then: were
+such a unit to run later, every worker that becomes idle would have to stay
+idle until the longest of the units that are executing has finished.</p>
 <p>A single thread of control keeps all of the workers busy by polling them in
 rounds: each round it drains the events that the busy workers have streamed
 so far, harvests every worker that has finished its unit, hands both to the
@@ -203,7 +208,7 @@ suite order).</p></p>                </div>
                     void
                 </div>
                 <div class="col-md-8">
-                    <a href="#method_begin">begin</a>(array $units, callable $onCompleted, callable $onStreamedEvents, callable $onCrashedUnitRetry)
+                    <a href="#method_begin">begin</a>(array $units, callable $onCompleted, callable $onStreamedEvents, callable $onCrashedUnitRetry, array $exclusiveUnits = [])
         
                                             <p><p>Accept the units to run without running them yet: the caller is expected
 to drive the pool with tick() until isFinished() reports completion. This
@@ -233,6 +238,18 @@ sleep briefly when it did not, so that polling does not spin the CPU.</p></p>   
                     <a href="#method_isFinished">isFinished</a>()
         
                                             <p><p>Whether every unit accepted by begin() has finished.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    bool
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_hasUnfinishedExclusiveUnits">hasUnfinishedExclusiveUnits</a>()
+        
+                                            <p><p>Whether a unit that must run alone is executing or waits to be
+dispatched. While this reports true, the caller must not start any other
+work, or the unit would not run alone.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -312,7 +329,7 @@ are idle stay alive and are shut down by stop() as usual.</p></p>               
             <div id="method-details">
                     <div class="method-item">
                     <h3 id="method___construct">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/WorkerPool.php#L173">at line 173</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/WorkerPool.php#L195">at line 195</a></div>
         <code>                    
     <strong>__construct</strong>(array $workers, <a href="../../../PHPUnit/Runner/Parallel/ProcessBudget.html"><abbr title="PHPUnit\Runner\Parallel\ProcessBudget">ProcessBudget</abbr></a> $budget, int $numberOfUnitsBeforeRecycling = 0)
         </code>
@@ -357,7 +374,7 @@ are idle stay alive and are shut down by stop() as usual.</p></p>               
             </div>
                     <div class="method-item">
                     <h3 id="method_start">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/WorkerPool.php#L184">at line 184</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/WorkerPool.php#L206">at line 206</a></div>
         <code>                    void
     <strong>start</strong>()
         </code>
@@ -400,7 +417,7 @@ are idle stay alive and are shut down by stop() as usual.</p></p>               
             </div>
                     <div class="method-item">
                     <h3 id="method_run">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/WorkerPool.php#L207">at line 207</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/WorkerPool.php#L229">at line 229</a></div>
         <code>                    void
     <strong>run</strong>(array $units, callable $onCompleted, callable $onStreamedEvents, callable $onCrashedUnitRetry)
         </code>
@@ -464,9 +481,9 @@ completion.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_begin">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/WorkerPool.php#L233">at line 233</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/WorkerPool.php#L261">at line 261</a></div>
         <code>                    void
-    <strong>begin</strong>(array $units, callable $onCompleted, callable $onStreamedEvents, callable $onCrashedUnitRetry)
+    <strong>begin</strong>(array $units, callable $onCompleted, callable $onStreamedEvents, callable $onCrashedUnitRetry, array $exclusiveUnits = [])
         </code>
     </h3>
     <div class="details">    
@@ -478,7 +495,10 @@ completion.</p></p>
                             <p><p>Accept the units to run without running them yet: the caller is expected
 to drive the pool with tick() until isFinished() reports completion. This
 is what lets the parallel test runner advance the worker pool and the
-PHPT runner side by side in one polling loop.</p></p>                        
+PHPT runner side by side in one polling loop.</p></p>                <p><p>The exclusive units are run before the other units, one at a time and in
+the given order. The pool does not run anything alongside them; that
+nothing is run alongside them elsewhere is the caller's responsibility
+(see hasUnfinishedExclusiveUnits()).</p></p>        
         </div>
         <div class="tags">
                             <h4>Parameters</h4>
@@ -504,6 +524,11 @@ PHPT runner side by side in one polling loop.</p></p>
                 <td>$onCrashedUnitRetry</td>
                 <td></td>
             </tr>
+                    <tr>
+                <td>array</td>
+                <td>$exclusiveUnits</td>
+                <td></td>
+            </tr>
             </table>
 
             
@@ -525,7 +550,7 @@ PHPT runner side by side in one polling loop.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_tick">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/WorkerPool.php#L258">at line 258</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/WorkerPool.php#L288">at line 288</a></div>
         <code>                    bool
     <strong>tick</strong>(bool $mayDispatch = true)
         </code>
@@ -577,7 +602,7 @@ units have halted.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_isFinished">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/WorkerPool.php#L311">at line 311</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/WorkerPool.php#L345">at line 345</a></div>
         <code>                    bool
     <strong>isFinished</strong>()
         </code>
@@ -609,8 +634,43 @@ units have halted.</p></p>
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_hasUnfinishedExclusiveUnits">
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/WorkerPool.php#L355">at line 355</a></div>
+        <code>                    bool
+    <strong>hasUnfinishedExclusiveUnits</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Whether a unit that must run alone is executing or waits to be
+dispatched. While this reports true, the caller must not start any other
+work, or the unit would not run alone.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>bool</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_hasExecutingUnits">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/WorkerPool.php#L319">at line 319</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/WorkerPool.php#L363">at line 363</a></div>
         <code>                    bool
     <strong>hasExecutingUnits</strong>()
         </code>
@@ -643,7 +703,7 @@ units have halted.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_abort">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/WorkerPool.php#L335">at line 335</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/WorkerPool.php#L379">at line 379</a></div>
         <code>                    void
     <strong>abort</strong>(string $message)
         </code>
@@ -692,7 +752,7 @@ aborts.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_halt">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/WorkerPool.php#L376">at line 376</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/WorkerPool.php#L422">at line 422</a></div>
         <code>                    void
     <strong>halt</strong>()
         </code>
@@ -736,7 +796,7 @@ alive and are shut down by stop() as usual.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_kill">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/WorkerPool.php#L396">at line 396</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/WorkerPool.php#L442">at line 442</a></div>
         <code>                    void
     <strong>kill</strong>()
         </code>
@@ -775,7 +835,7 @@ are idle stay alive and are shut down by stop() as usual.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_stop">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/WorkerPool.php#L417">at line 417</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/WorkerPool.php#L465">at line 465</a></div>
         <code>                    void
     <strong>stop</strong>()
         </code>

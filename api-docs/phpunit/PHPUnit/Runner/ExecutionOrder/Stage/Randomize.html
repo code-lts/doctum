@@ -105,9 +105,9 @@
             <p><p>Shuffles the tests of a test suite using a random number generator of its
 own, so that the order of the tests does not depend on the state of the
 random number generator that is global to the PHP process, which is seeded
-for, and used by, the code under test.</p></p>            <p><p>The Mt19937 engine is used because it shuffles exactly like shuffle() does
-after mt_srand() was called with the same seed, which is how tests were
-shuffled before: a seed results in the same order as it did then.</p>
+for, and used by, the code under test.</p></p>            <p><p>A seed that is printed by one test run reproduces the order of the tests on
+another machine only as long as neither the engine nor how it is seeded
+changes.</p>
 <p>All test suites of a test run are shuffled by the same object, one after
 the other, so the order of the tests of a test suite depends on the test
 suites that were shuffled before it.</p></p>        </div>
@@ -159,7 +159,7 @@ suites that were shuffled before it.</p></p>        </div>
             <div id="method-details">
                     <div class="method-item">
                     <h3 id="method___construct">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/ExecutionOrder/Stage/Randomize.php#L40">at line 40</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/ExecutionOrder/Stage/Randomize.php#L41">at line 41</a></div>
         <code>                    
     <strong>__construct</strong>(int $seed)
         </code>
@@ -194,7 +194,7 @@ suites that were shuffled before it.</p></p>        </div>
             </div>
                     <div class="method-item">
                     <h3 id="method_apply">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/ExecutionOrder/Stage/Randomize.php#L50">at line 50</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/ExecutionOrder/Stage/Randomize.php#L51">at line 51</a></div>
         <code>                    array
     <strong>apply</strong>(array $tests, <a href="../../../../PHPUnit/Runner/ExecutionOrder/Context.html"><abbr title="PHPUnit\Runner\ExecutionOrder\Context">Context</abbr></a> $context)
         </code>
@@ -243,7 +243,7 @@ suites that were shuffled before it.</p></p>        </div>
             </div>
                     <div class="method-item">
                     <h3 id="method_name">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/ExecutionOrder/Stage/Randomize.php#L58">at line 58</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/ExecutionOrder/Stage/Randomize.php#L59">at line 59</a></div>
         <code>                    string
     <strong>name</strong>()
         </code>
