@@ -415,6 +415,16 @@
             </div>
                     <div class="row">
                 <div class="col-md-2 type">
+                    <a href="../../../DirectoryTree/ImapEngine/Connection/Responses/TaggedResponse.html"><abbr title="DirectoryTree\ImapEngine\Connection\Responses\TaggedResponse">TaggedResponse</abbr></a>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_copyOrMove">copyOrMove</a>(string $command, string $folder, array|int $from, int|null $to)
+        
+                                            <p><p>Keep the untagged replies that can carry COPYUID before the command completes.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
                     <a href="../../../DirectoryTree/ImapEngine/Collections/ResponseCollection.html"><abbr title="DirectoryTree\ImapEngine\Collections\ResponseCollection">ResponseCollection</abbr></a>
                 </div>
                 <div class="col-md-8">
@@ -648,7 +658,7 @@
                     <a href="../../../DirectoryTree/ImapEngine/Connection/Responses/TaggedResponse.html"><abbr title="DirectoryTree\ImapEngine\Connection\Responses\TaggedResponse">TaggedResponse</abbr></a>
                 </div>
                 <div class="col-md-8">
-                    <a href="#method_assertTaggedResponse">assertTaggedResponse</a>(string $tag)
+                    <a href="#method_assertTaggedResponse">assertTaggedResponse</a>(string $tag, callable|null $callback = null)
         
                                             <p><p>Assert the next response is a successful tagged response.</p></p>                </div>
                 <div class="col-md-2"></div>
@@ -701,7 +711,7 @@
             <div id="method-details">
                     <div class="method-item">
                     <h3 id="method___construct">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L53">at line 53</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L54">at line 54</a></div>
         <code>                    
     <strong>__construct</strong>(<a href="../../../DirectoryTree/ImapEngine/Connection/Streams/StreamInterface.html"><abbr title="DirectoryTree\ImapEngine\Connection\Streams\StreamInterface">StreamInterface</abbr></a> $stream, <a href="../../../DirectoryTree/ImapEngine/Connection/Loggers/LoggerInterface.html"><abbr title="DirectoryTree\ImapEngine\Connection\Loggers\LoggerInterface">LoggerInterface</abbr></a>|null $logger = null)
         </code>
@@ -740,7 +750,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_fake">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L61">at line 61</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L62">at line 62</a></div>
         <code>        static            <a href="../../../DirectoryTree/ImapEngine/Connection/ImapConnection.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapConnection">ImapConnection</abbr></a>
     <strong>fake</strong>(array $responses = [])
         </code>
@@ -783,7 +793,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method___destruct">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L75">at line 75</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L76">at line 76</a></div>
         <code>                    
     <strong>__destruct</strong>()
         </code>
@@ -807,7 +817,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_connect">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L91">at line 91</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L92">at line 92</a></div>
         <code>                    void
     <strong>connect</strong>(string $host, int|null $port = null, array $options = [])
         </code>
@@ -860,7 +870,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_getSocketOptions">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L129">at line 129</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L130">at line 130</a></div>
         <code>            protected        array
     <strong>getSocketOptions</strong>(string $transport, array $options = [])
         </code>
@@ -908,7 +918,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_getTlsOptions">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L152">at line 152</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L153">at line 153</a></div>
         <code>            protected        array
     <strong>getTlsOptions</strong>(string $transport, array $options)
         </code>
@@ -956,7 +966,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_getProxyOptions">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L176">at line 176</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L177">at line 177</a></div>
         <code>            protected        array
     <strong>getProxyOptions</strong>(array $proxy)
         </code>
@@ -999,7 +1009,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_disconnect">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L199">at line 199</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L200">at line 200</a></div>
         <code>                    void
     <strong>disconnect</strong>()
         </code>
@@ -1032,7 +1042,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_connected">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L207">at line 207</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L208">at line 208</a></div>
         <code>                    bool
     <strong>connected</strong>()
         </code>
@@ -1065,7 +1075,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_login">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L215">at line 215</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L216">at line 216</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/Responses/TaggedResponse.html"><abbr title="DirectoryTree\ImapEngine\Connection\Responses\TaggedResponse">TaggedResponse</abbr></a>
     <strong>login</strong>(string $user, string $password)
         </code>
@@ -1113,7 +1123,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_logout">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L225">at line 225</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L226">at line 226</a></div>
         <code>                    void
     <strong>logout</strong>()
         </code>
@@ -1146,7 +1156,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_authenticate">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L233">at line 233</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L234">at line 234</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/Responses/TaggedResponse.html"><abbr title="DirectoryTree\ImapEngine\Connection\Responses\TaggedResponse">TaggedResponse</abbr></a>
     <strong>authenticate</strong>(string $user, string|null $token = null, <abbr title="DirectoryTree\ImapEngine\Enums\ImapAuthMechanism">ImapAuthMechanism</abbr> $mechanism = ImapAuthMechanism::XOAuth2)
         </code>
@@ -1200,7 +1210,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_startTls">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L268">at line 268</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L273">at line 273</a></div>
         <code>                    void
     <strong>startTls</strong>()
         </code>
@@ -1233,7 +1243,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_select">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L284">at line 284</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L289">at line 289</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Collections/ResponseCollection.html"><abbr title="DirectoryTree\ImapEngine\Collections\ResponseCollection">ResponseCollection</abbr></a>
     <strong>select</strong>(string $folder = &#039;INBOX&#039;)
         </code>
@@ -1276,7 +1286,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_examine">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L292">at line 292</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L297">at line 297</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Collections/ResponseCollection.html"><abbr title="DirectoryTree\ImapEngine\Collections\ResponseCollection">ResponseCollection</abbr></a>
     <strong>examine</strong>(string $folder = &#039;INBOX&#039;)
         </code>
@@ -1319,7 +1329,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_examineOrSelect">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L300">at line 300</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L305">at line 305</a></div>
         <code>            protected        <a href="../../../DirectoryTree/ImapEngine/Collections/ResponseCollection.html"><abbr title="DirectoryTree\ImapEngine\Collections\ResponseCollection">ResponseCollection</abbr></a>
     <strong>examineOrSelect</strong>(string $command = &#039;EXAMINE&#039;, string $folder = &#039;INBOX&#039;)
         </code>
@@ -1367,7 +1377,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_status">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L312">at line 312</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L317">at line 317</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/Responses/UntaggedResponse.html"><abbr title="DirectoryTree\ImapEngine\Connection\Responses\UntaggedResponse">UntaggedResponse</abbr></a>
     <strong>status</strong>(string $folder = &#039;INBOX&#039;, array $arguments = [&#039;MESSAGES&#039;, &#039;UNSEEN&#039;, &#039;RECENT&#039;, &#039;UIDNEXT&#039;, &#039;UIDVALIDITY&#039;])
         </code>
@@ -1415,7 +1425,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_create">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L329">at line 329</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L334">at line 334</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Collections/ResponseCollection.html"><abbr title="DirectoryTree\ImapEngine\Collections\ResponseCollection">ResponseCollection</abbr></a>
     <strong>create</strong>(string $folder)
         </code>
@@ -1458,7 +1468,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_delete">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L343">at line 343</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L348">at line 348</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/Responses/TaggedResponse.html"><abbr title="DirectoryTree\ImapEngine\Connection\Responses\TaggedResponse">TaggedResponse</abbr></a>
     <strong>delete</strong>(string $folder)
         </code>
@@ -1501,7 +1511,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_rename">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L353">at line 353</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L358">at line 358</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/Responses/TaggedResponse.html"><abbr title="DirectoryTree\ImapEngine\Connection\Responses\TaggedResponse">TaggedResponse</abbr></a>
     <strong>rename</strong>(string $oldPath, string $newPath)
         </code>
@@ -1549,7 +1559,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_subscribe">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L363">at line 363</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L368">at line 368</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/Responses/TaggedResponse.html"><abbr title="DirectoryTree\ImapEngine\Connection\Responses\TaggedResponse">TaggedResponse</abbr></a>
     <strong>subscribe</strong>(string $folder)
         </code>
@@ -1592,7 +1602,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_unsubscribe">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L373">at line 373</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L378">at line 378</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/Responses/TaggedResponse.html"><abbr title="DirectoryTree\ImapEngine\Connection\Responses\TaggedResponse">TaggedResponse</abbr></a>
     <strong>unsubscribe</strong>(string $folder)
         </code>
@@ -1635,7 +1645,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_quota">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L383">at line 383</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L388">at line 388</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/Responses/UntaggedResponse.html"><abbr title="DirectoryTree\ImapEngine\Connection\Responses\UntaggedResponse">UntaggedResponse</abbr></a>
     <strong>quota</strong>(string $root)
         </code>
@@ -1678,7 +1688,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_quotaRoot">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L397">at line 397</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L402">at line 402</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Collections/ResponseCollection.html"><abbr title="DirectoryTree\ImapEngine\Collections\ResponseCollection">ResponseCollection</abbr></a>
     <strong>quotaRoot</strong>(string $mailbox)
         </code>
@@ -1721,7 +1731,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_list">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L411">at line 411</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L416">at line 416</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Collections/ResponseCollection.html"><abbr title="DirectoryTree\ImapEngine\Collections\ResponseCollection">ResponseCollection</abbr></a>
     <strong>list</strong>(string $reference = &#039;&#039;, string $folder = &#039;*&#039;)
         </code>
@@ -1769,7 +1779,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_append">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L425">at line 425</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L430">at line 430</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/Responses/TaggedResponse.html"><abbr title="DirectoryTree\ImapEngine\Connection\Responses\TaggedResponse">TaggedResponse</abbr></a>
     <strong>append</strong>(string $folder, string $message, array|null $flags = null)
         </code>
@@ -1822,7 +1832,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_copy">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L445">at line 445</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L450">at line 450</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/Responses/TaggedResponse.html"><abbr title="DirectoryTree\ImapEngine\Connection\Responses\TaggedResponse">TaggedResponse</abbr></a>
     <strong>copy</strong>(string $folder, array|int $from, int|null $to = null)
         </code>
@@ -1927,8 +1937,77 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_copyOrMove">
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L468">at line 468</a></div>
+        <code>            protected        <a href="../../../DirectoryTree/ImapEngine/Connection/Responses/TaggedResponse.html"><abbr title="DirectoryTree\ImapEngine\Connection\Responses\TaggedResponse">TaggedResponse</abbr></a>
+    <strong>copyOrMove</strong>(string $command, string $folder, array|int $from, int|null $to)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Keep the untagged replies that can carry COPYUID before the command completes.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$command</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>string</td>
+                <td>$folder</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>array|int</td>
+                <td>$from</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>int|null</td>
+                <td>$to</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a href="../../../DirectoryTree/ImapEngine/Connection/Responses/TaggedResponse.html"><abbr title="DirectoryTree\ImapEngine\Connection\Responses\TaggedResponse">TaggedResponse</abbr></a></td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+                            <h4>See also</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>
+                                            <a href="https://www.rfc-editor.org/rfc/rfc6851#section-4.3">https://www.rfc-editor.org/rfc/rfc6851#section-4.3</a>
+                                    </td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_store">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L471">at line 471</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L483">at line 483</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Collections/ResponseCollection.html"><abbr title="DirectoryTree\ImapEngine\Collections\ResponseCollection">ResponseCollection</abbr></a>
     <strong>store</strong>(array|string $flags, array|int $from, int|null $to = null, string|null $mode = null, bool $silent = true, string|null $item = null)
         </code>
@@ -1996,7 +2075,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_uid">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L491">at line 491</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L503">at line 503</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Collections/ResponseCollection.html"><abbr title="DirectoryTree\ImapEngine\Collections\ResponseCollection">ResponseCollection</abbr></a>
     <strong>uid</strong>(int|array $ids, <abbr title="DirectoryTree\ImapEngine\Enums\ImapFetchIdentifier">ImapFetchIdentifier</abbr> $identifier)
         </code>
@@ -2044,7 +2123,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_bodyText">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L499">at line 499</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L511">at line 511</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Collections/ResponseCollection.html"><abbr title="DirectoryTree\ImapEngine\Collections\ResponseCollection">ResponseCollection</abbr></a>
     <strong>bodyText</strong>(int|array $ids, bool $peek = true)
         </code>
@@ -2092,7 +2171,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_bodyHeader">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L507">at line 507</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L519">at line 519</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Collections/ResponseCollection.html"><abbr title="DirectoryTree\ImapEngine\Collections\ResponseCollection">ResponseCollection</abbr></a>
     <strong>bodyHeader</strong>(int|array $ids, bool $peek = true)
         </code>
@@ -2140,7 +2219,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_bodyStructure">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L515">at line 515</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L527">at line 527</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Collections/ResponseCollection.html"><abbr title="DirectoryTree\ImapEngine\Collections\ResponseCollection">ResponseCollection</abbr></a>
     <strong>bodyStructure</strong>(int|array $ids)
         </code>
@@ -2183,7 +2262,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_bodyPart">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L523">at line 523</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L535">at line 535</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Collections/ResponseCollection.html"><abbr title="DirectoryTree\ImapEngine\Collections\ResponseCollection">ResponseCollection</abbr></a>
     <strong>bodyPart</strong>(string $partIndex, int|array $ids, bool $peek = false)
         </code>
@@ -2236,7 +2315,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_flags">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L533">at line 533</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L545">at line 545</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Collections/ResponseCollection.html"><abbr title="DirectoryTree\ImapEngine\Collections\ResponseCollection">ResponseCollection</abbr></a>
     <strong>flags</strong>(int|array $ids)
         </code>
@@ -2279,7 +2358,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_size">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L541">at line 541</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L553">at line 553</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Collections/ResponseCollection.html"><abbr title="DirectoryTree\ImapEngine\Collections\ResponseCollection">ResponseCollection</abbr></a>
     <strong>size</strong>(int|array $ids)
         </code>
@@ -2322,7 +2401,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_search">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L549">at line 549</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L561">at line 561</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/Responses/UntaggedResponse.html"><abbr title="DirectoryTree\ImapEngine\Connection\Responses\UntaggedResponse">UntaggedResponse</abbr></a>
     <strong>search</strong>(array $params)
         </code>
@@ -2365,7 +2444,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_sort">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L563">at line 563</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L575">at line 575</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/Responses/UntaggedResponse.html"><abbr title="DirectoryTree\ImapEngine\Connection\Responses\UntaggedResponse">UntaggedResponse</abbr></a>
     <strong>sort</strong>(<abbr title="DirectoryTree\ImapEngine\Enums\ImapSortKey">ImapSortKey</abbr> $key, string $direction, array $params)
         </code>
@@ -2418,7 +2497,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_capability">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L579">at line 579</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L591">at line 591</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/Responses/UntaggedResponse.html"><abbr title="DirectoryTree\ImapEngine\Connection\Responses\UntaggedResponse">UntaggedResponse</abbr></a>
     <strong>capability</strong>()
         </code>
@@ -2451,7 +2530,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_id">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L593">at line 593</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L605">at line 605</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/Responses/UntaggedResponse.html"><abbr title="DirectoryTree\ImapEngine\Connection\Responses\UntaggedResponse">UntaggedResponse</abbr></a>
     <strong>id</strong>(array|null $ids = null)
         </code>
@@ -2494,7 +2573,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_expunge">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L619">at line 619</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L631">at line 631</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Collections/ResponseCollection.html"><abbr title="DirectoryTree\ImapEngine\Collections\ResponseCollection">ResponseCollection</abbr></a>
     <strong>expunge</strong>()
         </code>
@@ -2527,7 +2606,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_noop">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L631">at line 631</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L643">at line 643</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Connection/Responses/TaggedResponse.html"><abbr title="DirectoryTree\ImapEngine\Connection\Responses\TaggedResponse">TaggedResponse</abbr></a>
     <strong>noop</strong>()
         </code>
@@ -2560,7 +2639,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_idle">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L641">at line 641</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L653">at line 653</a></div>
         <code>                    <a target="_blank" rel="noopener" href="https://www.php.net/Generator">Generator</a>
     <strong>idle</strong>(int $timeout)
         </code>
@@ -2603,7 +2682,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_done">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L661">at line 661</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L673">at line 673</a></div>
         <code>                    void
     <strong>done</strong>()
         </code>
@@ -2636,7 +2715,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_send">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L680">at line 680</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L692">at line 692</a></div>
         <code>                    void
     <strong>send</strong>(string $name, array $tokens = [], string|null $tag = null)
         </code>
@@ -2689,7 +2768,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_write">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L705">at line 705</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L717">at line 717</a></div>
         <code>            protected        void
     <strong>write</strong>(string $data)
         </code>
@@ -2732,7 +2811,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_fetch">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L717">at line 717</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L729">at line 729</a></div>
         <code>                    <a href="../../../DirectoryTree/ImapEngine/Collections/ResponseCollection.html"><abbr title="DirectoryTree\ImapEngine\Collections\ResponseCollection">ResponseCollection</abbr></a>
     <strong>fetch</strong>(array|string $items, array|int $from, mixed $to = null, <abbr title="DirectoryTree\ImapEngine\Enums\ImapFetchIdentifier">ImapFetchIdentifier</abbr> $identifier = ImapFetchIdentifier::Uid)
         </code>
@@ -2790,7 +2869,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_setResult">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L754">at line 754</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L766">at line 766</a></div>
         <code>            protected        void
     <strong>setResult</strong>(<a href="../../../DirectoryTree/ImapEngine/Connection/Result.html"><abbr title="DirectoryTree\ImapEngine\Connection\Result">Result</abbr></a> $result)
         </code>
@@ -2833,7 +2912,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_setParser">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L762">at line 762</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L774">at line 774</a></div>
         <code>            protected        void
     <strong>setParser</strong>(<a href="../../../DirectoryTree/ImapEngine/Connection/ImapParser.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapParser">ImapParser</abbr></a> $parser)
         </code>
@@ -2876,7 +2955,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_newParser">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L770">at line 770</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L782">at line 782</a></div>
         <code>            protected        <a href="../../../DirectoryTree/ImapEngine/Connection/ImapParser.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapParser">ImapParser</abbr></a>
     <strong>newParser</strong>(<a href="../../../DirectoryTree/ImapEngine/Connection/Streams/StreamInterface.html"><abbr title="DirectoryTree\ImapEngine\Connection\Streams\StreamInterface">StreamInterface</abbr></a> $stream)
         </code>
@@ -2919,7 +2998,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_newTokenizer">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L778">at line 778</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L790">at line 790</a></div>
         <code>            protected        <a href="../../../DirectoryTree/ImapEngine/Connection/ImapTokenizer.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapTokenizer">ImapTokenizer</abbr></a>
     <strong>newTokenizer</strong>(<a href="../../../DirectoryTree/ImapEngine/Connection/Streams/StreamInterface.html"><abbr title="DirectoryTree\ImapEngine\Connection\Streams\StreamInterface">StreamInterface</abbr></a> $stream)
         </code>
@@ -2962,9 +3041,9 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_assertTaggedResponse">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L786">at line 786</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L800">at line 800</a></div>
         <code>            protected        <a href="../../../DirectoryTree/ImapEngine/Connection/Responses/TaggedResponse.html"><abbr title="DirectoryTree\ImapEngine\Connection\Responses\TaggedResponse">TaggedResponse</abbr></a>
-    <strong>assertTaggedResponse</strong>(string $tag)
+    <strong>assertTaggedResponse</strong>(string $tag, callable|null $callback = null)
         </code>
     </h3>
     <div class="details">    
@@ -2982,6 +3061,11 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
                     <tr>
                 <td>string</td>
                 <td>$tag</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td>callable|null</td>
+                <td>$callback</td>
                 <td></td>
             </tr>
             </table>
@@ -3005,7 +3089,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_assertContinuationResponse">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L807">at line 807</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L825">at line 825</a></div>
         <code>            protected        void
     <strong>assertContinuationResponse</strong>(<a href="../../../DirectoryTree/ImapEngine/Connection/ImapCommand.html"><abbr title="DirectoryTree\ImapEngine\Connection\ImapCommand">ImapCommand</abbr></a> $command)
         </code>
@@ -3048,7 +3132,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_assertNextResponse">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L833">at line 833</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L851">at line 851</a></div>
         <code>            protected        <a href="../../../DirectoryTree/ImapEngine/Connection/Responses/Response.html"><abbr title="DirectoryTree\ImapEngine\Connection\Responses\Response">Response</abbr></a>
     <strong>assertNextResponse</strong>(callable $filter, callable $assertion, callable $exception)
         </code>
@@ -3110,7 +3194,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_nextResponse">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L854">at line 854</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L872">at line 872</a></div>
         <code>            protected        <a href="../../../DirectoryTree/ImapEngine/Connection/Responses/Response.html"><abbr title="DirectoryTree\ImapEngine\Connection\Responses\Response">Response</abbr></a>|null
     <strong>nextResponse</strong>(callable $filter)
         </code>
@@ -3153,7 +3237,7 @@ For EXTERNAL, pass an empty user to use the account from the certificate.</p></p
             </div>
                     <div class="method-item">
                     <h3 id="method_nextReply">
-        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L878">at line 878</a></div>
+        <div class="location"><a href="https://github.com/DirectoryTree/ImapEngine/blob/master/src/Connection/ImapConnection.php#L896">at line 896</a></div>
         <code>            protected        <a href="../../../DirectoryTree/ImapEngine/Connection/Responses/Data/Data.html"><abbr title="DirectoryTree\ImapEngine\Connection\Responses\Data\Data">Data</abbr></a>|<a href="../../../DirectoryTree/ImapEngine/Connection/Tokens/Token.html"><abbr title="DirectoryTree\ImapEngine\Connection\Tokens\Token">Token</abbr></a>|<a href="../../../DirectoryTree/ImapEngine/Connection/Responses/Response.html"><abbr title="DirectoryTree\ImapEngine\Connection\Responses\Response">Response</abbr></a>|null
     <strong>nextReply</strong>()
         </code>
