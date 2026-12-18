@@ -4520,7 +4520,7 @@ CommonObject</a></small></div>
                     int
                 </div>
                 <div class="col-md-8">
-                    <a href="#method_load_stats_commande">load_stats_commande</a>(int $socid = 0, string $filtrestatut = &#039;&#039;, int $forVirtualStock = 0)
+                    <a href="#method_load_stats_commande">load_stats_commande</a>(int $socid = 0, string $filtrestatut = &#039;&#039;, int $forVirtualStock = 0, int $dateofvirtualstock = null)
         
                                             <p><p>Charge tableau des stats commande client pour le produit/service</p></p>                </div>
                 <div class="col-md-2"></div>
@@ -4540,7 +4540,7 @@ CommonObject</a></small></div>
                     int
                 </div>
                 <div class="col-md-8">
-                    <a href="#method_load_stats_sending">load_stats_sending</a>(int $socid = 0, string $filtrestatut = &#039;&#039;, int $forVirtualStock = 0, string $filterShipmentStatus = &#039;&#039;)
+                    <a href="#method_load_stats_sending">load_stats_sending</a>(int $socid = 0, string $filtrestatut = &#039;&#039;, int $forVirtualStock = 0, string $filterShipmentStatus = &#039;&#039;, int $dateofvirtualstock = null)
         
                                             <p><p>Charge tableau des stats expedition client pour le produit/service</p></p>                </div>
                 <div class="col-md-2"></div>
@@ -5274,7 +5274,7 @@ CommonObject</a> <a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/
             </div>
                     <div class="method-item">
                     <h3 id="method_getTooltipContentArray">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5182">at line 5182</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5196">at line 5196</a></div>
         <code>                    
     <strong>getTooltipContentArray</strong>($params)
         </code>
@@ -10397,7 +10397,7 @@ CommonObject</a> <a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/
             </div>
                     <div class="method-item">
                     <h3 id="method_getRights">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6474">at line 6474</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6488">at line 6488</a></div>
         <code>                    <a target="_blank" rel="noopener" href="https://www.php.net/stdClass">stdClass</a>
     <strong>getRights</strong>()
         </code>
@@ -13146,9 +13146,9 @@ This also set some properties on product like -&gt;buyprice, -&gt;fourn_pu, ...<
             </div>
                     <div class="method-item">
                     <h3 id="method_load_stats_commande">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L3139">at line 3139</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L3140">at line 3140</a></div>
         <code>                    int
-    <strong>load_stats_commande</strong>(int $socid = 0, string $filtrestatut = &#039;&#039;, int $forVirtualStock = 0)
+    <strong>load_stats_commande</strong>(int $socid = 0, string $filtrestatut = &#039;&#039;, int $forVirtualStock = 0, int $dateofvirtualstock = null)
         </code>
     </h3>
     <div class="details">    
@@ -13178,6 +13178,11 @@ This also set some properties on product like -&gt;buyprice, -&gt;fourn_pu, ...<
                 <td>$forVirtualStock</td>
                 <td><p>Ignore rights filter for virtual stock calculation. Set when load_stats_commande is used for virtual stock calculation.</p></td>
             </tr>
+                    <tr>
+                <td>int</td>
+                <td>$dateofvirtualstock</td>
+                <td><p>Date of virtual stock. Only orders with a delivery date before this date, or with no delivery date, are counted.</p></td>
+            </tr>
             </table>
 
             
@@ -13199,7 +13204,7 @@ This also set some properties on product like -&gt;buyprice, -&gt;fourn_pu, ...<
             </div>
                     <div class="method-item">
                     <h3 id="method_load_stats_commande_fournisseur">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L3267">at line 3267</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L3277">at line 3277</a></div>
         <code>                    int
     <strong>load_stats_commande_fournisseur</strong>(int $socid = 0, string $filtrestatut = &#039;&#039;, int $forVirtualStock = 0, int $dateofvirtualstock = null)
         </code>
@@ -13257,9 +13262,9 @@ This also set some properties on product like -&gt;buyprice, -&gt;fourn_pu, ...<
             </div>
                     <div class="method-item">
                     <h3 id="method_load_stats_sending">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L3328">at line 3328</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L3339">at line 3339</a></div>
         <code>                    int
-    <strong>load_stats_sending</strong>(int $socid = 0, string $filtrestatut = &#039;&#039;, int $forVirtualStock = 0, string $filterShipmentStatus = &#039;&#039;)
+    <strong>load_stats_sending</strong>(int $socid = 0, string $filtrestatut = &#039;&#039;, int $forVirtualStock = 0, string $filterShipmentStatus = &#039;&#039;, int $dateofvirtualstock = null)
         </code>
     </h3>
     <div class="details">    
@@ -13294,6 +13299,11 @@ This also set some properties on product like -&gt;buyprice, -&gt;fourn_pu, ...<
                 <td>$filterShipmentStatus</td>
                 <td><p>[=''] Ids shipment status separated by comma</p></td>
             </tr>
+                    <tr>
+                <td>int</td>
+                <td>$dateofvirtualstock</td>
+                <td><p>Date of virtual stock. Same filter on the order delivery date as load_stats_commande().</p></td>
+            </tr>
             </table>
 
             
@@ -13315,7 +13325,7 @@ This also set some properties on product like -&gt;buyprice, -&gt;fourn_pu, ...<
             </div>
                     <div class="method-item">
                     <h3 id="method_load_stats_reception">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L3414">at line 3414</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L3428">at line 3428</a></div>
         <code>                    int
     <strong>load_stats_reception</strong>(int $socid = 0, string $filtrestatut = &#039;&#039;, int $forVirtualStock = 0, int $dateofvirtualstock = null)
         </code>
@@ -13373,7 +13383,7 @@ This also set some properties on product like -&gt;buyprice, -&gt;fourn_pu, ...<
             </div>
                     <div class="method-item">
                     <h3 id="method_load_stats_inproduction">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L3476">at line 3476</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L3490">at line 3490</a></div>
         <code>                    int
     <strong>load_stats_inproduction</strong>(int $socid = 0, string $filtrestatut = &#039;&#039;, int $forVirtualStock = 0, int $dateofvirtualstock = null)
         </code>
@@ -13431,7 +13441,7 @@ This also set some properties on product like -&gt;buyprice, -&gt;fourn_pu, ...<
             </div>
                     <div class="method-item">
                     <h3 id="method_load_stats_contrat">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L3582">at line 3582</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L3596">at line 3596</a></div>
         <code>                    int
     <strong>load_stats_contrat</strong>(int $socid = 0)
         </code>
@@ -13474,7 +13484,7 @@ This also set some properties on product like -&gt;buyprice, -&gt;fourn_pu, ...<
             </div>
                     <div class="method-item">
                     <h3 id="method_load_stats_facture">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L3656">at line 3656</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L3670">at line 3670</a></div>
         <code>                    int
     <strong>load_stats_facture</strong>(int $socid = 0)
         </code>
@@ -13517,7 +13527,7 @@ This also set some properties on product like -&gt;buyprice, -&gt;fourn_pu, ...<
             </div>
                     <div class="method-item">
                     <h3 id="method_load_stats_facturerec">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L3731">at line 3731</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L3745">at line 3745</a></div>
         <code>                    int
     <strong>load_stats_facturerec</strong>(int $socid = 0)
         </code>
@@ -13560,7 +13570,7 @@ This also set some properties on product like -&gt;buyprice, -&gt;fourn_pu, ...<
             </div>
                     <div class="method-item">
                     <h3 id="method_load_stats_facture_fournisseur">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L3805">at line 3805</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L3819">at line 3819</a></div>
         <code>                    int
     <strong>load_stats_facture_fournisseur</strong>(int $socid = 0)
         </code>
@@ -13603,7 +13613,7 @@ This also set some properties on product like -&gt;buyprice, -&gt;fourn_pu, ...<
             </div>
                     <div class="method-item">
                     <h3 id="method_get_nb_vente">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L3938">at line 3938</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L3952">at line 3952</a></div>
         <code>                    array
     <strong>get_nb_vente</strong>(int $socid, string $mode, int $filteronproducttype = -1, int $year = 0, string $morefilter = &#039;&#039;)
         </code>
@@ -13666,7 +13676,7 @@ This also set some properties on product like -&gt;buyprice, -&gt;fourn_pu, ...<
             </div>
                     <div class="method-item">
                     <h3 id="method_get_nb_achat">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L3992">at line 3992</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4006">at line 4006</a></div>
         <code>                    array
     <strong>get_nb_achat</strong>(int $socid, string $mode, int $filteronproducttype = -1, int $year = 0, string $morefilter = &#039;&#039;)
         </code>
@@ -13729,7 +13739,7 @@ This also set some properties on product like -&gt;buyprice, -&gt;fourn_pu, ...<
             </div>
                     <div class="method-item">
                     <h3 id="method_get_nb_propal">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4045">at line 4045</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4059">at line 4059</a></div>
         <code>                    array
     <strong>get_nb_propal</strong>(int $socid, string $mode, int $filteronproducttype = -1, int $year = 0, string $morefilter = &#039;&#039;)
         </code>
@@ -13792,7 +13802,7 @@ This also set some properties on product like -&gt;buyprice, -&gt;fourn_pu, ...<
             </div>
                     <div class="method-item">
                     <h3 id="method_get_nb_propalsupplier">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4097">at line 4097</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4111">at line 4111</a></div>
         <code>                    array
     <strong>get_nb_propalsupplier</strong>(int $socid, string $mode, int $filteronproducttype = -1, int $year = 0, string $morefilter = &#039;&#039;)
         </code>
@@ -13855,7 +13865,7 @@ This also set some properties on product like -&gt;buyprice, -&gt;fourn_pu, ...<
             </div>
                     <div class="method-item">
                     <h3 id="method_get_nb_order">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4150">at line 4150</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4164">at line 4164</a></div>
         <code>                    array
     <strong>get_nb_order</strong>(int $socid, string $mode, int $filteronproducttype = -1, int $year = 0, string $morefilter = &#039;&#039;)
         </code>
@@ -13918,7 +13928,7 @@ This also set some properties on product like -&gt;buyprice, -&gt;fourn_pu, ...<
             </div>
                     <div class="method-item">
                     <h3 id="method_get_nb_ordersupplier">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4202">at line 4202</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4216">at line 4216</a></div>
         <code>                    array
     <strong>get_nb_ordersupplier</strong>(int $socid, string $mode, int $filteronproducttype = -1, int $year = 0, string $morefilter = &#039;&#039;)
         </code>
@@ -13981,7 +13991,7 @@ This also set some properties on product like -&gt;buyprice, -&gt;fourn_pu, ...<
             </div>
                     <div class="method-item">
                     <h3 id="method_get_nb_contract">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4254">at line 4254</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4268">at line 4268</a></div>
         <code>                    array
     <strong>get_nb_contract</strong>(int $socid, string $mode, int $filteronproducttype = -1, int $year = 0, string $morefilter = &#039;&#039;)
         </code>
@@ -14044,7 +14054,7 @@ This also set some properties on product like -&gt;buyprice, -&gt;fourn_pu, ...<
             </div>
                     <div class="method-item">
                     <h3 id="method_get_nb_mos">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4309">at line 4309</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4323">at line 4323</a></div>
         <code>                    array
     <strong>get_nb_mos</strong>(int $socid, string $mode, int $filteronproducttype = -1, int $year = 0, string $morefilter = &#039;&#039;)
         </code>
@@ -14107,7 +14117,7 @@ This also set some properties on product like -&gt;buyprice, -&gt;fourn_pu, ...<
             </div>
                     <div class="method-item">
                     <h3 id="method_add_sousproduit">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4362">at line 4362</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4376">at line 4376</a></div>
         <code>                    int
     <strong>add_sousproduit</strong>(int $id_pere, int $id_fils, int $qty, int $incdec = 1, int $notrigger = 0)
         </code>
@@ -14170,7 +14180,7 @@ This also set some properties on product like -&gt;buyprice, -&gt;fourn_pu, ...<
             </div>
                     <div class="method-item">
                     <h3 id="method_update_sousproduit">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4435">at line 4435</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4449">at line 4449</a></div>
         <code>                    int
     <strong>update_sousproduit</strong>(int $id_pere, int $id_fils, int $qty, int $incdec = 1, int $notrigger = 0)
         </code>
@@ -14233,7 +14243,7 @@ This also set some properties on product like -&gt;buyprice, -&gt;fourn_pu, ...<
             </div>
                     <div class="method-item">
                     <h3 id="method_del_sousproduit">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4487">at line 4487</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4501">at line 4501</a></div>
         <code>                    int
     <strong>del_sousproduit</strong>(int $fk_parent, int $fk_child, int $notrigger = 0)
         </code>
@@ -14286,7 +14296,7 @@ This also set some properties on product like -&gt;buyprice, -&gt;fourn_pu, ...<
             </div>
                     <div class="method-item">
                     <h3 id="method_is_sousproduit">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4550">at line 4550</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4564">at line 4564</a></div>
         <code>                    int
     <strong>is_sousproduit</strong>(int $fk_parent, int $fk_child)
         </code>
@@ -14334,7 +14344,7 @@ This also set some properties on product like -&gt;buyprice, -&gt;fourn_pu, ...<
             </div>
                     <div class="method-item">
                     <h3 id="method_add_fournisseur">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4590">at line 4590</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4604">at line 4604</a></div>
         <code>                    int
     <strong>add_fournisseur</strong>(<a href="User.html">User</a> $user, int $id_fourn, string $ref_fourn, float $quantity)
         </code>
@@ -14392,7 +14402,7 @@ This also set some properties on product like -&gt;buyprice, -&gt;fourn_pu, ...<
             </div>
                     <div class="method-item">
                     <h3 id="method_list_suppliers">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4685">at line 4685</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4699">at line 4699</a></div>
         <code>                    array
     <strong>list_suppliers</strong>()
         </code>
@@ -14425,7 +14435,7 @@ This also set some properties on product like -&gt;buyprice, -&gt;fourn_pu, ...<
             </div>
                     <div class="method-item">
                     <h3 id="method_clone_price">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4719">at line 4719</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4733">at line 4733</a></div>
         <code>                    int
     <strong>clone_price</strong>(int $fromId, int $toId)
         </code>
@@ -14473,7 +14483,7 @@ This also set some properties on product like -&gt;buyprice, -&gt;fourn_pu, ...<
             </div>
                     <div class="method-item">
                     <h3 id="method_clone_associations">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4805">at line 4805</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4819">at line 4819</a></div>
         <code>                    int
     <strong>clone_associations</strong>(int $fromId, int $toId)
         </code>
@@ -14521,7 +14531,7 @@ This also set some properties on product like -&gt;buyprice, -&gt;fourn_pu, ...<
             </div>
                     <div class="method-item">
                     <h3 id="method_clone_fournisseurs">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4832">at line 4832</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4846">at line 4846</a></div>
         <code>                    int
     <strong>clone_fournisseurs</strong>(int $fromId, int $toId)
         </code>
@@ -14569,7 +14579,7 @@ This also set some properties on product like -&gt;buyprice, -&gt;fourn_pu, ...<
             </div>
                     <div class="method-item">
                     <h3 id="method_fetch_prod_arbo">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4883">at line 4883</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4897">at line 4897</a></div>
         <code>                    void
     <strong>fetch_prod_arbo</strong>(array $prod, string $compl_path = &#039;&#039;, int $multiply = 1, int $level = 1, int $id_parent = 0, int $ignore_stock_load = 0)
         </code>
@@ -14638,7 +14648,7 @@ Define value of this-&gt;res</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_get_arbo_each_prod">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4947">at line 4947</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4961">at line 4961</a></div>
         <code>                    array
     <strong>get_arbo_each_prod</strong>(int $multiply = 1, int $ignore_stock_load = 0)
         </code>
@@ -14686,7 +14696,7 @@ Define value of this-&gt;res</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_hasFatherOrChild">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4969">at line 4969</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L4983">at line 4983</a></div>
         <code>                    
     <strong>hasFatherOrChild</strong>($mode = 0)
         </code>
@@ -14720,7 +14730,7 @@ Define value of this-&gt;res</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_hasVariants">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5001">at line 5001</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5015">at line 5015</a></div>
         <code>                    int
     <strong>hasVariants</strong>()
         </code>
@@ -14753,7 +14763,7 @@ Define value of this-&gt;res</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_isVariant">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5024">at line 5024</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5038">at line 5038</a></div>
         <code>                    int
     <strong>isVariant</strong>()
         </code>
@@ -14786,7 +14796,7 @@ Define value of this-&gt;res</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getFather">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5052">at line 5052</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5066">at line 5066</a></div>
         <code>                    array|int
     <strong>getFather</strong>()
         </code>
@@ -14830,7 +14840,7 @@ Define value of this-&gt;res</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getChildsArbo">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5093">at line 5093</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5107">at line 5107</a></div>
         <code>                    array|int
     <strong>getChildsArbo</strong>(int $id, int $firstlevelonly = 0, int $level = 1, array $parents = array())
         </code>
@@ -14888,7 +14898,7 @@ Define value of this-&gt;res</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_get_sousproduits_arbo">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5163">at line 5163</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5177">at line 5177</a></div>
         <code>                    void
     <strong>get_sousproduits_arbo</strong>()
         </code>
@@ -14922,7 +14932,7 @@ Set this-&gt;sousprods</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getNomUrl">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5307">at line 5307</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5321">at line 5321</a></div>
         <code>                    string
     <strong>getNomUrl</strong>(int $withpicto = 0, string $option = &#039;&#039;, int $maxlength = 0, int $save_lastsearch_value = -1, int $notooltip = 0, string $morecss = &#039;&#039;, int $add_label = 0, string $sep = &#039; - &#039;)
         </code>
@@ -15000,7 +15010,7 @@ Set this-&gt;sousprods</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_generateDocument">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5410">at line 5410</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5424">at line 5424</a></div>
         <code>                    int
     <strong>generateDocument</strong>(string $modele, <a href="Translate.html">Translate</a> $outputlangs, int $hidedetails = 0, int $hidedesc = 0, int $hideref = 0)
         </code>
@@ -15063,7 +15073,7 @@ Set this-&gt;sousprods</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getLibStatut">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5434">at line 5434</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5448">at line 5448</a></div>
         <code>                    string
     <strong>getLibStatut</strong>(int $mode = 0, int $type = 0)
         </code>
@@ -15111,7 +15121,7 @@ Set this-&gt;sousprods</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_LibStatut">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5458">at line 5458</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5472">at line 5472</a></div>
         <code>                    string
     <strong>LibStatut</strong>(int $status, int $mode = 0, int $type = 0)
         </code>
@@ -15164,7 +15174,7 @@ Set this-&gt;sousprods</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getLibFinished">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5535">at line 5535</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5549">at line 5549</a></div>
         <code>                    string
     <strong>getLibFinished</strong>()
         </code>
@@ -15197,7 +15207,7 @@ Set this-&gt;sousprods</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_correct_stock">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5576">at line 5576</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5590">at line 5590</a></div>
         <code>                    int
     <strong>correct_stock</strong>(<a href="User.html">User</a> $user, int $id_entrepot, float $nbpiece, int $movement, string $label = &#039;&#039;, float $price = 0, string $inventorycode = &#039;&#039;, string $origin_element = &#039;&#039;, int $origin_id = null, int $disablestockchangeforsubproduct = 0, Extrafields $extrafields = null)
         </code>
@@ -15290,7 +15300,7 @@ Set this-&gt;sousprods</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_correct_stock_batch">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5639">at line 5639</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5653">at line 5653</a></div>
         <code>                    int
     <strong>correct_stock_batch</strong>(<a href="User.html">User</a> $user, int $id_entrepot, float $nbpiece, int $movement, string $label = &#039;&#039;, float $price = 0, int $dlc = &#039;&#039;, int $dluo = &#039;&#039;, string $lot = &#039;&#039;, string $inventorycode = &#039;&#039;, string $origin_element = &#039;&#039;, int $origin_id = null, int $disablestockchangeforsubproduct = 0, Extrafields $extrafields = null, bool $force_update_batch = false)
         </code>
@@ -15403,7 +15413,7 @@ Set this-&gt;sousprods</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_load_stock">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5693">at line 5693</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5707">at line 5707</a></div>
         <code>                    
     <strong>load_stock</strong>($option = &#039;&#039;, $includedraftpoforvirtual = null, $dateofvirtualstock = null)
         </code>
@@ -15448,7 +15458,7 @@ This function need a lot of load. If you use it on list, use a cache to execute 
             </div>
                     <div class="method-item">
                     <h3 id="method_load_virtual_stock">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5772">at line 5772</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5786">at line 5786</a></div>
         <code>                    
     <strong>load_virtual_stock</strong>(int $includedraftpoforvirtual = null, $dateofvirtualstock = null)
         </code>
@@ -15490,7 +15500,7 @@ This function need a lot of load. If you use it on list, use a cache to execute 
             </div>
                     <div class="method-item">
                     <h3 id="method_loadBatchInfo">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5908">at line 5908</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5922">at line 5922</a></div>
         <code>                    
     <strong>loadBatchInfo</strong>($batch)
         </code>
@@ -15524,7 +15534,7 @@ This function need a lot of load. If you use it on list, use a cache to execute 
             </div>
                     <div class="method-item">
                     <h3 id="method_add_photo">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5941">at line 5941</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5955">at line 5955</a></div>
         <code>                    int
     <strong>add_photo</strong>(string $sdir, string $file)
         </code>
@@ -15572,7 +15582,7 @@ This function need a lot of load. If you use it on list, use a cache to execute 
             </div>
                     <div class="method-item">
                     <h3 id="method_is_photo_available">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L5987">at line 5987</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6001">at line 6001</a></div>
         <code>                    bool
     <strong>is_photo_available</strong>(string $sdir)
         </code>
@@ -15615,7 +15625,7 @@ This function need a lot of load. If you use it on list, use a cache to execute 
             </div>
                     <div class="method-item">
                     <h3 id="method_liste_photos">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6029">at line 6029</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6043">at line 6043</a></div>
         <code>                    array
     <strong>liste_photos</strong>(string $dir, int $nbmax = 0)
         </code>
@@ -15663,7 +15673,7 @@ This function need a lot of load. If you use it on list, use a cache to execute 
             </div>
                     <div class="method-item">
                     <h3 id="method_delete_photo">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6089">at line 6089</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6103">at line 6103</a></div>
         <code>                    void
     <strong>delete_photo</strong>(string $file)
         </code>
@@ -15706,7 +15716,7 @@ This function need a lot of load. If you use it on list, use a cache to execute 
             </div>
                     <div class="method-item">
                     <h3 id="method_get_image_size">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6123">at line 6123</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6137">at line 6137</a></div>
         <code>                    void
     <strong>get_image_size</strong>(string $file)
         </code>
@@ -15749,7 +15759,7 @@ This function need a lot of load. If you use it on list, use a cache to execute 
             </div>
                     <div class="method-item">
                     <h3 id="method_load_state_board">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6138">at line 6138</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6152">at line 6152</a></div>
         <code>                    int
     <strong>load_state_board</strong>()
         </code>
@@ -15782,7 +15792,7 @@ This function need a lot of load. If you use it on list, use a cache to execute 
             </div>
                     <div class="method-item">
                     <h3 id="method_isProduct">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6179">at line 6179</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6193">at line 6193</a></div>
         <code>                    bool
     <strong>isProduct</strong>()
         </code>
@@ -15815,7 +15825,7 @@ This function need a lot of load. If you use it on list, use a cache to execute 
             </div>
                     <div class="method-item">
                     <h3 id="method_isService">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6189">at line 6189</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6203">at line 6203</a></div>
         <code>                    bool
     <strong>isService</strong>()
         </code>
@@ -15848,7 +15858,7 @@ This function need a lot of load. If you use it on list, use a cache to execute 
             </div>
                     <div class="method-item">
                     <h3 id="method_isStockManaged">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6199">at line 6199</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6213">at line 6213</a></div>
         <code>                    bool
     <strong>isStockManaged</strong>()
         </code>
@@ -15881,7 +15891,7 @@ This function need a lot of load. If you use it on list, use a cache to execute 
             </div>
                     <div class="method-item">
                     <h3 id="method_isMandatoryPeriod">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6209">at line 6209</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6223">at line 6223</a></div>
         <code>                    bool
     <strong>isMandatoryPeriod</strong>()
         </code>
@@ -15914,7 +15924,7 @@ This function need a lot of load. If you use it on list, use a cache to execute 
             </div>
                     <div class="method-item">
                     <h3 id="method_hasbatch">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6219">at line 6219</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6233">at line 6233</a></div>
         <code>                    bool
     <strong>hasbatch</strong>()
         </code>
@@ -15947,7 +15957,7 @@ This function need a lot of load. If you use it on list, use a cache to execute 
             </div>
                     <div class="method-item">
                     <h3 id="method_get_barcode">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6234">at line 6234</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6248">at line 6248</a></div>
         <code>                    string
     <strong>get_barcode</strong>(<a href="Product.html">Product</a> $object, string $type = &#039;&#039;)
         </code>
@@ -15995,7 +16005,7 @@ This function need a lot of load. If you use it on list, use a cache to execute 
             </div>
                     <div class="method-item">
                     <h3 id="method_initAsSpecimen">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6265">at line 6265</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6279">at line 6279</a></div>
         <code>                    void
     <strong>initAsSpecimen</strong>()
         </code>
@@ -16029,7 +16039,7 @@ id must be 0 if object instance is a specimen.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getLabelOfUnit">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6309">at line 6309</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6323">at line 6323</a></div>
         <code>                    string|int
     <strong>getLabelOfUnit</strong>(string $type = &#039;long&#039;)
         </code>
@@ -16072,7 +16082,7 @@ id must be 0 if object instance is a specimen.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_min_recommended_price">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6345">at line 6345</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6359">at line 6359</a></div>
         <code>                    int
     <strong>min_recommended_price</strong>()
         </code>
@@ -16105,7 +16115,7 @@ id must be 0 if object instance is a specimen.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_setCategories">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6382">at line 6382</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6396">at line 6396</a></div>
         <code>                    int
     <strong>setCategories</strong>(int[]|int $categories)
         </code>
@@ -16150,7 +16160,7 @@ Existing categories are left untouch.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_replaceThirdparty">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6396">at line 6396</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6410">at line 6410</a></div>
         <code>        static            bool
     <strong>replaceThirdparty</strong>(<a href="DoliDB.html">DoliDB</a> $dbs, int $origin_id, int $dest_id)
         </code>
@@ -16203,7 +16213,7 @@ Existing categories are left untouch.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_generateMultiprices">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6417">at line 6417</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6431">at line 6431</a></div>
         <code>                    int
     <strong>generateMultiprices</strong>(<a href="User.html">User</a> $user, float $baseprice, string $price_type, float $price_vat, int $npr, string $psq)
         </code>
@@ -16271,7 +16281,7 @@ Existing categories are left untouch.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_info">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6491">at line 6491</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6505">at line 6505</a></div>
         <code>                    void
     <strong>info</strong>(int $id)
         </code>
@@ -16314,7 +16324,7 @@ Existing categories are left untouch.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getProductDurationHours">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6524">at line 6524</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6538">at line 6538</a></div>
         <code>                    int
     <strong>getProductDurationHours</strong>()
         </code>
@@ -16347,7 +16357,7 @@ Existing categories are left untouch.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getKanbanView">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6564">at line 6564</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/19.0/htdocs/product/class/product.class.php#L6578">at line 6578</a></div>
         <code>                    
     <strong>getKanbanView</strong>(string $option = &#039;&#039;, $arraydata = null)
         </code>
