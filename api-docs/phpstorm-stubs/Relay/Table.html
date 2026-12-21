@@ -118,7 +118,7 @@
                     static&nbsp;array|false
                 </div>
                 <div class="col-md-8">
-                    <a href="#method_getWithMeta">getWithMeta</a>(mixed $key, string|null $namespace = null)
+                    <a href="#method_getWithMeta">getWithMeta</a>(string $key, string|null $namespace = null)
         
                                             <p><p>Get the value and metadata of key.</p></p>                </div>
                 <div class="col-md-2"></div>
@@ -180,8 +180,8 @@
                 <div class="col-md-8">
                     <a href="#method_ttl">ttl</a>(string $key, string|null $namespace = null)
         
-                                            <p><p>Returns the remaining time to live of a key that has a timeout,
-or <code>false</code> if the key doesn't exist or has no timeout.</p></p>                </div>
+                                            <p><p>Returns the remaining time to live of a key in seconds, <code>-1</code> if the key has no
+timeout, or <code>false</code> if the key doesn't exist.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -231,7 +231,9 @@ or <code>false</code> if the key doesn't exist or has no timeout.</p></p>       
                 <div class="col-md-8">
                     <a href="#method_namespaces">namespaces</a>()
         
-                                            <p><p>Returns all table namespaces.</p></p>                </div>
+                                            <p><p>Returns all table namespaces, mapped to the number of keys stored in each. The default
+namespace is listed as <code>''</code>, and the counts include expired keys that have not been
+removed yet, so they can be higher than <code>count()</code>.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -249,7 +251,7 @@ or <code>false</code> if the key doesn't exist or has no timeout.</p></p>       
                     static&nbsp;<a href="../Generator.html">Generator</a>|false
                 </div>
                 <div class="col-md-8">
-                    <a href="#method_fullscan">fullscan</a>(mixed $match = null, int $count = 0)
+                    <a href="#method_fullscan">fullscan</a>(string|null $match = null, int $count = 0)
         
                                             <p><p>Scan the keyspace for matching keys on each namespace.</p></p>                </div>
                 <div class="col-md-2"></div>
@@ -322,7 +324,7 @@ or <code>false</code> if the key doesn't exist or has no timeout.</p></p>       
                     <h3 id="method_getWithMeta">
         <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Table.php#L26">at line 26</a></div>
         <code>        static            array|false
-    <strong>getWithMeta</strong>(mixed $key, string|null $namespace = null)
+    <strong>getWithMeta</strong>(string $key, string|null $namespace = null)
         </code>
     </h3>
     <div class="details">    
@@ -338,7 +340,7 @@ or <code>false</code> if the key doesn't exist or has no timeout.</p></p>       
 
                     <table class="table table-condensed">
                     <tr>
-                <td>mixed</td>
+                <td>string</td>
                 <td>$key</td>
                 <td></td>
             </tr>
@@ -497,7 +499,7 @@ leaving aggregates and the field's type untouched.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getMetrics">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Table.php#L82">at line 82</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Table.php#L85">at line 85</a></div>
         <code>        static            array|false
     <strong>getMetrics</strong>(string $key, int|null $from = null, int|null $to = null, string|null $namespace = null)
         </code>
@@ -509,7 +511,8 @@ leaving aggregates and the field's type untouched.</p></p>
 
         <div class="method-description">
                             <p><p>Returns a stats series, optionally restricted by inclusive bucket timestamps.</p></p>                <p><p>Fields that never held a value have no type, and buckets in which a field
-held no value are returned as <code>null</code>.</p></p>        
+held no value are returned as <code>null</code>.</p>
+<p>Each row is <code>[bucket timestamp in milliseconds, number of recordMetrics() calls in the bucket, ...values]</code>, with one value per entry in <code>fields</code>, in order.</p></p>        
         </div>
         <div class="tags">
                             <h4>Parameters</h4>
@@ -556,7 +559,7 @@ held no value are returned as <code>null</code>.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_exists">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Table.php#L96">at line 96</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Table.php#L99">at line 99</a></div>
         <code>        static            bool
     <strong>exists</strong>(string $key, string|null $namespace = null)
         </code>
@@ -604,7 +607,7 @@ held no value are returned as <code>null</code>.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_delete">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Table.php#L105">at line 105</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Table.php#L108">at line 108</a></div>
         <code>        static            bool
     <strong>delete</strong>(string $key, string|null $namespace = null)
         </code>
@@ -652,7 +655,7 @@ held no value are returned as <code>null</code>.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_ttl">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Table.php#L115">at line 115</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Table.php#L118">at line 118</a></div>
         <code>        static            int|false
     <strong>ttl</strong>(string $key, string|null $namespace = null)
         </code>
@@ -663,8 +666,8 @@ held no value are returned as <code>null</code>.</p></p>
             
 
         <div class="method-description">
-                            <p><p>Returns the remaining time to live of a key that has a timeout,
-or <code>false</code> if the key doesn't exist or has no timeout.</p></p>                        
+                            <p><p>Returns the remaining time to live of a key in seconds, <code>-1</code> if the key has no
+timeout, or <code>false</code> if the key doesn't exist.</p></p>                        
         </div>
         <div class="tags">
                             <h4>Parameters</h4>
@@ -701,7 +704,7 @@ or <code>false</code> if the key doesn't exist or has no timeout.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_count">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Table.php#L123">at line 123</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Table.php#L126">at line 126</a></div>
         <code>        static            int|false
     <strong>count</strong>(string|null $namespace = null)
         </code>
@@ -744,7 +747,7 @@ or <code>false</code> if the key doesn't exist or has no timeout.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_clear">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Table.php#L131">at line 131</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Table.php#L134">at line 134</a></div>
         <code>        static            bool
     <strong>clear</strong>(string|null $namespace = null)
         </code>
@@ -787,7 +790,7 @@ or <code>false</code> if the key doesn't exist or has no timeout.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_keys">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Table.php#L140">at line 140</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Table.php#L143">at line 143</a></div>
         <code>        static            array|false
     <strong>keys</strong>(mixed $pattern, string|null $namespace = null)
         </code>
@@ -835,7 +838,7 @@ or <code>false</code> if the key doesn't exist or has no timeout.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_memory">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Table.php#L148">at line 148</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Table.php#L151">at line 151</a></div>
         <code>        static            int|false
     <strong>memory</strong>(string|null $namespace = null)
         </code>
@@ -878,7 +881,7 @@ or <code>false</code> if the key doesn't exist or has no timeout.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_namespaces">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Table.php#L155">at line 155</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Table.php#L160">at line 160</a></div>
         <code>        static            array|false
     <strong>namespaces</strong>()
         </code>
@@ -889,7 +892,9 @@ or <code>false</code> if the key doesn't exist or has no timeout.</p></p>
             
 
         <div class="method-description">
-                            <p><p>Returns all table namespaces.</p></p>                        
+                            <p><p>Returns all table namespaces, mapped to the number of keys stored in each. The default
+namespace is listed as <code>''</code>, and the counts include expired keys that have not been
+removed yet, so they can be higher than <code>count()</code>.</p></p>                        
         </div>
         <div class="tags">
             
@@ -911,7 +916,7 @@ or <code>false</code> if the key doesn't exist or has no timeout.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_clearAll">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Table.php#L162">at line 162</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Table.php#L167">at line 167</a></div>
         <code>        static            int|false
     <strong>clearAll</strong>()
         </code>
@@ -944,9 +949,9 @@ or <code>false</code> if the key doesn't exist or has no timeout.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_fullscan">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Table.php#L171">at line 171</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Table.php#L176">at line 176</a></div>
         <code>        static            <a href="../Generator.html">Generator</a>|false
-    <strong>fullscan</strong>(mixed $match = null, int $count = 0)
+    <strong>fullscan</strong>(string|null $match = null, int $count = 0)
         </code>
     </h3>
     <div class="details">    
@@ -962,7 +967,7 @@ or <code>false</code> if the key doesn't exist or has no timeout.</p></p>
 
                     <table class="table table-condensed">
                     <tr>
-                <td>mixed</td>
+                <td>string|null</td>
                 <td>$match</td>
                 <td></td>
             </tr>
@@ -992,7 +997,7 @@ or <code>false</code> if the key doesn't exist or has no timeout.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_stats">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Table.php#L178">at line 178</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Table.php#L183">at line 183</a></div>
         <code>        static            array|false
     <strong>stats</strong>()
         </code>

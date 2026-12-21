@@ -145,7 +145,7 @@ memory. This property will be either <code>'inactive'</code> or <code>'active'</
                                                             <span class="label label-primary">read-only</span>                    
                                     </td>
                 <td>$minEvents</td>
-                <td class="last"><p>Minimum number of events before a key is cached.</p></td>
+                <td class="last"><p>Number of events (reads + writes) a key needs before <code>minRatio</code> is applied.</p></td>
                 <td></td>
             </tr>
                     <tr>
@@ -190,7 +190,8 @@ memory. This property will be either <code>'inactive'</code> or <code>'active'</
                 <div class="col-md-8">
                     <a href="#method_loadFactor">loadFactor</a>(int $depth = 1)
         
-                                            <p><p>Returns the estimated load factor.</p></p>                </div>
+                                            <p><p>Returns the estimated load factor of the count-min sketch as a percentage (0-100),
+or <code>0.0</code> when the adaptive cache is inactive.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -210,7 +211,8 @@ memory. This property will be either <code>'inactive'</code> or <code>'active'</
                 <div class="col-md-8">
                     <a href="#method_stats">stats</a>(string $key)
         
-                                            <p><p>Returns stats for given key name.</p></p>                </div>
+                                            <p><p>Returns the estimated read and write counts for the given key, or <code>false</code> when the
+adaptive cache is inactive.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -218,7 +220,7 @@ memory. This property will be either <code>'inactive'</code> or <code>'active'</
                     bool
                 </div>
                 <div class="col-md-8">
-                    <a href="#method_incrBy">incrBy</a>(string $key, bool $write, int $count)
+                    <a href="#method_incrBy">incrBy</a>(string $key, bool $write, int $count = 1)
         
                                             <p><p>Increment a key's read or write counter by given count.</p></p>                </div>
                 <div class="col-md-2"></div>
@@ -241,7 +243,7 @@ memory. This property will be either <code>'inactive'</code> or <code>'active'</
             <div id="method-details">
                     <div class="method-item">
                     <h3 id="method___construct">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/AdaptiveCache.php#L73">at line 73</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/AdaptiveCache.php#L76">at line 76</a></div>
         <code>            protected        
     <strong>__construct</strong>()
         </code>
@@ -273,7 +275,7 @@ memory. This property will be either <code>'inactive'</code> or <code>'active'</
             </div>
                     <div class="method-item">
                     <h3 id="method_loadFactor">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/AdaptiveCache.php#L80">at line 80</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/AdaptiveCache.php#L88">at line 88</a></div>
         <code>                    float|false
     <strong>loadFactor</strong>(int $depth = 1)
         </code>
@@ -284,7 +286,9 @@ memory. This property will be either <code>'inactive'</code> or <code>'active'</
             
 
         <div class="method-description">
-                            <p><p>Returns the estimated load factor.</p></p>                        
+                            <p><p>Returns the estimated load factor of the count-min sketch as a percentage (0-100),
+or <code>0.0</code> when the adaptive cache is inactive.</p></p>                <p><p>Only the first <code>$depth</code> rows of the sketch are considered; a value below 1 or above
+the sketch's depth considers all of them.</p></p>        
         </div>
         <div class="tags">
                             <h4>Parameters</h4>
@@ -316,7 +320,7 @@ memory. This property will be either <code>'inactive'</code> or <code>'active'</
             </div>
                     <div class="method-item">
                     <h3 id="method_flush">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/AdaptiveCache.php#L89">at line 89</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/AdaptiveCache.php#L97">at line 97</a></div>
         <code>                    bool
     <strong>flush</strong>(bool $async = true)
         </code>
@@ -359,7 +363,7 @@ memory. This property will be either <code>'inactive'</code> or <code>'active'</
             </div>
                     <div class="method-item">
                     <h3 id="method_stats">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/AdaptiveCache.php#L98">at line 98</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/AdaptiveCache.php#L107">at line 107</a></div>
         <code>                    array|false
     <strong>stats</strong>(string $key)
         </code>
@@ -370,7 +374,8 @@ memory. This property will be either <code>'inactive'</code> or <code>'active'</
             
 
         <div class="method-description">
-                            <p><p>Returns stats for given key name.</p></p>                        
+                            <p><p>Returns the estimated read and write counts for the given key, or <code>false</code> when the
+adaptive cache is inactive.</p></p>                        
         </div>
         <div class="tags">
                             <h4>Parameters</h4>
@@ -402,9 +407,9 @@ memory. This property will be either <code>'inactive'</code> or <code>'active'</
             </div>
                     <div class="method-item">
                     <h3 id="method_incrBy">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/AdaptiveCache.php#L109">at line 109</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/AdaptiveCache.php#L118">at line 118</a></div>
         <code>                    bool
-    <strong>incrBy</strong>(string $key, bool $write, int $count)
+    <strong>incrBy</strong>(string $key, bool $write, int $count = 1)
         </code>
     </h3>
     <div class="details">    
@@ -455,7 +460,7 @@ memory. This property will be either <code>'inactive'</code> or <code>'active'</
             </div>
                     <div class="method-item">
                     <h3 id="method_lastFlush">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/AdaptiveCache.php#L117">at line 117</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/AdaptiveCache.php#L126">at line 126</a></div>
         <code>                    float
     <strong>lastFlush</strong>()
         </code>

@@ -113,8 +113,9 @@
                                                                                                                         OPT_AUTO_DISCOVER
                                     </td>
                 <td class="last">
-                    <p><em><p>Whether \Relay\Sentinel should automatically discover other sentinels in the
-cluster, so it may use them if we fail to communicate with the first one.</p></em></p>
+                    <p><em><p>Reserved for automatically discovering other sentinels in the cluster, so they may
+be used if we fail to communicate with the first one. This is not implemented yet:
+<code>setOption()</code> and <code>getOption()</code> always return <code>false</code> for it.</p></em></p>
                     <p></p>
                 </td>
             </tr>
@@ -316,7 +317,7 @@ including the current Sentinel state.</p></p>                </div>
             <div id="method-details">
                     <div class="method-item">
                     <h3 id="method___construct">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L42">at line 42</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L43">at line 43</a></div>
         <code>                    
     <strong>__construct</strong>(array|string|null $host = null, int $port = 26379, float $timeout = 0, mixed $persistent = null, int $retry_interval = 0, float $read_timeout = 0, mixed $auth = null, array|null $context = null)
         </code>
@@ -386,7 +387,7 @@ constructor may be called with a single options array.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_ckquorum">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L61">at line 61</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L62">at line 62</a></div>
         <code>                    bool
     <strong>ckquorum</strong>(string $master)
         </code>
@@ -430,7 +431,7 @@ to failover a master, and the majority needed to authorize the failover.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_failover">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L71">at line 71</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L72">at line 72</a></div>
         <code>                    bool
     <strong>failover</strong>(string $master)
         </code>
@@ -474,7 +475,7 @@ and without asking for agreement to other Sentinels.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_flushconfig">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L80">at line 80</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L81">at line 81</a></div>
         <code>                    bool
     <strong>flushconfig</strong>()
         </code>
@@ -508,7 +509,7 @@ including the current Sentinel state.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getMasterAddrByName">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L89">at line 89</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L90">at line 90</a></div>
         <code>                    array|false
     <strong>getMasterAddrByName</strong>(string $master)
         </code>
@@ -551,7 +552,7 @@ including the current Sentinel state.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getPrimaryAddrByName">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L100">at line 100</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L101">at line 101</a></div>
         <code>                    array|false
     <strong>getPrimaryAddrByName</strong>(string $master)
         </code>
@@ -605,7 +606,7 @@ including the current Sentinel state.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_master">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L109">at line 109</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L110">at line 110</a></div>
         <code>                    array|false
     <strong>master</strong>(string $master)
         </code>
@@ -648,7 +649,7 @@ including the current Sentinel state.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_primary">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L120">at line 120</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L121">at line 121</a></div>
         <code>                    array|false
     <strong>primary</strong>(string $master)
         </code>
@@ -702,7 +703,7 @@ including the current Sentinel state.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_masters">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L128">at line 128</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L129">at line 129</a></div>
         <code>                    array|false
     <strong>masters</strong>()
         </code>
@@ -735,7 +736,7 @@ including the current Sentinel state.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_primaries">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L138">at line 138</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L139">at line 139</a></div>
         <code>                    array|false
     <strong>primaries</strong>()
         </code>
@@ -779,7 +780,7 @@ including the current Sentinel state.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_myid">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L146">at line 146</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L147">at line 147</a></div>
         <code>                    string
     <strong>myid</strong>()
         </code>
@@ -812,7 +813,7 @@ including the current Sentinel state.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_ping">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L155">at line 155</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L156">at line 156</a></div>
         <code>                    string|bool
     <strong>ping</strong>(string|null $message = null)
         </code>
@@ -855,7 +856,7 @@ including the current Sentinel state.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_reset">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L164">at line 164</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L165">at line 165</a></div>
         <code>                    int
     <strong>reset</strong>(string $pattern)
         </code>
@@ -898,7 +899,7 @@ including the current Sentinel state.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_sentinels">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L173">at line 173</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L174">at line 174</a></div>
         <code>                    array|false
     <strong>sentinels</strong>(string $master)
         </code>
@@ -941,7 +942,7 @@ including the current Sentinel state.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_slaves">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L182">at line 182</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L183">at line 183</a></div>
         <code>                    array|false
     <strong>slaves</strong>(string $master)
         </code>
@@ -984,7 +985,7 @@ including the current Sentinel state.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getLastError">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L190">at line 190</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L191">at line 191</a></div>
         <code>                    string|null
     <strong>getLastError</strong>()
         </code>
@@ -1017,7 +1018,7 @@ including the current Sentinel state.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_setOption">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L200">at line 200</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L201">at line 201</a></div>
         <code>                    bool
     <strong>setOption</strong>(int $option, mixed $value)
         </code>
@@ -1065,7 +1066,7 @@ including the current Sentinel state.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getOption">
-        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L209">at line 209</a></div>
+        <div class="location"><a href="https://github.com/JetBrains/phpstorm-stubs/blob/master/relay/Sentinel.php#L210">at line 210</a></div>
         <code>                    mixed
     <strong>getOption</strong>(int $option)
         </code>

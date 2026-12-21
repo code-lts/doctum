@@ -1794,7 +1794,7 @@ RedisCluster::blmpop</a>() &mdash; <em>Method in class <a href="RedisCluster.htm
                     <dd><p>Pop one or more elements from the first non-empty list, blocking up to the given timeout until
 an element is available.</p></dd><dt><a href="Relay/BlessScanIterator.html"><abbr title="Relay\BlessScanIterator">BlessScanIterator</abbr></a> &mdash; <em>Class in namespace <a href="Relay.html">Relay</a></em></dt>
                     <dd><p>Lazily iterates the keys of <code>BLESS SCAN</code>, fetching one page at a time. Rewinding
-restarts the scan once a key has been consumed.</p></dd><dt><a href="Relay/Cluster.html#method_bgrewriteaof">
+restarts the scan once a key has been consumed or the scan has finished.</p></dd><dt><a href="Relay/Cluster.html#method_bgrewriteaof">
 <abbr title="Relay\Cluster">Cluster</abbr>::bgrewriteaof</a>() &mdash; <em>Method in class <a href="Relay/Cluster.html"><abbr title="Relay\Cluster">Cluster</abbr></a></em></dt>
                     <dd><p>Asynchronously rewrite the append-only file.</p></dd><dt><a href="Relay/Cluster.html#method_bgsave">
 <abbr title="Relay\Cluster">Cluster</abbr>::bgsave</a>() &mdash; <em>Method in class <a href="Relay/Cluster.html"><abbr title="Relay\Cluster">Cluster</abbr></a></em></dt>
@@ -3526,7 +3526,8 @@ ReflectionProperty#class</a> &mdash; <em>Property in class <a href="ReflectionPr
 <abbr title="Relay\Cluster">Cluster</abbr>::config</a>() &mdash; <em>Method in class <a href="Relay/Cluster.html"><abbr title="Relay\Cluster">Cluster</abbr></a></em></dt>
                     <dd><p>This is a container command for runtime configuration commands.</p></dd><dt><a href="Relay/Cluster.html#method_command">
 <abbr title="Relay\Cluster">Cluster</abbr>::command</a>() &mdash; <em>Method in class <a href="Relay/Cluster.html"><abbr title="Relay\Cluster">Cluster</abbr></a></em></dt>
-                    <dd><p>Return an array with details about every Redis command.</p></dd><dt><a href="Relay/Cluster.html#method_copy">
+                    <dd><p>Return an array with details about every Redis command, or run the <code>COMMAND</code>
+subcommand passed as the first argument (such as <code>COUNT</code>, <code>DOCS</code> or <code>INFO</code>).</p></dd><dt><a href="Relay/Cluster.html#method_copy">
 <abbr title="Relay\Cluster">Cluster</abbr>::copy</a>() &mdash; <em>Method in class <a href="Relay/Cluster.html"><abbr title="Relay\Cluster">Cluster</abbr></a></em></dt>
                     <dd><p>This command copies the value stored at the source key to the destination key.</p></dd><dt>$<a href="Relay/Event.html#property_client">
 <abbr title="Relay\Event">Event</abbr>#client</a> &mdash; <em>Property in class <a href="Relay/Event.html"><abbr title="Relay\Event">Event</abbr></a></em></dt>
@@ -3545,7 +3546,8 @@ originated from a Redis PUSH message.</p></dd><dt><a href="Relay/Relay.html#meth
 <abbr title="Relay\Relay">Relay</abbr>::config</a>() &mdash; <em>Method in class <a href="Relay/Relay.html"><abbr title="Relay\Relay">Relay</abbr></a></em></dt>
                     <dd><p>This is a container command for runtime configuration commands.</p></dd><dt><a href="Relay/Relay.html#method_command">
 <abbr title="Relay\Relay">Relay</abbr>::command</a>() &mdash; <em>Method in class <a href="Relay/Relay.html"><abbr title="Relay\Relay">Relay</abbr></a></em></dt>
-                    <dd><p>Return an array with details about every Redis command.</p></dd><dt><a href="Relay/Relay.html#method_clearBytes">
+                    <dd><p>Return an array with details about every Redis command, or run the <code>COMMAND</code>
+subcommand passed as the first argument (such as <code>COUNT</code>, <code>DOCS</code> or <code>INFO</code>).</p></dd><dt><a href="Relay/Relay.html#method_clearBytes">
 <abbr title="Relay\Relay">Relay</abbr>::clearBytes</a>() &mdash; <em>Method in class <a href="Relay/Relay.html"><abbr title="Relay\Relay">Relay</abbr></a></em></dt>
                     <dd><p>Clear the accumulated sent and received bytes.</p></dd><dt><a href="Relay/Relay.html#method_commandlog">
 <abbr title="Relay\Relay">Relay</abbr>::commandlog</a>() &mdash; <em>Method in class <a href="Relay/Relay.html"><abbr title="Relay\Relay">Relay</abbr></a></em></dt>
@@ -7164,11 +7166,9 @@ ReflectionReference::fromArrayElement</a>() &mdash; <em>Method in class <a href=
 <abbr title="Relay\AdaptiveCache">AdaptiveCache</abbr>::flush</a>() &mdash; <em>Method in class <a href="Relay/AdaptiveCache.html"><abbr title="Relay\AdaptiveCache">AdaptiveCache</abbr></a></em></dt>
                     <dd><p>Flush the adaptive cache.</p></dd><dt><a href="Relay/Cluster.html#method_fcall">
 <abbr title="Relay\Cluster">Cluster</abbr>::fcall</a>() &mdash; <em>Method in class <a href="Relay/Cluster.html"><abbr title="Relay\Cluster">Cluster</abbr></a></em></dt>
-                    <dd><p>Invokes a Redis function. At least one key is required, and all keys
-must hash to the same cluster slot.</p></dd><dt><a href="Relay/Cluster.html#method_fcall_ro">
+                    <dd><p>Invokes a Redis function. All keys must hash to the same cluster slot.</p></dd><dt><a href="Relay/Cluster.html#method_fcall_ro">
 <abbr title="Relay\Cluster">Cluster</abbr>::fcall_ro</a>() &mdash; <em>Method in class <a href="Relay/Cluster.html"><abbr title="Relay\Cluster">Cluster</abbr></a></em></dt>
-                    <dd><p>Invokes a read-only Redis function. At least one key is required, and
-all keys must hash to the same cluster slot.</p></dd><dt><a href="Relay/Cluster.html#method_flushMemory">
+                    <dd><p>Invokes a read-only Redis function. All keys must hash to the same cluster slot.</p></dd><dt><a href="Relay/Cluster.html#method_flushMemory">
 <abbr title="Relay\Cluster">Cluster</abbr>::flushMemory</a>() &mdash; <em>Method in class <a href="Relay/Cluster.html"><abbr title="Relay\Cluster">Cluster</abbr></a></em></dt>
                     <dd></dd><dt><a href="Relay/Cluster.html#method_flushall">
 <abbr title="Relay\Cluster">Cluster</abbr>::flushall</a>() &mdash; <em>Method in class <a href="Relay/Cluster.html"><abbr title="Relay\Cluster">Cluster</abbr></a></em></dt>
@@ -10761,7 +10761,7 @@ lifetime, or since the last time Relay::clearBytes() was called.</p></dd><dt><a 
 <abbr title="Relay\Relay">Relay</abbr>::getPort</a>() &mdash; <em>Method in class <a href="Relay/Relay.html"><abbr title="Relay\Relay">Relay</abbr></a></em></dt>
                     <dd><p>Returns the port.</p></dd><dt><a href="Relay/Relay.html#method_getAuth">
 <abbr title="Relay\Relay">Relay</abbr>::getAuth</a>() &mdash; <em>Method in class <a href="Relay/Relay.html"><abbr title="Relay\Relay">Relay</abbr></a></em></dt>
-                    <dd><p>Returns the authentication information.</p></dd><dt><a href="Relay/Relay.html#method_getDbNum">
+                    <dd><p>Returns the authentication information, including any configured password in plain text.</p></dd><dt><a href="Relay/Relay.html#method_getDbNum">
 <abbr title="Relay\Relay">Relay</abbr>::getDbNum</a>() &mdash; <em>Method in class <a href="Relay/Relay.html"><abbr title="Relay\Relay">Relay</abbr></a></em></dt>
                     <dd><p>Returns the currently selected database.</p></dd><dt><a href="Relay/Relay.html#method_getLastError">
 <abbr title="Relay\Relay">Relay</abbr>::getLastError</a>() &mdash; <em>Method in class <a href="Relay/Relay.html"><abbr title="Relay\Relay">Relay</abbr></a></em></dt>
@@ -15123,7 +15123,7 @@ Judy::jsonSerialize</a>() &mdash; <em>Method in class <a href="Judy.html">Judy</
 <abbr title="Relay\Relay">Relay</abbr>::jsonDel</a>() &mdash; <em>Method in class <a href="Relay/Relay.html"><abbr title="Relay\Relay">Relay</abbr></a></em></dt>
                     <dd><p>Delete a value.</p></dd><dt><a href="Relay/Relay.html#method_jsonForget">
 <abbr title="Relay\Relay">Relay</abbr>::jsonForget</a>() &mdash; <em>Method in class <a href="Relay/Relay.html"><abbr title="Relay\Relay">Relay</abbr></a></em></dt>
-                    <dd></dd><dt><a href="Relay/Relay.html#method_jsonGet">
+                    <dd><p>Delete a value.</p></dd><dt><a href="Relay/Relay.html#method_jsonGet">
 <abbr title="Relay\Relay">Relay</abbr>::jsonGet</a>() &mdash; <em>Method in class <a href="Relay/Relay.html"><abbr title="Relay\Relay">Relay</abbr></a></em></dt>
                     <dd><p>Return the value at path in JSON serialized form.</p></dd><dt><a href="Relay/Relay.html#method_jsonMerge">
 <abbr title="Relay\Relay">Relay</abbr>::jsonMerge</a>() &mdash; <em>Method in class <a href="Relay/Relay.html"><abbr title="Relay\Relay">Relay</abbr></a></em></dt>
@@ -15904,11 +15904,12 @@ RedisCluster::lcs</a>() &mdash; <em>Method in class <a href="RedisCluster.html">
 RedisCluster::lPos</a>() &mdash; <em>Method in class <a href="RedisCluster.html">RedisCluster</a></em></dt>
                     <dd><p>Get the position(s) of an element in a list.</p></dd><dt><a href="Relay/AdaptiveCache.html#method_loadFactor">
 <abbr title="Relay\AdaptiveCache">AdaptiveCache</abbr>::loadFactor</a>() &mdash; <em>Method in class <a href="Relay/AdaptiveCache.html"><abbr title="Relay\AdaptiveCache">AdaptiveCache</abbr></a></em></dt>
-                    <dd><p>Returns the estimated load factor.</p></dd><dt><a href="Relay/AdaptiveCache.html#method_lastFlush">
+                    <dd><p>Returns the estimated load factor of the count-min sketch as a percentage (0-100),
+or <code>0.0</code> when the adaptive cache is inactive.</p></dd><dt><a href="Relay/AdaptiveCache.html#method_lastFlush">
 <abbr title="Relay\AdaptiveCache">AdaptiveCache</abbr>::lastFlush</a>() &mdash; <em>Method in class <a href="Relay/AdaptiveCache.html"><abbr title="Relay\AdaptiveCache">AdaptiveCache</abbr></a></em></dt>
                     <dd><p>Get the last time the adaptive cache was flushed.</p></dd><dt><a href="Relay/Cluster.html#method_lastMemoryFlush">
 <abbr title="Relay\Cluster">Cluster</abbr>::lastMemoryFlush</a>() &mdash; <em>Method in class <a href="Relay/Cluster.html"><abbr title="Relay\Cluster">Cluster</abbr></a></em></dt>
-                    <dd></dd><dt><a href="Relay/Cluster.html#method_lastsave">
+                    <dd><p>Retrieve the timestamp of the last <em>user initiated</em> flush of the in-memory cache.</p></dd><dt><a href="Relay/Cluster.html#method_lastsave">
 <abbr title="Relay\Cluster">Cluster</abbr>::lastsave</a>() &mdash; <em>Method in class <a href="Relay/Cluster.html"><abbr title="Relay\Cluster">Cluster</abbr></a></em></dt>
                     <dd><p>Returns the UNIX time stamp of the last successful save to disk.</p></dd><dt><a href="Relay/Cluster.html#method_lcs">
 <abbr title="Relay\Cluster">Cluster</abbr>::lcs</a>() &mdash; <em>Method in class <a href="Relay/Cluster.html"><abbr title="Relay\Cluster">Cluster</abbr></a></em></dt>
@@ -16724,7 +16725,7 @@ RedisSentinel::myid</a>() &mdash; <em>Method in class <a href="RedisSentinel.htm
 ReflectionClass::markLazyObjectAsInitialized</a>() &mdash; <em>Method in class <a href="ReflectionClass.html">ReflectionClass</a></em></dt>
                     <dd><p>Marks a lazy object as initialized without calling the initializer or factory</p></dd><dt>$<a href="Relay/AdaptiveCache.html#property_minEvents">
 <abbr title="Relay\AdaptiveCache">AdaptiveCache</abbr>#minEvents</a> &mdash; <em>Property in class <a href="Relay/AdaptiveCache.html"><abbr title="Relay\AdaptiveCache">AdaptiveCache</abbr></a></em></dt>
-                    <dd><p>Minimum number of events before a key is cached.</p></dd><dt>$<a href="Relay/AdaptiveCache.html#property_minRatio">
+                    <dd><p>Number of events (reads + writes) a key needs before <code>minRatio</code> is applied.</p></dd><dt>$<a href="Relay/AdaptiveCache.html#property_minRatio">
 <abbr title="Relay\AdaptiveCache">AdaptiveCache</abbr>#minRatio</a> &mdash; <em>Property in class <a href="Relay/AdaptiveCache.html"><abbr title="Relay\AdaptiveCache">AdaptiveCache</abbr></a></em></dt>
                     <dd><p>Minimum read/write ratio before a key is cached.</p></dd><dt><a href="Relay/Cluster.html#method_maxMemory">
 <abbr title="Relay\Cluster">Cluster</abbr>::maxMemory</a>() &mdash; <em>Method in class <a href="Relay/Cluster.html"><abbr title="Relay\Cluster">Cluster</abbr></a></em></dt>
@@ -17526,7 +17527,9 @@ ReflectionZendExtension#name</a> &mdash; <em>Property in class <a href="Reflecti
 <abbr title="Relay\BlessScanIterator">BlessScanIterator</abbr>::next</a>() &mdash; <em>Method in class <a href="Relay/BlessScanIterator.html"><abbr title="Relay\BlessScanIterator">BlessScanIterator</abbr></a></em></dt>
                     <dd><p>Moves to the next key.</p></dd><dt><a href="Relay/Table.html#method_namespaces">
 <abbr title="Relay\Table">Table</abbr>::namespaces</a>() &mdash; <em>Method in class <a href="Relay/Table.html"><abbr title="Relay\Table">Table</abbr></a></em></dt>
-                    <dd><p>Returns all table namespaces.</p></dd><dt>$<a href="SNMP.html#property_numeric_index">
+                    <dd><p>Returns all table namespaces, mapped to the number of keys stored in each. The default
+namespace is listed as <code>''</code>, and the counts include expired keys that have not been
+removed yet, so they can be higher than <code>count()</code>.</p></dd><dt>$<a href="SNMP.html#property_numeric_index">
 SNMP#numeric_index</a> &mdash; <em>Property in class <a href="SNMP.html">SNMP</a></em></dt>
                     <dd></dd><dt>$<a href="SNMP.html#property_numeric_timeticks">
 SNMP#numeric_timeticks</a> &mdash; <em>Property in class <a href="SNMP.html">SNMP</a></em></dt>
@@ -20849,7 +20852,7 @@ exportable Reflection classes.</p></dd><dt><a href="RegexIterator.html">RegexIte
 RegexIterator#replacement</a> &mdash; <em>Property in class <a href="RegexIterator.html">RegexIterator</a></em></dt>
                     <dd></dd><dt><a href="Relay/BlessScanIterator.html#method_rewind">
 <abbr title="Relay\BlessScanIterator">BlessScanIterator</abbr>::rewind</a>() &mdash; <em>Method in class <a href="Relay/BlessScanIterator.html"><abbr title="Relay\BlessScanIterator">BlessScanIterator</abbr></a></em></dt>
-                    <dd><p>Restarts the scan if any keys have been consumed.</p></dd><dt><a href="Relay/Cluster.html#method_reconnect">
+                    <dd><p>Restarts the scan if any keys have been consumed or the scan has finished.</p></dd><dt><a href="Relay/Cluster.html#method_reconnect">
 <abbr title="Relay\Cluster">Cluster</abbr>::reconnect</a>() &mdash; <em>Method in class <a href="Relay/Cluster.html"><abbr title="Relay\Cluster">Cluster</abbr></a></em></dt>
                     <dd><p>Closes all node connections, then reopens all known master nodes and
 previously connected replicas, restoring authentication and the selected
@@ -24182,7 +24185,8 @@ cache of a certain width and depth, but it is not actually created until
 Relay attaches to an in-memory endpoint. This can fail if we are out of
 memory. This property will be either <code>'inactive'</code> or <code>'active'</code>.</p></dd><dt><a href="Relay/AdaptiveCache.html#method_stats">
 <abbr title="Relay\AdaptiveCache">AdaptiveCache</abbr>::stats</a>() &mdash; <em>Method in class <a href="Relay/AdaptiveCache.html"><abbr title="Relay\AdaptiveCache">AdaptiveCache</abbr></a></em></dt>
-                    <dd><p>Returns stats for given key name.</p></dd><dt><a href="Relay/Cluster.html#method_sexpire">
+                    <dd><p>Returns the estimated read and write counts for the given key, or <code>false</code> when the
+adaptive cache is inactive.</p></dd><dt><a href="Relay/Cluster.html#method_sexpire">
 <abbr title="Relay\Cluster">Cluster</abbr>::sexpire</a>() &mdash; <em>Method in class <a href="Relay/Cluster.html"><abbr title="Relay\Cluster">Cluster</abbr></a></em></dt>
                     <dd><p>Set an expiration in seconds for one or more set members.</p></dd><dt><a href="Relay/Cluster.html#method_spexpire">
 <abbr title="Relay\Cluster">Cluster</abbr>::spexpire</a>() &mdash; <em>Method in class <a href="Relay/Cluster.html"><abbr title="Relay\Cluster">Cluster</abbr></a></em></dt>
@@ -26973,8 +26977,8 @@ RedisCluster::touch</a>() &mdash; <em>Method in class <a href="RedisCluster.html
                     <dd><p>Alters the last access time of a key(s).</p></dd><dt><a href="Relay/Table.html"><abbr title="Relay\Table">Table</abbr></a> &mdash; <em>Class in namespace <a href="Relay.html">Relay</a></em></dt>
                     <dd><p>Relay Table is a persistent hash table shared across workers that can store arbitrary data.</p></dd><dt><a href="Relay/Table.html#method_ttl">
 <abbr title="Relay\Table">Table</abbr>::ttl</a>() &mdash; <em>Method in class <a href="Relay/Table.html"><abbr title="Relay\Table">Table</abbr></a></em></dt>
-                    <dd><p>Returns the remaining time to live of a key that has a timeout,
-or <code>false</code> if the key doesn't exist or has no timeout.</p></dd><dt><a href="Relay/TableMetricsSchemaException.html"><abbr title="Relay\TableMetricsSchemaException">TableMetricsSchemaException</abbr></a> &mdash; <em>Class in namespace <a href="Relay.html">Relay</a></em></dt>
+                    <dd><p>Returns the remaining time to live of a key in seconds, <code>-1</code> if the key has no
+timeout, or <code>false</code> if the key doesn't exist.</p></dd><dt><a href="Relay/TableMetricsSchemaException.html"><abbr title="Relay\TableMetricsSchemaException">TableMetricsSchemaException</abbr></a> &mdash; <em>Class in namespace <a href="Relay.html">Relay</a></em></dt>
                     <dd><p>Thrown when recorded metrics conflict with a key's existing series — a field
 set, value type, resolution, or retention that does not match the series'
 schema, or a key that does not hold a metrics series at all.</p></dd><dt><a href="SVM.html#method_train">
@@ -29306,8 +29310,8 @@ the elements in the sorted set at key with a value between min and max.</p></dd>
                     <dd><p>Returns all the elements in the sorted set at key with a score between
 min and max (including elements with score equal to min or max).</p></dd><dt><a href="Relay/Cluster.html#method_zrangestore">
 <abbr title="Relay\Cluster">Cluster</abbr>::zrangestore</a>() &mdash; <em>Method in class <a href="Relay/Cluster.html"><abbr title="Relay\Cluster">Cluster</abbr></a></em></dt>
-                    <dd><p>Returns all the elements in the sorted set at key with a score between
-max and min (including elements with score equal to max or min).</p></dd><dt><a href="Relay/Cluster.html#method_zrank">
+                    <dd><p>Stores a range of elements from the sorted set at <code>$srckey</code> in the sorted set
+at <code>$dstkey</code>, and returns the number of elements in the resulting sorted set.</p></dd><dt><a href="Relay/Cluster.html#method_zrank">
 <abbr title="Relay\Cluster">Cluster</abbr>::zrank</a>() &mdash; <em>Method in class <a href="Relay/Cluster.html"><abbr title="Relay\Cluster">Cluster</abbr></a></em></dt>
                     <dd><p>Returns the rank of member in the sorted set stored at key, with the scores
 ordered from low to high. The rank (or index) is 0-based, which means
@@ -29373,8 +29377,8 @@ min and max (including elements with score equal to min or max).</p></dd><dt><a 
                     <dd><p>Returns all the elements in the sorted set at key with a score between
 max and min (including elements with score equal to max or min).</p></dd><dt><a href="Relay/Relay.html#method_zrangestore">
 <abbr title="Relay\Relay">Relay</abbr>::zrangestore</a>() &mdash; <em>Method in class <a href="Relay/Relay.html"><abbr title="Relay\Relay">Relay</abbr></a></em></dt>
-                    <dd><p>Returns all the elements in the sorted set at key with a score between
-max and min (including elements with score equal to max or min).</p></dd><dt><a href="Relay/Relay.html#method_zrangebylex">
+                    <dd><p>Stores a range of elements from the sorted set at <code>$src</code> in the sorted set
+at <code>$dst</code>, and returns the number of elements in the resulting sorted set.</p></dd><dt><a href="Relay/Relay.html#method_zrangebylex">
 <abbr title="Relay\Relay">Relay</abbr>::zrangebylex</a>() &mdash; <em>Method in class <a href="Relay/Relay.html"><abbr title="Relay\Relay">Relay</abbr></a></em></dt>
                     <dd><p>When all the elements in a sorted set are inserted with the same score,
 in order to force lexicographical ordering, this command returns all
@@ -30910,7 +30914,7 @@ RegexIterator::__construct</a>() &mdash; <em>Method in class <a href="RegexItera
                     <dd><p>Returns the XXH3 digest for a given value. This returns the same value
 Redis' <code>DIGEST</code> command would return.</p></dd><dt><a href="Relay/Cluster.html#method__prefix">
 <abbr title="Relay\Cluster">Cluster</abbr>::_prefix</a>() &mdash; <em>Method in class <a href="Relay/Cluster.html"><abbr title="Relay\Cluster">Cluster</abbr></a></em></dt>
-                    <dd><p>Returns the value with the prefix.</p></dd><dt><a href="Relay/Cluster.html#method__serialize">
+                    <dd><p>Returns the key with the configured prefix applied.</p></dd><dt><a href="Relay/Cluster.html#method__serialize">
 <abbr title="Relay\Cluster">Cluster</abbr>::_serialize</a>() &mdash; <em>Method in class <a href="Relay/Cluster.html"><abbr title="Relay\Cluster">Cluster</abbr></a></em></dt>
                     <dd><p>Returns the serialized value.</p></dd><dt><a href="Relay/Cluster.html#method__uncompress">
 <abbr title="Relay\Cluster">Cluster</abbr>::_uncompress</a>() &mdash; <em>Method in class <a href="Relay/Cluster.html"><abbr title="Relay\Cluster">Cluster</abbr></a></em></dt>
@@ -30937,7 +30941,7 @@ Redis' <code>DIGEST</code> command would return.</p></dd><dt><a href="Relay/Rela
 <abbr title="Relay\Relay">Relay</abbr>::_unpack</a>() &mdash; <em>Method in class <a href="Relay/Relay.html"><abbr title="Relay\Relay">Relay</abbr></a></em></dt>
                     <dd><p>Returns the unserialized and decompressed value.</p></dd><dt><a href="Relay/Relay.html#method__prefix">
 <abbr title="Relay\Relay">Relay</abbr>::_prefix</a>() &mdash; <em>Method in class <a href="Relay/Relay.html"><abbr title="Relay\Relay">Relay</abbr></a></em></dt>
-                    <dd><p>Returns the value with the prefix.</p></dd><dt><a href="Relay/Relay.html#method__getKeys">
+                    <dd><p>Returns the key with the configured prefix applied.</p></dd><dt><a href="Relay/Relay.html#method__getKeys">
 <abbr title="Relay\Relay">Relay</abbr>::_getKeys</a>() &mdash; <em>Method in class <a href="Relay/Relay.html"><abbr title="Relay\Relay">Relay</abbr></a></em></dt>
                     <dd><p>Returns physical cached keys indexed by key, with one metadata record per key.</p></dd><dt><a href="Relay/Sentinel.html#method___construct">
 <abbr title="Relay\Sentinel">Sentinel</abbr>::__construct</a>() &mdash; <em>Method in class <a href="Relay/Sentinel.html"><abbr title="Relay\Sentinel">Sentinel</abbr></a></em></dt>
