@@ -4034,6 +4034,26 @@ CommonObjectLine</a></small></div>
                     int
                 </div>
                 <div class="col-md-8">
+                    <a href="#method_getTransferPeerId">getTransferPeerId</a>()
+        
+                                            <p><p>Get the id of the counterpart bank line of an internal transfer.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    int
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_deleteTransferPair">deleteTransferPair</a>(<a href="User.html">User</a> $user)
+        
+                                            <p><p>Delete both lines of an internal transfer in one transaction.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    int
+                </div>
+                <div class="col-md-8">
                     <a href="#method_delete">delete</a>(<a href="User.html">User</a> $user, int&lt;0, 1&gt; $notrigger = 0)
         
                                             <p><p>Delete bank transaction record</p></p>                </div>
@@ -12137,7 +12157,7 @@ Example: '((client:=:1) OR ((client:&gt;=:2) AND (client:&lt;=:3))) AND (client:
             </div>
                     <div class="method-item">
                     <h3 id="method_getNomUrl">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L2832">at line 2832</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L2998">at line 2998</a></div>
         <code>                    string
     <strong>getNomUrl</strong>(int $withpicto = 0, int $maxlen = 0, $option = &#039;&#039;, $notooltip = 0)
         </code>
@@ -12284,8 +12304,85 @@ Example: '((client:=:1) OR ((client:&gt;=:2) AND (client:&lt;=:3))) AND (client:
 
             </div>
                     <div class="method-item">
-                    <h3 id="method_delete">
+                    <h3 id="method_getTransferPeerId">
         <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L2432">at line 2432</a></div>
+        <code>                    int
+    <strong>getTransferPeerId</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Get the id of the counterpart bank line of an internal transfer.</p></p>                <p><p>Links of type 'banktransfert' are created in both directions (A-&gt;B and B-&gt;A),
+so a valid pair matches 2 rows that both designate the same counterpart.</p></p>        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>int</td>
+            <td><p>Id of the counterpart line, 0 if the line is not part of an internal transfer, -1 if a link is broken</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_deleteTransferPair">
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L2498">at line 2498</a></div>
+        <code>                    int
+    <strong>deleteTransferPair</strong>(<a href="User.html">User</a> $user)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Delete both lines of an internal transfer in one transaction.</p></p>                <p><p>All checks are done on both lines before firing any delete trigger.</p></p>        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><a href="User.html">User</a></td>
+                <td>$user</td>
+                <td><p>User object that delete</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>int</td>
+            <td><p>Return integer &lt;0 if KO, &gt;0 if OK</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_delete">
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L2571">at line 2571</a></div>
         <code>                    int
     <strong>delete</strong>(<a href="User.html">User</a> $user, int&lt;0, 1&gt; $notrigger = 0)
         </code>
@@ -12333,7 +12430,7 @@ Example: '((client:=:1) OR ((client:&gt;=:2) AND (client:&lt;=:3))) AND (client:
             </div>
                     <div class="method-item">
                     <h3 id="method_delete_urls">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L2515">at line 2515</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L2675">at line 2675</a></div>
         <code>                    
     <strong>delete_urls</strong>(<abbr title="?\User">User</abbr> $user = null)
         </code>
@@ -12368,7 +12465,7 @@ Example: '((client:=:1) OR ((client:&gt;=:2) AND (client:&lt;=:3))) AND (client:
             </div>
                     <div class="method-item">
                     <h3 id="method_update">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L2552">at line 2552</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L2712">at line 2712</a></div>
         <code>                    
     <strong>update</strong>(<a href="User.html">User</a> $user, int $notrigger = 0)
         </code>
@@ -12408,7 +12505,7 @@ Example: '((client:=:1) OR ((client:&gt;=:2) AND (client:&lt;=:3))) AND (client:
             </div>
                     <div class="method-item">
                     <h3 id="method_updateLabel">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L2580">at line 2580</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L2740">at line 2740</a></div>
         <code>                    
     <strong>updateLabel</strong>()
         </code>
@@ -12432,7 +12529,7 @@ Example: '((client:=:1) OR ((client:&gt;=:2) AND (client:&lt;=:3))) AND (client:
             </div>
                     <div class="method-item">
                     <h3 id="method_update_conciliation">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L2610">at line 2610</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L2770">at line 2770</a></div>
         <code>                    int
     <strong>update_conciliation</strong>(<a href="User.html">User</a> $user, int $cat, int $conciliated = 1)
         </code>
@@ -12485,7 +12582,7 @@ Example: '((client:=:1) OR ((client:&gt;=:2) AND (client:&lt;=:3))) AND (client:
             </div>
                     <div class="method-item">
                     <h3 id="method_datev_change">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L2672">at line 2672</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L2838">at line 2838</a></div>
         <code>                    int
     <strong>datev_change</strong>(int $rowid, int $sign = 1)
         </code>
@@ -12535,7 +12632,7 @@ Example: '((client:=:1) OR ((client:&gt;=:2) AND (client:&lt;=:3))) AND (client:
             </div>
                     <div class="method-item">
                     <h3 id="method_datev_next">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L2707">at line 2707</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L2873">at line 2873</a></div>
         <code>                    int
     <strong>datev_next</strong>(int $id)
         </code>
@@ -12580,7 +12677,7 @@ Example: '((client:=:1) OR ((client:&gt;=:2) AND (client:&lt;=:3))) AND (client:
             </div>
                     <div class="method-item">
                     <h3 id="method_datev_previous">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L2720">at line 2720</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L2886">at line 2886</a></div>
         <code>                    int
     <strong>datev_previous</strong>(int $id)
         </code>
@@ -12625,7 +12722,7 @@ Example: '((client:=:1) OR ((client:&gt;=:2) AND (client:&lt;=:3))) AND (client:
             </div>
                     <div class="method-item">
                     <h3 id="method_dateo_change">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L2735">at line 2735</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L2901">at line 2901</a></div>
         <code>                    int
     <strong>dateo_change</strong>(int $rowid, int $sign = 1)
         </code>
@@ -12675,7 +12772,7 @@ Example: '((client:=:1) OR ((client:&gt;=:2) AND (client:&lt;=:3))) AND (client:
             </div>
                     <div class="method-item">
                     <h3 id="method_dateo_next">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L2770">at line 2770</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L2936">at line 2936</a></div>
         <code>                    int
     <strong>dateo_next</strong>(int $id)
         </code>
@@ -12720,7 +12817,7 @@ Example: '((client:=:1) OR ((client:&gt;=:2) AND (client:&lt;=:3))) AND (client:
             </div>
                     <div class="method-item">
                     <h3 id="method_dateo_previous">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L2783">at line 2783</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L2949">at line 2949</a></div>
         <code>                    int
     <strong>dateo_previous</strong>(int $id)
         </code>
@@ -12765,7 +12862,7 @@ Example: '((client:=:1) OR ((client:&gt;=:2) AND (client:&lt;=:3))) AND (client:
             </div>
                     <div class="method-item">
                     <h3 id="method_info">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L2796">at line 2796</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L2962">at line 2962</a></div>
         <code>                    void
     <strong>info</strong>(int $id)
         </code>
@@ -12808,7 +12905,7 @@ Example: '((client:=:1) OR ((client:&gt;=:2) AND (client:&lt;=:3))) AND (client:
             </div>
                     <div class="method-item">
                     <h3 id="method_getLibStatut">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L2899">at line 2899</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L3065">at line 3065</a></div>
         <code>                    string
     <strong>getLibStatut</strong>($mode = 0)
         </code>
@@ -12851,7 +12948,7 @@ Example: '((client:=:1) OR ((client:&gt;=:2) AND (client:&lt;=:3))) AND (client:
             </div>
                     <div class="method-item">
                     <h3 id="method_LibStatut">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L2912">at line 2912</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L3078">at line 3078</a></div>
         <code>                    
     <strong>LibStatut</strong>($status, int $mode = 0)
         </code>
@@ -12891,7 +12988,7 @@ Example: '((client:=:1) OR ((client:&gt;=:2) AND (client:&lt;=:3))) AND (client:
             </div>
                     <div class="method-item">
                     <h3 id="method_getVentilExportCompta">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L2924">at line 2924</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/compta/bank/class/account.class.php#L3090">at line 3090</a></div>
         <code>                    int
     <strong>getVentilExportCompta</strong>(int $mode = 0)
         </code>
