@@ -157,6 +157,19 @@
                     void
                 </div>
                 <div class="col-md-8">
+                    <a href="#method_createDriverForCodeCoverageReport">createDriverForCodeCoverageReport</a>(<a href="../../PHPUnit/TextUI/Configuration/Configuration.html"><abbr title="PHPUnit\TextUI\Configuration\Configuration">Configuration</abbr></a> $configuration, <a href="../../PHPUnit/TextUI/Configuration/CodeCoverageFilterRegistry.html"><abbr title="PHPUnit\TextUI\Configuration\CodeCoverageFilterRegistry">CodeCoverageFilterRegistry</abbr></a> $codeCoverageFilterRegistry)
+        
+                                            <p><p>The code coverage driver only leaves out code that was compiled after it
+was told which code is first-party code. This is why the driver that is
+used when a code coverage report is requested is created before the code
+of PHPUnit is preloaded.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    void
+                </div>
+                <div class="col-md-8">
                     <a href="#method_startRecordingWhatIsExecutedOutsideOfTests">startRecordingWhatIsExecutedOutsideOfTests</a>(<a href="../../PHPUnit/TextUI/Configuration/Configuration.html"><abbr title="PHPUnit\TextUI\Configuration\Configuration">Configuration</abbr></a> $configuration, <a href="../../PHPUnit/TextUI/Configuration/CodeCoverageFilterRegistry.html"><abbr title="PHPUnit\TextUI\Configuration\CodeCoverageFilterRegistry">CodeCoverageFilterRegistry</abbr></a> $codeCoverageFilterRegistry)
         
                                             <p><p>What is executed outside of the tests is recorded from as early as
@@ -739,8 +752,64 @@ code coverage it never asked for.</p></p>                </div>
 
             </div>
                     <div class="method-item">
-                    <h3 id="method_startRecordingWhatIsExecutedOutsideOfTests">
+                    <h3 id="method_createDriverForCodeCoverageReport">
         <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L292">at line 292</a></div>
+        <code>                    void
+    <strong>createDriverForCodeCoverageReport</strong>(<a href="../../PHPUnit/TextUI/Configuration/Configuration.html"><abbr title="PHPUnit\TextUI\Configuration\Configuration">Configuration</abbr></a> $configuration, <a href="../../PHPUnit/TextUI/Configuration/CodeCoverageFilterRegistry.html"><abbr title="PHPUnit\TextUI\Configuration\CodeCoverageFilterRegistry">CodeCoverageFilterRegistry</abbr></a> $codeCoverageFilterRegistry)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>The code coverage driver only leaves out code that was compiled after it
+was told which code is first-party code. This is why the driver that is
+used when a code coverage report is requested is created before the code
+of PHPUnit is preloaded.</p></p>                <p><p>Nothing is said about a code coverage driver that is not available or
+about a source filter that matches no files: init() does that. It also
+creates the code coverage driver when that is not possible yet, because
+it is configured by the name of a class that can only be loaded once the
+bootstrap script has registered an autoloader, or when it is not known
+yet that it is needed, because an extension requires it.</p></p>        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><a href="../../PHPUnit/TextUI/Configuration/Configuration.html"><abbr title="PHPUnit\TextUI\Configuration\Configuration">Configuration</abbr></a></td>
+                <td>$configuration</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td><a href="../../PHPUnit/TextUI/Configuration/CodeCoverageFilterRegistry.html"><abbr title="PHPUnit\TextUI\Configuration\CodeCoverageFilterRegistry">CodeCoverageFilterRegistry</abbr></a></td>
+                <td>$codeCoverageFilterRegistry</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_startRecordingWhatIsExecutedOutsideOfTests">
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L332">at line 332</a></div>
         <code>                    void
     <strong>startRecordingWhatIsExecutedOutsideOfTests</strong>(<a href="../../PHPUnit/TextUI/Configuration/Configuration.html"><abbr title="PHPUnit\TextUI\Configuration\Configuration">Configuration</abbr></a> $configuration, <a href="../../PHPUnit/TextUI/Configuration/CodeCoverageFilterRegistry.html"><abbr title="PHPUnit\TextUI\Configuration\CodeCoverageFilterRegistry">CodeCoverageFilterRegistry</abbr></a> $codeCoverageFilterRegistry)
         </code>
@@ -796,7 +865,7 @@ does for a test run that records test impact data without this.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_stopRecordingWhatIsExecutedOutsideOfTests">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L364">at line 364</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L404">at line 404</a></div>
         <code>                    void
     <strong>stopRecordingWhatIsExecutedOutsideOfTests</strong>()
         </code>
@@ -833,7 +902,7 @@ and discards what it collected.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_pauseRecordingWhatIsExecutedOutsideOfTests">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L381">at line 381</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L421">at line 421</a></div>
         <code>                    void
     <strong>pauseRecordingWhatIsExecutedOutsideOfTests</strong>()
         </code>
@@ -867,7 +936,7 @@ test, see TestRunner::runExampleOfProperty().</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_resumeRecordingWhatIsExecutedOutsideOfTests">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L390">at line 390</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L430">at line 430</a></div>
         <code>                    void
     <strong>resumeRecordingWhatIsExecutedOutsideOfTests</strong>()
         </code>
@@ -901,7 +970,7 @@ test, see TestRunner::runExampleOfProperty().</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_enterTestClass">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L402">at line 402</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L442">at line 442</a></div>
         <code>                    void
     <strong>enterTestClass</strong>(string $className)
         </code>
@@ -945,7 +1014,7 @@ test, see TestRunner::runExampleOfProperty().</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_leaveTestClass">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L411">at line 411</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L451">at line 451</a></div>
         <code>                    void
     <strong>leaveTestClass</strong>()
         </code>
@@ -979,7 +1048,7 @@ test, see TestRunner::runExampleOfProperty().</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_enterDataProvider">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L424">at line 424</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L464">at line 464</a></div>
         <code>                    void
     <strong>enterDataProvider</strong>(string $className, string $methodName)
         </code>
@@ -1028,7 +1097,7 @@ test, see TestRunner::runExampleOfProperty().</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_leaveDataProvider">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L433">at line 433</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L473">at line 473</a></div>
         <code>                    void
     <strong>leaveDataProvider</strong>()
         </code>
@@ -1062,7 +1131,7 @@ test, see TestRunner::runExampleOfProperty().</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_setTestRunConsistsOfASingleTest">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L447">at line 447</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L487">at line 487</a></div>
         <code>                    void
     <strong>setTestRunConsistsOfASingleTest</strong>(bool $testRunConsistsOfASingleTest)
         </code>
@@ -1107,7 +1176,7 @@ see recordTestImpactDataFor().</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_testRunConsistsOfASingleTest">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L452">at line 452</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L492">at line 492</a></div>
         <code>                    bool
     <strong>testRunConsistsOfASingleTest</strong>()
         </code>
@@ -1141,7 +1210,7 @@ see recordTestImpactDataFor().</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_recordTestImpactDataOf">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L464">at line 464</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L504">at line 504</a></div>
         <code>                    void
     <strong>recordTestImpactDataOf</strong>(<a href="../../PHPUnit/Framework/TestCase.html"><abbr title="PHPUnit\Framework\TestCase">TestCase</abbr></a> $test, string $recordedTest, array $files)
         </code>
@@ -1195,7 +1264,7 @@ in that process, and is recorded here for the test that was run.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_recordTestImpactDataOfTestRunInWorker">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L484">at line 484</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L524">at line 524</a></div>
         <code>                    void
     <strong>recordTestImpactDataOfTestRunInWorker</strong>(string $className, string $methodName, string $recordedTest, array $files)
         </code>
@@ -1258,7 +1327,7 @@ added to what a test executed that was run in the main process.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_recordExecutedOutsideOfTestsInWorker">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L502">at line 502</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L542">at line 542</a></div>
         <code>                    void
     <strong>recordExecutedOutsideOfTestsInWorker</strong>(array $files)
         </code>
@@ -1303,7 +1372,7 @@ executed outside of the tests.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_collectedTestImpactData">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L518">at line 518</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L558">at line 558</a></div>
         <code>                    array
     <strong>collectedTestImpactData</strong>()
         </code>
@@ -1338,7 +1407,7 @@ result of the tests of a test class it ran.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_executableLinesClassifier">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L546">at line 546</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L586">at line 586</a></div>
         <code>                    <abbr title="SebastianBergmann\CodeCoverage\StaticAnalysis\ExecutableLinesClassifier">ExecutableLinesClassifier</abbr>
     <strong>executableLinesClassifier</strong>(<a href="../../PHPUnit/TextUI/Configuration/Configuration.html"><abbr title="PHPUnit\TextUI\Configuration\Configuration">Configuration</abbr></a> $configuration, <abbr title="SebastianBergmann\CodeCoverage\Filter">Filter</abbr> $filter)
         </code>
@@ -1391,7 +1460,7 @@ selected automatically report depend on how PHP compiled the code.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_isActive">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L575">at line 575</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L615">at line 615</a></div>
         <code>                    bool
     <strong>isActive</strong>()
         </code>
@@ -1425,7 +1494,7 @@ selected automatically report depend on how PHP compiled the code.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_reasonForFailedInitialization">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L583">at line 583</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L623">at line 623</a></div>
         <code>                    string|null
     <strong>reasonForFailedInitialization</strong>()
         </code>
@@ -1459,7 +1528,7 @@ selected automatically report depend on how PHP compiled the code.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_codeCoverage">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L588">at line 588</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L628">at line 628</a></div>
         <code>                    <abbr title="SebastianBergmann\CodeCoverage\CodeCoverage">CodeCoverage</abbr>
     <strong>codeCoverage</strong>()
         </code>
@@ -1493,7 +1562,7 @@ selected automatically report depend on how PHP compiled the code.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_collectedCodeCoverage">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L607">at line 607</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L647">at line 647</a></div>
         <code>                    <abbr title="SebastianBergmann\CodeCoverage\CodeCoverage">CodeCoverage</abbr>
     <strong>collectedCodeCoverage</strong>()
         </code>
@@ -1533,7 +1602,7 @@ than the data that was collected.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_driverNameAndVersion">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L622">at line 622</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L662">at line 662</a></div>
         <code>                    string
     <strong>driverNameAndVersion</strong>()
         </code>
@@ -1567,7 +1636,7 @@ than the data that was collected.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_start">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L642">at line 642</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L682">at line 682</a></div>
         <code>                    void
     <strong>start</strong>(<a href="../../PHPUnit/Framework/TestCase.html"><abbr title="PHPUnit\Framework\TestCase">TestCase</abbr></a> $test, bool $forTestImpactDataOnly = false)
         </code>
@@ -1618,7 +1687,7 @@ such a test and the code coverage object never sees its data.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_stop">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L679">at line 679</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L729">at line 729</a></div>
         <code>                    void
     <strong>stop</strong>(bool $append, null|false|<abbr title="SebastianBergmann\CodeCoverage\Test\Target\TargetCollection">TargetCollection</abbr> $covers = null, <abbr title="SebastianBergmann\CodeCoverage\Test\Target\TargetCollection">TargetCollection</abbr>|null $uses = null)
         </code>
@@ -1672,7 +1741,7 @@ is no longer collected for, whatever happened while it was.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_stopAndHoldBack">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L703">at line 703</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L753">at line 753</a></div>
         <code>                    void
     <strong>stopAndHoldBack</strong>(null|false|<abbr title="SebastianBergmann\CodeCoverage\Test\Target\TargetCollection">TargetCollection</abbr> $covers, <abbr title="SebastianBergmann\CodeCoverage\Test\Target\TargetCollection">TargetCollection</abbr>|null $uses)
         </code>
@@ -1724,7 +1793,7 @@ not.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_appendHeldBack">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L751">at line 751</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L801">at line 801</a></div>
         <code>                    bool|null
     <strong>appendHeldBack</strong>(string $id)
         </code>
@@ -1771,7 +1840,7 @@ by this, they are those of the examples that were appended before.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_discardHeldBack">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L808">at line 808</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L858">at line 858</a></div>
         <code>                    void
     <strong>discardHeldBack</strong>(string $id)
         </code>
@@ -1816,7 +1885,7 @@ did not perform any assertions.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_isRecordingTestImpactData">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L818">at line 818</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L868">at line 868</a></div>
         <code>                    bool
     <strong>isRecordingTestImpactData</strong>()
         </code>
@@ -1851,7 +1920,7 @@ deactivates code coverage after it was activated.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_testImpactData">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L823">at line 823</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L873">at line 873</a></div>
         <code>                    <a href="../../PHPUnit/Runner/TestImpactAnalysis/TestImpactData.html"><abbr title="PHPUnit\Runner\TestImpactAnalysis\TestImpactData">TestImpactData</abbr></a>
     <strong>testImpactData</strong>()
         </code>
@@ -1885,7 +1954,7 @@ deactivates code coverage after it was activated.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_lastTestContributedToCoverage">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L832">at line 832</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L882">at line 882</a></div>
         <code>                    bool
     <strong>lastTestContributedToCoverage</strong>()
         </code>
@@ -1919,7 +1988,7 @@ deactivates code coverage after it was activated.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_deactivate">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L837">at line 837</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L887">at line 887</a></div>
         <code>                    void
     <strong>deactivate</strong>()
         </code>
@@ -1953,7 +2022,7 @@ deactivates code coverage after it was activated.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_collectsBranchCoverage">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L846">at line 846</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L896">at line 896</a></div>
         <code>                    bool
     <strong>collectsBranchCoverage</strong>()
         </code>
@@ -1987,7 +2056,7 @@ deactivates code coverage after it was activated.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_collectsPathCoverage">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L851">at line 851</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L901">at line 901</a></div>
         <code>                    bool
     <strong>collectsPathCoverage</strong>()
         </code>
@@ -2021,7 +2090,7 @@ deactivates code coverage after it was activated.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_generateReports">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L856">at line 856</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L906">at line 906</a></div>
         <code>                    void
     <strong>generateReports</strong>(<a href="../../PHPUnit/TextUI/Output/Printer.html"><abbr title="PHPUnit\TextUI\Output\Printer">Printer</abbr></a> $printer, <a href="../../PHPUnit/TextUI/Configuration/Configuration.html"><abbr title="PHPUnit\TextUI\Configuration\Configuration">Configuration</abbr></a> $configuration)
         </code>
@@ -2070,7 +2139,7 @@ deactivates code coverage after it was activated.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_warnAboutStaticAnalysisThatIsNotCached">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L1048">at line 1048</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L1098">at line 1098</a></div>
         <code>                    void
     <strong>warnAboutStaticAnalysisThatIsNotCached</strong>()
         </code>
@@ -2105,7 +2174,7 @@ and would say again what the test runner's process has already said.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_warnAboutFilesThatCouldNotBeParsed">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L1062">at line 1062</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L1112">at line 1112</a></div>
         <code>                    void
     <strong>warnAboutFilesThatCouldNotBeParsed</strong>()
         </code>
@@ -2139,7 +2208,7 @@ and would say again what the test runner's process has already said.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_warnIfFilterIsNotConfigured">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L1086">at line 1086</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/CodeCoverage.php#L1136">at line 1136</a></div>
         <code>                    void
     <strong>warnIfFilterIsNotConfigured</strong>(<a href="../../PHPUnit/TextUI/Configuration/CodeCoverageFilterRegistry.html"><abbr title="PHPUnit\TextUI\Configuration\CodeCoverageFilterRegistry">CodeCoverageFilterRegistry</abbr></a> $codeCoverageFilterRegistry, <a href="../../PHPUnit/TextUI/Configuration/Configuration.html"><abbr title="PHPUnit\TextUI\Configuration\Configuration">Configuration</abbr></a> $configuration, bool $forTestImpactDataOnly = false)
         </code>
