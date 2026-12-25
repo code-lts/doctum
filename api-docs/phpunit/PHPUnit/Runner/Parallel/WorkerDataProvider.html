@@ -119,6 +119,12 @@ case context — so that the deprecations, notices, and warnings it triggers
 are deferred to the tests it provides data for, as they are in a
 sequential run. The events the invocation emits are discarded by the
 worker: the parent process emitted them when it built the suite.</p>
+<p>When the tests of a test class are divided among workers, one worker may run
+more than one unit with tests of that test class. What its data providers
+provided for the first of these units is then used for the others as well: a
+sequential run invokes a data provider once per process, and invoking it
+again would repeat its side effects, defining a constant for instance, and
+defer the issues it triggers to its tests a second time.</p>
 <p>What this asks of a data provider is that it provides the same data set
 names in every process: a provider that keys its data sets by something
 that differs between invocations — a random value, an object id, the time
@@ -144,6 +150,17 @@ Such a unit is reported as failed with a message that names the data set.</p></p
             </div>
                     <div class="row">
                 <div class="col-md-2 type">
+                    <a href="../../../PHPUnit/Runner/Parallel/WorkerDataProvider.html"><abbr title="PHPUnit\Runner\Parallel\WorkerDataProvider">WorkerDataProvider</abbr></a>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_forUnitWithEmitter">forUnitWithEmitter</a>(<a href="../../../PHPUnit/Event/Emitter.html"><abbr title="PHPUnit\Event\Emitter">Emitter</abbr></a> $emitter)
+        
+                                            <p><p>What the data providers provided so far, for a unit whose events are
+emitted through the given emitter.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
                     array
                 </div>
                 <div class="col-md-8">
@@ -161,7 +178,7 @@ method provides.</p></p>                </div>
             <div id="method-details">
                     <div class="method-item">
                     <h3 id="method___construct">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/WorkerDataProvider.php#L65">at line 65</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/WorkerDataProvider.php#L72">at line 72</a></div>
         <code>                    
     <strong>__construct</strong>(<a href="../../../PHPUnit/Event/Emitter.html"><abbr title="PHPUnit\Event\Emitter">Emitter</abbr></a> $emitter)
         </code>
@@ -195,8 +212,52 @@ method provides.</p></p>                </div>
 
             </div>
                     <div class="method-item">
-                    <h3 id="method_dataSet">
+                    <h3 id="method_forUnitWithEmitter">
         <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/WorkerDataProvider.php#L81">at line 81</a></div>
+        <code>                    <a href="../../../PHPUnit/Runner/Parallel/WorkerDataProvider.html"><abbr title="PHPUnit\Runner\Parallel\WorkerDataProvider">WorkerDataProvider</abbr></a>
+    <strong>forUnitWithEmitter</strong>(<a href="../../../PHPUnit/Event/Emitter.html"><abbr title="PHPUnit\Event\Emitter">Emitter</abbr></a> $emitter)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>What the data providers provided so far, for a unit whose events are
+emitted through the given emitter.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td><a href="../../../PHPUnit/Event/Emitter.html"><abbr title="PHPUnit\Event\Emitter">Emitter</abbr></a></td>
+                <td>$emitter</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a href="../../../PHPUnit/Runner/Parallel/WorkerDataProvider.html"><abbr title="PHPUnit\Runner\Parallel\WorkerDataProvider">WorkerDataProvider</abbr></a></td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_dataSet">
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/WorkerDataProvider.php#L101">at line 101</a></div>
         <code>                    array
     <strong>dataSet</strong>(string $className, string $methodName, int|string $dataName)
         </code>

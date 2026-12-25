@@ -105,7 +105,9 @@
             <p><p>Runs a test suite by distributing its test classes across a pool of worker
 processes that execute them concurrently.</p></p>            <p><p>The distribution unit is one test class: all of the selected tests of a class
 are run together by a single worker, which preserves the class' shared
-fixtures (#[BeforeClass] / #[AfterClass]) and its intra-class ordering.</p>
+fixtures (#[BeforeClass] / #[AfterClass]) and its intra-class ordering. The
+tests of a class that is attributed with #[RunTestsInParallel] are divided
+among the workers.</p>
 <p>The top-level <testsuite> elements of an XML configuration are run one after
 another, just as they are in sequential mode: only tests that belong to the
 same top-level test suite run concurrently with each other.</p>
@@ -157,7 +159,7 @@ waiting does not spin the CPU.</p></em></p>
             <div id="method-details">
                     <div class="method-item">
                     <h3 id="method_run">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/TextUI/ParallelTestRunner.php#L121">at line 121</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/TextUI/ParallelTestRunner.php#L127">at line 127</a></div>
         <code>                    void
     <strong>run</strong>(<a href="../../PHPUnit/TextUI/Configuration/Configuration.html"><abbr title="PHPUnit\TextUI\Configuration\Configuration">Configuration</abbr></a> $configuration, <a href="../../PHPUnit/Runner/TestRunHistory/TestRunHistory.html"><abbr title="PHPUnit\Runner\TestRunHistory\TestRunHistory">TestRunHistory</abbr></a> $testRunHistory, <a href="../../PHPUnit/Framework/TestSuite.html"><abbr title="PHPUnit\Framework\TestSuite">TestSuite</abbr></a> $suite, array|null $selectedTests = null)
         </code>

@@ -137,9 +137,32 @@ by the callbacks through which the worker pool and the PHPT runner hand
 over the units they have finished: a unit that is run from there runs
 while the pool or the PHPT runner is in the middle of a polling round, and
 neither can be advanced until the unit is done. Run by the runner, between
-two polling rounds, the unit runs while both can be advanced.</p></p>        </div>
+two polling rounds, the unit runs while both can be advanced.</p>
+<p>The tests of a test class that is attributed with #[RunTestsInParallel] are
+divided into several units, the parts of the test class (see
+TestClassDivider). Their indexes follow each other, so their results are
+released one after the other, in the order in which a sequential run reports
+the tests. The test suite of the test class, and those of its data provider
+methods, are reported once, however, and not once for each of the parts that
+have tests of them (see eventsOfPart()): a test suite that has tests in more
+than one part stays open from one part to the next.</p></p>        </div>
             
         
+            <h2>Constants</h2>    <table class="table table-condensed">
+                    <tr>
+                <td>
+                                                                                                                        REQUIRED_EVENTS
+                                    </td>
+                <td class="last">
+                    <p><em><p>The events that the aggregator itself needs to group the events of a
+unit by test, to complete the event stream of a unit that did not
+produce a trustworthy result, and to report the tests of a part of a
+test class that were not run (see eventsOfPart()).</p></em></p>
+                    <p></p>
+                </td>
+            </tr>
+            </table>
+
     
     
             <h2>Methods</h2>
@@ -166,6 +189,18 @@ two polling rounds, the unit runs while both can be advanced.</p></p>        </d
                                             <p><p>Register a unit that is to be run, in the main process, at the point its
 suite index comes up in the release sequence: the release sequence stops
 at its index, and the runner runs it through runPendingUnit().</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    void
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_registerPart">registerPart</a>(int $index, <a href="../../../PHPUnit/Runner/Parallel/TestClassPart.html"><abbr title="PHPUnit\Runner\Parallel\TestClassPart">TestClassPart</abbr></a> $part)
+        
+                                            <p><p>Register a unit that is a part of a test class whose tests are divided
+among workers. The parts that follow it have the indexes that follow its
+index.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -279,7 +314,8 @@ that are still executing left open. Called when the run stops early and
 those units are halted: their remaining events, which would have closed
 the envelopes, are discarded, and the consumers that reconstruct the
 suite hierarchy from paired Started/Finished events need a balanced
-stream.</p></p>                </div>
+stream. The envelopes that a part of a test class left open for the next
+part, whose results are not released anymore, are closed as well.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
             </div>
@@ -290,7 +326,7 @@ stream.</p></p>                </div>
             <div id="method-details">
                     <div class="method-item">
                     <h3 id="method___construct">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/ResultAggregator.php#L185">at line 185</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/ResultAggregator.php#L239">at line 239</a></div>
         <code>                    
     <strong>__construct</strong>(<a href="../../../PHPUnit/Event/Facade.html"><abbr title="PHPUnit\Event\Facade">Facade</abbr></a> $eventFacade, <a href="../../../PHPUnit/Event/Emitter.html"><abbr title="PHPUnit\Event\Emitter">Emitter</abbr></a> $emitter, <a href="../../../PHPUnit/TestRunner/TestResult/PassedTests.html"><abbr title="PHPUnit\TestRunner\TestResult\PassedTests">PassedTests</abbr></a> $passedTests, <a href="../../../PHPUnit/Runner/CodeCoverage.html"><abbr title="PHPUnit\Runner\CodeCoverage">CodeCoverage</abbr></a> $codeCoverage, callable $shouldStop, <a href="../../../PHPUnit/TextUI/Output/Printer.html"><abbr title="PHPUnit\TextUI\Output\Printer">Printer</abbr></a> $standardError)
         </code>
@@ -350,7 +386,7 @@ stream.</p></p>                </div>
             </div>
                     <div class="method-item">
                     <h3 id="method_registerInProcessUnit">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/ResultAggregator.php#L208">at line 208</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/ResultAggregator.php#L262">at line 262</a></div>
         <code>                    void
     <strong>registerInProcessUnit</strong>(int $index, callable $runner, bool $exclusive = false)
         </code>
@@ -406,8 +442,58 @@ at its index, and the runner runs it through runPendingUnit().</p></p>          
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_registerPart">
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/ResultAggregator.php#L278">at line 278</a></div>
+        <code>                    void
+    <strong>registerPart</strong>(int $index, <a href="../../../PHPUnit/Runner/Parallel/TestClassPart.html"><abbr title="PHPUnit\Runner\Parallel\TestClassPart">TestClassPart</abbr></a> $part)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Register a unit that is a part of a test class whose tests are divided
+among workers. The parts that follow it have the indexes that follow its
+index.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>int</td>
+                <td>$index</td>
+                <td></td>
+            </tr>
+                    <tr>
+                <td><a href="../../../PHPUnit/Runner/Parallel/TestClassPart.html"><abbr title="PHPUnit\Runner\Parallel\TestClassPart">TestClassPart</abbr></a></td>
+                <td>$part</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_registerCollectedUnit">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/ResultAggregator.php#L236">at line 236</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/ResultAggregator.php#L302">at line 302</a></div>
         <code>                    void
     <strong>registerCollectedUnit</strong>(int $index, <a href="../../../PHPUnit/Event/EventCollection.html"><abbr title="PHPUnit\Event\EventCollection">EventCollection</abbr></a> $events)
         </code>
@@ -466,7 +552,7 @@ from these events do not see an envelope left open.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_hasPendingUnit">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/ResultAggregator.php#L251">at line 251</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/ResultAggregator.php#L317">at line 317</a></div>
         <code>                    bool
     <strong>hasPendingUnit</strong>()
         </code>
@@ -504,7 +590,7 @@ back until it is done.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_hasPendingExclusiveUnit">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/ResultAggregator.php#L261">at line 261</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/ResultAggregator.php#L327">at line 327</a></div>
         <code>                    bool
     <strong>hasPendingExclusiveUnit</strong>()
         </code>
@@ -539,7 +625,7 @@ executing.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_runPendingUnit">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/ResultAggregator.php#L272">at line 272</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/ResultAggregator.php#L338">at line 338</a></div>
         <code>                    void
     <strong>runPendingUnit</strong>()
         </code>
@@ -575,7 +661,7 @@ unit's execution exclusive.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_add">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/ResultAggregator.php#L291">at line 291</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/ResultAggregator.php#L357">at line 357</a></div>
         <code>                    void
     <strong>add</strong>(<a href="../../../PHPUnit/Runner/Parallel/CompletedWorkUnit.html"><abbr title="PHPUnit\Runner\Parallel\CompletedWorkUnit">CompletedWorkUnit</abbr></a> $completed)
         </code>
@@ -619,7 +705,7 @@ releasable in suite order.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_addStreamedEvents">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/ResultAggregator.php#L316">at line 316</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/ResultAggregator.php#L382">at line 382</a></div>
         <code>                    void
     <strong>addStreamedEvents</strong>(int $index, <a href="../../../PHPUnit/Event/EventCollection.html"><abbr title="PHPUnit\Event\EventCollection">EventCollection</abbr></a> $events, string $output = &#039;&#039;, string $errorOutput = &#039;&#039;)
         </code>
@@ -687,7 +773,7 @@ a test class prints, for instance.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_discardStreamedEventsFor">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/ResultAggregator.php#L343">at line 343</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/ResultAggregator.php#L409">at line 409</a></div>
         <code>                    bool
     <strong>discardStreamedEventsFor</strong>(int $index)
         </code>
@@ -735,7 +821,7 @@ of the unit's tests and must not repeat any that were already reported.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_flush">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/ResultAggregator.php#L360">at line 360</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/ResultAggregator.php#L426">at line 426</a></div>
         <code>                    void
     <strong>flush</strong>()
         </code>
@@ -771,7 +857,7 @@ then forwarded as their turn comes.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_closeOpenEnvelopes">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/ResultAggregator.php#L373">at line 373</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/ResultAggregator.php#L440">at line 440</a></div>
         <code>                    void
     <strong>closeOpenEnvelopes</strong>()
         </code>
@@ -787,7 +873,8 @@ that are still executing left open. Called when the run stops early and
 those units are halted: their remaining events, which would have closed
 the envelopes, are discarded, and the consumers that reconstruct the
 suite hierarchy from paired Started/Finished events need a balanced
-stream.</p></p>                        
+stream. The envelopes that a part of a test class left open for the next
+part, whose results are not released anymore, are closed as well.</p></p>                        
         </div>
         <div class="tags">
             

@@ -105,7 +105,10 @@
             <p><p>A unit of work that bundles all of the selected tests of a single test class,
 kept together so that the class' shared fixtures (#[BeforeClass] /</p>
 <h1>[AfterClass]) and intra-class ordering are preserved when the unit is run by</h1>
-<p>a single worker.</p></p>            <p><p>A member of the unit is either a single test case or a suite that must
+<p>a single worker.</p></p>            <p><p>The tests of a test class that is attributed with #[RunTestsInParallel] do
+not have to be kept together. They are divided into several units, each of
+which is a part of the test class (see TestClassDivider).</p>
+<p>A member of the unit is either a single test case or a suite that must
 travel as one atomic member: an IterativeTestSuite, which aggregates the
 repetitions of a repeated test method or the attempts of a retried test
 method so that its repetition and retry orchestration runs inside the
@@ -123,10 +126,22 @@ provider method so that its event envelope is emitted inside the worker.</p></p>
                     
                 </div>
                 <div class="col-md-8">
-                    <a href="#method___construct">__construct</a>(int $index, string $className, array $tests)
+                    <a href="#method___construct">__construct</a>(int $index, string $className, array $tests, <a href="../../../PHPUnit/Runner/Parallel/TestClassPart.html"><abbr title="PHPUnit\Runner\Parallel\TestClassPart">TestClassPart</abbr></a>|null $part = null)
         
                                             <p class="no-description">No description</p>
                                     </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    <a href="../../../PHPUnit/Runner/Parallel/TestClassWorkUnit.html"><abbr title="PHPUnit\Runner\Parallel\TestClassWorkUnit">TestClassWorkUnit</abbr></a>
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_withIndex">withIndex</a>(int $index)
+        
+                                            <p><p>The same unit at another position in suite order: a test class that is
+divided takes up as many positions as it has parts, and the units that
+follow it have to make room for them.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -164,6 +179,17 @@ provider method so that its event envelope is emitted inside the worker.</p></p>
             </div>
                     <div class="row">
                 <div class="col-md-2 type">
+                    <a href="../../../PHPUnit/Runner/Parallel/TestClassPart.html"><abbr title="PHPUnit\Runner\Parallel\TestClassPart">TestClassPart</abbr></a>|null
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_part">part</a>()
+        
+                                            <p><p>What makes this unit a part of a test class whose tests are divided
+among workers, null when the unit is the whole of the test class.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
                     string
                 </div>
                 <div class="col-md-8">
@@ -195,9 +221,9 @@ is available. The scheduler dispatches the units of a chunk longest first
             <div id="method-details">
                     <div class="method-item">
                     <h3 id="method___construct">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/TestClassWorkUnit.php#L60">at line 60</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/TestClassWorkUnit.php#L66">at line 66</a></div>
         <code>                    
-    <strong>__construct</strong>(int $index, string $className, array $tests)
+    <strong>__construct</strong>(int $index, string $className, array $tests, <a href="../../../PHPUnit/Runner/Parallel/TestClassPart.html"><abbr title="PHPUnit\Runner\Parallel\TestClassPart">TestClassPart</abbr></a>|null $part = null)
         </code>
     </h3>
     <div class="details">    
@@ -228,6 +254,11 @@ is available. The scheduler dispatches the units of a chunk longest first
                 <td>$tests</td>
                 <td></td>
             </tr>
+                    <tr>
+                <td><a href="../../../PHPUnit/Runner/Parallel/TestClassPart.html"><abbr title="PHPUnit\Runner\Parallel\TestClassPart">TestClassPart</abbr></a>|null</td>
+                <td>$part</td>
+                <td><p>null when the unit is the whole of the test class</p></td>
+            </tr>
             </table>
 
             
@@ -239,8 +270,53 @@ is available. The scheduler dispatches the units of a chunk longest first
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_withIndex">
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/TestClassWorkUnit.php#L81">at line 81</a></div>
+        <code>                    <a href="../../../PHPUnit/Runner/Parallel/TestClassWorkUnit.html"><abbr title="PHPUnit\Runner\Parallel\TestClassWorkUnit">TestClassWorkUnit</abbr></a>
+    <strong>withIndex</strong>(int $index)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>The same unit at another position in suite order: a test class that is
+divided takes up as many positions as it has parts, and the units that
+follow it have to make room for them.</p></p>                        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>int</td>
+                <td>$index</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a href="../../../PHPUnit/Runner/Parallel/TestClassWorkUnit.html"><abbr title="PHPUnit\Runner\Parallel\TestClassWorkUnit">TestClassWorkUnit</abbr></a></td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_index">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/TestClassWorkUnit.php#L70">at line 70</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/TestClassWorkUnit.php#L89">at line 89</a></div>
         <code>                    int
     <strong>index</strong>()
         </code>
@@ -274,7 +350,7 @@ is available. The scheduler dispatches the units of a chunk longest first
             </div>
                     <div class="method-item">
                     <h3 id="method_className">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/TestClassWorkUnit.php#L78">at line 78</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/TestClassWorkUnit.php#L97">at line 97</a></div>
         <code>                    string
     <strong>className</strong>()
         </code>
@@ -308,7 +384,7 @@ is available. The scheduler dispatches the units of a chunk longest first
             </div>
                     <div class="method-item">
                     <h3 id="method_tests">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/TestClassWorkUnit.php#L86">at line 86</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/TestClassWorkUnit.php#L105">at line 105</a></div>
         <code>                    array
     <strong>tests</strong>()
         </code>
@@ -341,8 +417,42 @@ is available. The scheduler dispatches the units of a chunk longest first
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_part">
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/TestClassWorkUnit.php#L114">at line 114</a></div>
+        <code>                    <a href="../../../PHPUnit/Runner/Parallel/TestClassPart.html"><abbr title="PHPUnit\Runner\Parallel\TestClassPart">TestClassPart</abbr></a>|null
+    <strong>part</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>What makes this unit a part of a test class whose tests are divided
+among workers, null when the unit is the whole of the test class.</p></p>                        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td><a href="../../../PHPUnit/Runner/Parallel/TestClassPart.html"><abbr title="PHPUnit\Runner\Parallel\TestClassPart">TestClassPart</abbr></a>|null</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_name">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/TestClassWorkUnit.php#L91">at line 91</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/TestClassWorkUnit.php#L119">at line 119</a></div>
         <code>                    string
     <strong>name</strong>()
         </code>
@@ -376,7 +486,7 @@ is available. The scheduler dispatches the units of a chunk longest first
             </div>
                     <div class="method-item">
                     <h3 id="method_duration">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/TestClassWorkUnit.php#L96">at line 96</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/Parallel/TestClassWorkUnit.php#L124">at line 124</a></div>
         <code>                    float
     <strong>duration</strong>(<a href="../../../PHPUnit/Runner/TestRunHistory/TestRunHistory.html"><abbr title="PHPUnit\Runner\TestRunHistory\TestRunHistory">TestRunHistory</abbr></a> $testRunHistory)
         </code>

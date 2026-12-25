@@ -101,6 +101,10 @@
                 &nbsp;
     
 
+            <div class="description">
+            <p><p>The values of a snapshot are stored the way the system reports them, and
+the value objects that represent them are created on demand: a snapshot is
+taken for each event, but most of the values are never read.</p></p>                    </div>
             
         
     
@@ -113,7 +117,7 @@
                     
                 </div>
                 <div class="col-md-8">
-                    <a href="#method___construct">__construct</a>(<a href="../../../PHPUnit/Event/Telemetry/HRTime.html"><abbr title="PHPUnit\Event\Telemetry\HRTime">HRTime</abbr></a> $time, <a href="../../../PHPUnit/Event/Telemetry/MemoryUsage.html"><abbr title="PHPUnit\Event\Telemetry\MemoryUsage">MemoryUsage</abbr></a> $memoryUsage, <a href="../../../PHPUnit/Event/Telemetry/MemoryUsage.html"><abbr title="PHPUnit\Event\Telemetry\MemoryUsage">MemoryUsage</abbr></a> $peakMemoryUsage, <a href="../../../PHPUnit/Event/Telemetry/GarbageCollectorStatus.html"><abbr title="PHPUnit\Event\Telemetry\GarbageCollectorStatus">GarbageCollectorStatus</abbr></a> $garbageCollectorStatus, <a href="../../../PHPUnit/Event/Telemetry/CpuTime.html"><abbr title="PHPUnit\Event\Telemetry\CpuTime">CpuTime</abbr></a> $userCpuTime, <a href="../../../PHPUnit/Event/Telemetry/CpuTime.html"><abbr title="PHPUnit\Event\Telemetry\CpuTime">CpuTime</abbr></a> $systemCpuTime, <a href="../../../PHPUnit/Event/Telemetry/CpuTime.html"><abbr title="PHPUnit\Event\Telemetry\CpuTime">CpuTime</abbr></a> $totalCpuTime)
+                    <a href="#method___construct">__construct</a>(int $timeInNanoseconds, int $memoryUsageInBytes, int $peakMemoryUsageInBytes, array $garbageCollectorStatus, int $userCpuTimeInMicroseconds, int $systemCpuTimeInMicroseconds)
         
                                             <p class="no-description">No description</p>
                                     </div>
@@ -204,9 +208,9 @@
             <div id="method-details">
                     <div class="method-item">
                     <h3 id="method___construct">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Event/Value/Telemetry/Snapshot.php#L32">at line 32</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Event/Value/Telemetry/Snapshot.php#L59">at line 59</a></div>
         <code>                    
-    <strong>__construct</strong>(<a href="../../../PHPUnit/Event/Telemetry/HRTime.html"><abbr title="PHPUnit\Event\Telemetry\HRTime">HRTime</abbr></a> $time, <a href="../../../PHPUnit/Event/Telemetry/MemoryUsage.html"><abbr title="PHPUnit\Event\Telemetry\MemoryUsage">MemoryUsage</abbr></a> $memoryUsage, <a href="../../../PHPUnit/Event/Telemetry/MemoryUsage.html"><abbr title="PHPUnit\Event\Telemetry\MemoryUsage">MemoryUsage</abbr></a> $peakMemoryUsage, <a href="../../../PHPUnit/Event/Telemetry/GarbageCollectorStatus.html"><abbr title="PHPUnit\Event\Telemetry\GarbageCollectorStatus">GarbageCollectorStatus</abbr></a> $garbageCollectorStatus, <a href="../../../PHPUnit/Event/Telemetry/CpuTime.html"><abbr title="PHPUnit\Event\Telemetry\CpuTime">CpuTime</abbr></a> $userCpuTime, <a href="../../../PHPUnit/Event/Telemetry/CpuTime.html"><abbr title="PHPUnit\Event\Telemetry\CpuTime">CpuTime</abbr></a> $systemCpuTime, <a href="../../../PHPUnit/Event/Telemetry/CpuTime.html"><abbr title="PHPUnit\Event\Telemetry\CpuTime">CpuTime</abbr></a> $totalCpuTime)
+    <strong>__construct</strong>(int $timeInNanoseconds, int $memoryUsageInBytes, int $peakMemoryUsageInBytes, array $garbageCollectorStatus, int $userCpuTimeInMicroseconds, int $systemCpuTimeInMicroseconds)
         </code>
     </h3>
     <div class="details">    
@@ -230,38 +234,33 @@
 
                     <table class="table table-condensed">
                     <tr>
-                <td><a href="../../../PHPUnit/Event/Telemetry/HRTime.html"><abbr title="PHPUnit\Event\Telemetry\HRTime">HRTime</abbr></a></td>
-                <td>$time</td>
+                <td>int</td>
+                <td>$timeInNanoseconds</td>
                 <td></td>
             </tr>
                     <tr>
-                <td><a href="../../../PHPUnit/Event/Telemetry/MemoryUsage.html"><abbr title="PHPUnit\Event\Telemetry\MemoryUsage">MemoryUsage</abbr></a></td>
-                <td>$memoryUsage</td>
+                <td>int</td>
+                <td>$memoryUsageInBytes</td>
                 <td></td>
             </tr>
                     <tr>
-                <td><a href="../../../PHPUnit/Event/Telemetry/MemoryUsage.html"><abbr title="PHPUnit\Event\Telemetry\MemoryUsage">MemoryUsage</abbr></a></td>
-                <td>$peakMemoryUsage</td>
+                <td>int</td>
+                <td>$peakMemoryUsageInBytes</td>
                 <td></td>
             </tr>
                     <tr>
-                <td><a href="../../../PHPUnit/Event/Telemetry/GarbageCollectorStatus.html"><abbr title="PHPUnit\Event\Telemetry\GarbageCollectorStatus">GarbageCollectorStatus</abbr></a></td>
+                <td>array</td>
                 <td>$garbageCollectorStatus</td>
                 <td></td>
             </tr>
                     <tr>
-                <td><a href="../../../PHPUnit/Event/Telemetry/CpuTime.html"><abbr title="PHPUnit\Event\Telemetry\CpuTime">CpuTime</abbr></a></td>
-                <td>$userCpuTime</td>
+                <td>int</td>
+                <td>$userCpuTimeInMicroseconds</td>
                 <td></td>
             </tr>
                     <tr>
-                <td><a href="../../../PHPUnit/Event/Telemetry/CpuTime.html"><abbr title="PHPUnit\Event\Telemetry\CpuTime">CpuTime</abbr></a></td>
-                <td>$systemCpuTime</td>
-                <td></td>
-            </tr>
-                    <tr>
-                <td><a href="../../../PHPUnit/Event/Telemetry/CpuTime.html"><abbr title="PHPUnit\Event\Telemetry\CpuTime">CpuTime</abbr></a></td>
-                <td>$totalCpuTime</td>
+                <td>int</td>
+                <td>$systemCpuTimeInMicroseconds</td>
                 <td></td>
             </tr>
             </table>
@@ -276,7 +275,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_time">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Event/Value/Telemetry/Snapshot.php#L43">at line 43</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Event/Value/Telemetry/Snapshot.php#L69">at line 69</a></div>
         <code>                    <a href="../../../PHPUnit/Event/Telemetry/HRTime.html"><abbr title="PHPUnit\Event\Telemetry\HRTime">HRTime</abbr></a>
     <strong>time</strong>()
         </code>
@@ -310,7 +309,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_memoryUsage">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Event/Value/Telemetry/Snapshot.php#L48">at line 48</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Event/Value/Telemetry/Snapshot.php#L77">at line 77</a></div>
         <code>                    <a href="../../../PHPUnit/Event/Telemetry/MemoryUsage.html"><abbr title="PHPUnit\Event\Telemetry\MemoryUsage">MemoryUsage</abbr></a>
     <strong>memoryUsage</strong>()
         </code>
@@ -344,7 +343,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_peakMemoryUsage">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Event/Value/Telemetry/Snapshot.php#L53">at line 53</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Event/Value/Telemetry/Snapshot.php#L82">at line 82</a></div>
         <code>                    <a href="../../../PHPUnit/Event/Telemetry/MemoryUsage.html"><abbr title="PHPUnit\Event\Telemetry\MemoryUsage">MemoryUsage</abbr></a>
     <strong>peakMemoryUsage</strong>()
         </code>
@@ -378,7 +377,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_garbageCollectorStatus">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Event/Value/Telemetry/Snapshot.php#L58">at line 58</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Event/Value/Telemetry/Snapshot.php#L87">at line 87</a></div>
         <code>                    <a href="../../../PHPUnit/Event/Telemetry/GarbageCollectorStatus.html"><abbr title="PHPUnit\Event\Telemetry\GarbageCollectorStatus">GarbageCollectorStatus</abbr></a>
     <strong>garbageCollectorStatus</strong>()
         </code>
@@ -412,7 +411,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_userCpuTime">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Event/Value/Telemetry/Snapshot.php#L63">at line 63</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Event/Value/Telemetry/Snapshot.php#L105">at line 105</a></div>
         <code>                    <a href="../../../PHPUnit/Event/Telemetry/CpuTime.html"><abbr title="PHPUnit\Event\Telemetry\CpuTime">CpuTime</abbr></a>
     <strong>userCpuTime</strong>()
         </code>
@@ -446,7 +445,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_systemCpuTime">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Event/Value/Telemetry/Snapshot.php#L68">at line 68</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Event/Value/Telemetry/Snapshot.php#L110">at line 110</a></div>
         <code>                    <a href="../../../PHPUnit/Event/Telemetry/CpuTime.html"><abbr title="PHPUnit\Event\Telemetry\CpuTime">CpuTime</abbr></a>
     <strong>systemCpuTime</strong>()
         </code>
@@ -480,7 +479,7 @@
             </div>
                     <div class="method-item">
                     <h3 id="method_totalCpuTime">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Event/Value/Telemetry/Snapshot.php#L73">at line 73</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Event/Value/Telemetry/Snapshot.php#L115">at line 115</a></div>
         <code>                    <a href="../../../PHPUnit/Event/Telemetry/CpuTime.html"><abbr title="PHPUnit\Event\Telemetry\CpuTime">CpuTime</abbr></a>
     <strong>totalCpuTime</strong>()
         </code>
