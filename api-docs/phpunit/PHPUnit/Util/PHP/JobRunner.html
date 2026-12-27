@@ -137,10 +137,10 @@ it waits for the process of a job (see RunningJob::waitInvoking()).</p></p>     
                 <div class="col-md-8">
                     <a href="#method_capturingOutputInFiles">capturingOutputInFiles</a>()
         
-                                            <p><p>A copy of this job runner that captures the standard output and the
-standard error of a process that start() or startAsync() starts in temporary files
-instead of pipes, for a caller that polls many such processes in one
-loop (see PhptRunner).</p></p>                </div>
+                                            <p><p>A copy of this job runner that captures the standard output of a process
+that start() or startAsync() starts in a temporary file, as its standard
+error always is, instead of a pipe, for a caller that polls many such
+processes in one loop (see PhptRunner).</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -299,10 +299,10 @@ it waits for the process of a job (see RunningJob::waitInvoking()).</p></p>
             
 
         <div class="method-description">
-                            <p><p>A copy of this job runner that captures the standard output and the
-standard error of a process that start() or startAsync() starts in temporary files
-instead of pipes, for a caller that polls many such processes in one
-loop (see PhptRunner).</p></p>                <p><p>Reading what a process has written to a pipe so far, so that it does
+                            <p><p>A copy of this job runner that captures the standard output of a process
+that start() or startAsync() starts in a temporary file, as its standard
+error always is, instead of a pipe, for a caller that polls many such
+processes in one loop (see PhptRunner).</p></p>                <p><p>Reading what a process has written to a pipe so far, so that it does
 not block on a full pipe buffer, cannot be done without blocking on
 Windows: the read waits until the process has ended, and so does the
 caller's loop. A process that writes to a file neither blocks on a full
