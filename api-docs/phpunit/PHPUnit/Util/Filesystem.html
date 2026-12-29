@@ -152,6 +152,27 @@ directory, and the path as it is otherwise.</p></p>                </div>
             </div>
                     <div class="row">
                 <div class="col-md-2 type">
+                    static&nbsp;false|string
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_createPrivateTemporaryDirectory">createPrivateTemporaryDirectory</a>()
+        
+                                            <p><p>Creates a directory below the operating system's path used for temporary
+files that only the current user can access, and returns its path.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    static&nbsp;void
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_deleteDirectoryWithFiles">deleteDirectoryWithFiles</a>(string $directory)
+        
+                                            <p><p>Deletes a directory and the files in it, but no directories in it.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
                     static&nbsp;false|int
                 </div>
                 <div class="col-md-8">
@@ -180,7 +201,7 @@ creates in the operating system's path used for temporary files.</p></p>        
             <div id="method-details">
                     <div class="method-item">
                     <h3 id="method_createDirectory">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Util/Filesystem.php#L39">at line 39</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Util/Filesystem.php#L43">at line 43</a></div>
         <code>        static            bool
     <strong>createDirectory</strong>(string $directory)
         </code>
@@ -224,7 +245,7 @@ creates in the operating system's path used for temporary files.</p></p>        
             </div>
                     <div class="method-item">
                     <h3 id="method_isWritableDirectory">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Util/Filesystem.php#L51">at line 51</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Util/Filesystem.php#L55">at line 55</a></div>
         <code>        static            bool
     <strong>isWritableDirectory</strong>(string $directory)
         </code>
@@ -269,7 +290,7 @@ be written to, for instance when its filesystem is mounted read-only.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_pathRelativeToDirectory">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Util/Filesystem.php#L78">at line 78</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Util/Filesystem.php#L82">at line 82</a></div>
         <code>        static            string
     <strong>pathRelativeToDirectory</strong>(string $path, string $directory)
         </code>
@@ -319,7 +340,7 @@ filesystem: the file does not have to exist.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_createPrivateDirectory">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Util/Filesystem.php#L110">at line 110</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Util/Filesystem.php#L114">at line 114</a></div>
         <code>        static            bool
     <strong>createPrivateDirectory</strong>(string $directory, int $userId)
         </code>
@@ -369,8 +390,99 @@ it to control what is read from it.</p></p>
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_createPrivateTemporaryDirectory">
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Util/Filesystem.php#L152">at line 152</a></div>
+        <code>        static            false|string
+    <strong>createPrivateTemporaryDirectory</strong>()
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Creates a directory below the operating system's path used for temporary
+files that only the current user can access, and returns its path.</p></p>                <p><p>The path used for temporary files can be shared between users, for
+instance /tmp on Linux. tempnam() only protects the file that it creates:
+a file whose name is derived from the name of that file can be created
+by another user first. Files that belong together are therefore put into
+a directory of their own.</p>
+<p>mkdir() fails when the path already exists, also when it is a symbolic
+link. The directory was therefore not created by another user when it
+succeeds. The permissions have no effect on Windows, where the path used
+for temporary files is specific to the current user by default.</p>
+<p>The path that is returned is absolute, also when the path used for
+temporary files is configured as a relative path, so that it remains
+valid when the current working directory is changed.</p></p>        
+        </div>
+        <div class="tags">
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>false|string</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_deleteDirectoryWithFiles">
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Util/Filesystem.php#L173">at line 173</a></div>
+        <code>        static            void
+    <strong>deleteDirectoryWithFiles</strong>(string $directory)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Deletes a directory and the files in it, but no directories in it.</p></p>                <p><p>What does not exist is not an error: files are checked for before they
+are deleted, because an error handler is called for a suppressed error,
+too. The directory remains when it is not empty, for instance because a
+file in it is still opened by another process on Windows.</p></p>        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$directory</td>
+                <td></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>void</td>
+            <td></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_currentUserId">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Util/Filesystem.php#L134">at line 134</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Util/Filesystem.php#L205">at line 205</a></div>
         <code>        static            false|int
     <strong>currentUserId</strong>()
         </code>
@@ -405,7 +517,7 @@ posix_geteuid() so that it does not require the POSIX extension.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_resolveStreamOrFile">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Util/Filesystem.php#L162">at line 162</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Util/Filesystem.php#L233">at line 233</a></div>
         <code>        static            false|string
     <strong>resolveStreamOrFile</strong>(string $path)
         </code>
