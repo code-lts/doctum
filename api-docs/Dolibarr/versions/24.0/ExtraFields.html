@@ -346,6 +346,26 @@ Code very similar with showInputField of common object</p></p>                </
             </div>
                     <div class="row">
                 <div class="col-md-2 type">
+                    bool
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_isExtraFieldVisible">isExtraFieldVisible</a>(string $key, string $extrafieldsobjectkey)
+        
+                                            <p><p>Return if an extrafield can be used into a list context for the current user.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
+                    array{sortfield: string, sortorder: string}
+                </div>
+                <div class="col-md-8">
+                    <a href="#method_filterSortField">filterSortField</a>(string $sortfield, string $sortorder, string $extrafieldsobjectkey, string $extrafieldsobjectprefix = &#039;ef.&#039;, array&lt;string, string&gt; $extrafieldsprefixmap = array())
+        
+                                            <p><p>Filter a sort request to reject extrafields not visible for the current user.</p></p>                </div>
+                <div class="col-md-2"></div>
+            </div>
+                    <div class="row">
+                <div class="col-md-2 type">
                     string
                 </div>
                 <div class="col-md-8">
@@ -1163,8 +1183,119 @@ Code very similar with showInputField of common object</p></p>
 
             </div>
                     <div class="method-item">
+                    <h3 id="method_isExtraFieldVisible">
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/extrafields.class.php#L2265">at line 2265</a></div>
+        <code>                    bool
+    <strong>isExtraFieldVisible</strong>(string $key, string $extrafieldsobjectkey)
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Return if an extrafield can be used into a list context for the current user.</p></p>                <p><p>Negative list values are allowed: the column is hidden by default but can be selected.</p></p>        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$key</td>
+                <td><p>Key of attribute</p></td>
+            </tr>
+                    <tr>
+                <td>string</td>
+                <td>$extrafieldsobjectkey</td>
+                <td><p>Object key ('projet_task', 'socpeople', ...)</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>bool</td>
+            <td><p>True if the extrafield is visible or selectable, False otherwise</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
+                    <h3 id="method_filterSortField">
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/extrafields.class.php#L2305">at line 2305</a></div>
+        <code>                    array{sortfield: string, sortorder: string}
+    <strong>filterSortField</strong>(string $sortfield, string $sortorder, string $extrafieldsobjectkey, string $extrafieldsobjectprefix = &#039;ef.&#039;, array&lt;string, string&gt; $extrafieldsprefixmap = array())
+        </code>
+    </h3>
+    <div class="details">    
+            
+    
+            
+
+        <div class="method-description">
+                            <p><p>Filter a sort request to reject extrafields not visible for the current user.</p></p>                <p><p>The whole sort request is rejected when a hidden extrafield is found.</p></p>        
+        </div>
+        <div class="tags">
+                            <h4>Parameters</h4>
+
+                    <table class="table table-condensed">
+                    <tr>
+                <td>string</td>
+                <td>$sortfield</td>
+                <td><p>Sort fields separated by comma</p></td>
+            </tr>
+                    <tr>
+                <td>string</td>
+                <td>$sortorder</td>
+                <td><p>Sort orders separated by comma</p></td>
+            </tr>
+                    <tr>
+                <td>string</td>
+                <td>$extrafieldsobjectkey</td>
+                <td><p>Object key ('projet_task', 'socpeople', ...)</p></td>
+            </tr>
+                    <tr>
+                <td>string</td>
+                <td>$extrafieldsobjectprefix</td>
+                <td><p>SQL prefix of extrafields ('ef.', 'efpt.', ...)</p></td>
+            </tr>
+                    <tr>
+                <td>array&lt;string, string&gt;</td>
+                <td>$extrafieldsprefixmap</td>
+                <td><p>Additional SQL prefixes mapped to object keys</p></td>
+            </tr>
+            </table>
+
+            
+                            <h4>Return Value</h4>
+
+                    <table class="table table-condensed">
+        <tr>
+            <td>array{sortfield: string, sortorder: string}</td>
+            <td><p>Filtered sort field and order</p></td>
+        </tr>
+    </table>
+
+            
+            
+            
+                    </div>
+    </div>
+
+            </div>
+                    <div class="method-item">
                     <h3 id="method_showOutputField">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/extrafields.class.php#L2269">at line 2269</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/extrafields.class.php#L2373">at line 2373</a></div>
         <code>                    string
     <strong>showOutputField</strong>(string $key, string $value, string $moreparam = &#039;&#039;, string $extrafieldsobjectkey = &#039;&#039;, <a href="Translate.html">Translate</a>|null $outputlangs = null, <a href="CommonObject.html">CommonObject</a>|null $object = null, string $mode = &#039;&#039;)
         </code>
@@ -1237,7 +1368,7 @@ Code very similar with showInputField of common object</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getAlignFlag">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/extrafields.class.php#L2799">at line 2799</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/extrafields.class.php#L2903">at line 2903</a></div>
         <code>                    string
     <strong>getAlignFlag</strong>(string $key, string $extrafieldsobjectkey = &#039;&#039;)
         <small><span class="label label-danger">deprecated</span></small></code>
@@ -1292,7 +1423,7 @@ Code very similar with showInputField of common object</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getCSSClass">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/extrafields.class.php#L2812">at line 2812</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/extrafields.class.php#L2916">at line 2916</a></div>
         <code>                    string
     <strong>getCSSClass</strong>(string $key, string $extrafieldsobjectkey = &#039;&#039;, string $mode = &#039;csslist&#039;)
         </code>
@@ -1345,7 +1476,7 @@ Code very similar with showInputField of common object</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_showSeparator">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/extrafields.class.php#L2858">at line 2858</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/extrafields.class.php#L2962">at line 2962</a></div>
         <code>                    string
     <strong>showSeparator</strong>(string $key, object $object, int $colspan = 2, string $display_type = &#039;card&#039;, string $mode = &#039;&#039;)
         </code>
@@ -1408,7 +1539,7 @@ Code very similar with showInputField of common object</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_setOptionalsFromPost">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/extrafields.class.php#L2960">at line 2960</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/extrafields.class.php#L3064">at line 3064</a></div>
         <code>                    int
     <strong>setOptionalsFromPost</strong>(null $extralabels, <a href="CommonObject.html">CommonObject</a> $object, string $onlykey = &#039;&#039;, int $todefaultifmissing = 0)
         </code>
@@ -1468,7 +1599,7 @@ Code very similar with showInputField of common object</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getOptionalsFromPost">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/extrafields.class.php#L3134">at line 3134</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/extrafields.class.php#L3238">at line 3238</a></div>
         <code>                    array&lt;string, mixed&gt;|int&lt;0, 0&gt;
     <strong>getOptionalsFromPost</strong>(array&lt;string, mixed&gt;|string $extrafieldsobjectkey, string $keysuffix = &#039;&#039;, string $keyprefix = &#039;&#039;)
         </code>
@@ -1521,7 +1652,7 @@ Code very similar with showInputField of common object</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_getListOfTypesLabels">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/extrafields.class.php#L3285">at line 3285</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/extrafields.class.php#L3389">at line 3389</a></div>
         <code>        static            string[]
     <strong>getListOfTypesLabels</strong>()
         </code>
@@ -1554,7 +1685,7 @@ Code very similar with showInputField of common object</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_isEmptyValue">
-        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/extrafields.class.php#L3316">at line 3316</a></div>
+        <div class="location"><a href="https://github.com/dolibarr/dolibarr/blob/24.0/htdocs/core/class/extrafields.class.php#L3420">at line 3420</a></div>
         <code>        static            bool
     <strong>isEmptyValue</strong>(null|int|float|string|array&lt;int|string, mixed&gt; $v, string $type)
         </code>
