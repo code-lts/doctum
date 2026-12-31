@@ -122,11 +122,12 @@ is filtered.</p>
 <p>As in a test run, the random number generators whose state is global to
 the process, the one that mt_rand() uses, for instance, are seeded before
 each example when a random seed is passed while PHPUnit is booted, or when
-the configuration file configures a random execution order, for which
-PHPUnit chooses a random seed itself. The seed for an example is derived
-from the random seed and the property, so that the example gets the same
-random numbers in every process that is booted with the same random seed.
-randomSeed() tells which random seed is used.</p>
+the configuration file configures that they are reseeded, which is the
+default for a random execution order: PHPUnit then chooses a random seed
+itself. The seed for an example is derived from the random seed and the
+property, so that the example gets the same random numbers in every process
+that is booted with the same random seed. randomSeed() tells which random
+seed is used.</p>
 <p>An example is run with its full lifecycle, from the hook methods that are
 called before the property to the ones that are called after it, and with
 the time limit that is passed, which covers generating its arguments as
@@ -269,8 +270,9 @@ runs them by default.</p></p>                </div>
                                             <p><p>The random seed with which the random number generators are seeded
 before each example: the one that was passed while PHPUnit was booted,
 or the one that PHPUnit chose because the configuration file configures
-a random execution order. Booting PHPUnit in another process with it
-seeds them in the same way there. Null when they are not seeded.</p></p>                </div>
+that they are reseeded, which is the default for a random execution
+order. Booting PHPUnit in another process with it seeds them in the same
+way there. Null when they are not seeded before each example.</p></p>                </div>
                 <div class="col-md-2"></div>
             </div>
                     <div class="row">
@@ -318,7 +320,7 @@ afterwards, the test class is prepared again.</p></p>                </div>
             <div id="method-details">
                     <div class="method-item">
                     <h3 id="method_boot">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/PropertyBased/PropertyRunner.php#L330">at line 330</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/PropertyBased/PropertyRunner.php#L331">at line 331</a></div>
         <code>        static            <a href="../../../PHPUnit/Runner/PropertyBased/PropertyRunner.html"><abbr title="PHPUnit\Runner\PropertyBased\PropertyRunner">PropertyRunner</abbr></a>
     <strong>boot</strong>(string|null $configurationFile = null, string|null $filter = null, int|null $randomSeed = null)
         </code>
@@ -450,7 +452,7 @@ runs them by default.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_randomSeed">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/PropertyBased/PropertyRunner.php#L549">at line 549</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/PropertyBased/PropertyRunner.php#L550">at line 550</a></div>
         <code>                    int|null
     <strong>randomSeed</strong>()
         </code>
@@ -464,8 +466,9 @@ runs them by default.</p></p>
                             <p><p>The random seed with which the random number generators are seeded
 before each example: the one that was passed while PHPUnit was booted,
 or the one that PHPUnit chose because the configuration file configures
-a random execution order. Booting PHPUnit in another process with it
-seeds them in the same way there. Null when they are not seeded.</p></p>                        
+that they are reseeded, which is the default for a random execution
+order. Booting PHPUnit in another process with it seeds them in the same
+way there. Null when they are not seeded before each example.</p></p>                        
         </div>
         <div class="tags">
             
@@ -487,7 +490,7 @@ seeds them in the same way there. Null when they are not seeded.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_replay">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/PropertyBased/PropertyRunner.php#L577">at line 577</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/PropertyBased/PropertyRunner.php#L578">at line 578</a></div>
         <code>                    array
     <strong>replay</strong>(string $id, array $choices, int $timeLimit, bool $exportValues = false)
         </code>
@@ -572,7 +575,7 @@ choices of the result are the ones that the example consumed.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_generate">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/PropertyBased/PropertyRunner.php#L617">at line 617</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/PropertyBased/PropertyRunner.php#L618">at line 618</a></div>
         <code>                    array
     <strong>generate</strong>(string $id, int $seed, int $timeLimit, bool $exportValues = false)
         </code>
@@ -653,7 +656,7 @@ with the given seed. The same seed generates the same example.</p></p>
             </div>
                     <div class="method-item">
                     <h3 id="method_finish">
-        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/PropertyBased/PropertyRunner.php#L647">at line 647</a></div>
+        <div class="location"><a href="https://github.com/sebastianbergmann/phpunit/blob/main/src/Runner/PropertyBased/PropertyRunner.php#L648">at line 648</a></div>
         <code>                    void
     <strong>finish</strong>()
         </code>
